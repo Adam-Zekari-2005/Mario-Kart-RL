@@ -69,3 +69,7 @@ La connexion Unity/Python a ete validee precedemment avec le script officiel Bal
 Le modele est travaille sur Moo Moo Meadows. Les mesures sur ce circuit ne garantissent pas sa maitrise de Mario Circuit, de tous les comportements humains ou des objets de combat. Des collisions et de courts passages sur le gazon peuvent encore survenir ; consulter les mesures plutot qu un score seul.
 
 Les ajouts de course (objets automatiques, tremplins et premier virage) sont decrits dans [le rapport du rival](Reports/04-rival-objets-bonus.md). Ces regles completent PPO ; elles ne modifient pas les poids du modele.
+
+L'aide d'acceleration du rival a ete amelioree sans changer sa vitesse maximale ni les poids PPO : [mesures et conditions](Reports/05-vitesse-rival.md).
+
+Le mode expert est maintenant actif par defaut : vitesse et boosts du rival +35 %, kart humain inchange. [Comparaison et limites](Reports/06-mode-expert.md). Pour les anciens tests a vitesse egale, utiliser --duel-speed=1.

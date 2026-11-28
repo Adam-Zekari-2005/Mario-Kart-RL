@@ -1,0 +1,181 @@
+balance-ahead.log
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend, tag=Cow
+DUEL IMPACT cp=9, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=14, obstacle=ff109__mm_Fence, tag=fence
+DUEL BENCHMARK 0: finished, laps=3, cp=63, time=91,1
+DUEL IMPACT cp=8, obstacle=RedShell(Clone), tag=Untagged
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=16, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=18, obstacle=GreenShell(Clone), tag=Shell
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL BENCHMARK 1: finished, laps=3, cp=63, time=94,7
+DUEL IMPACT cp=8, obstacle=RedShell(Clone), tag=Untagged
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=13, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL BENCHMARK 2: finished, laps=3, cp=63, time=92,2
+balance-far.log
+DUEL IMPACT cp=13, obstacle=kanban_hontaiShape15_mm_kanban28__mm_kanbantree, tag=fence
+DUEL IMPACT cp=14, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=14, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=11, obstacle=CowRegularStandAndWalkBlend (7), tag=Cow
+DUEL IMPACT cp=14, obstacle=ff109__mm_Fence, tag=fence
+DUEL BENCHMARK 0: finished, laps=3, cp=63, time=89,1
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend, tag=Cow
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=16, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=12, obstacle=GreenShell(Clone), tag=Shell
+DUEL BENCHMARK 1: finished, laps=3, cp=63, time=91,7
+DUEL IMPACT cp=13, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend, tag=Cow
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=13, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=13, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL BENCHMARK 2: finished, laps=3, cp=63, time=94,3
+balance-light.log
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=GreenShell(Clone), tag=Shell
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=14, obstacle=mm_jumpboard3__mm_jumpboard2, tag=TrickCollider
+DUEL IMPACT cp=9, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL BENCHMARK 0: finished, laps=3, cp=63, time=95,2
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend, tag=Cow
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=16, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=18, obstacle=GreenShell(Clone), tag=Shell
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL BENCHMARK 1: finished, laps=3, cp=63, time=94,0
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend, tag=Cow
+DUEL IMPACT cp=11, obstacle=CowRegularStandAndWalkBlend (7), tag=Cow
+DUEL IMPACT cp=16, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL BENCHMARK 2: finished, laps=3, cp=63, time=91,9
+balance-medium.log
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=GreenShell(Clone), tag=Shell
+DUEL IMPACT cp=13, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=11, obstacle=CowRegularStandAndWalkBlend (7), tag=Cow
+DUEL IMPACT cp=13, obstacle=kanban_hontaiShape15_mm_kanban28__mm_kanbantree, tag=fence
+DUEL BENCHMARK 0: finished, laps=3, cp=63, time=90,2
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=14, obstacle=mm_jumpboard3__mm_jumpboard2, tag=TrickCollider
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend, tag=Cow
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=16, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=16, obstacle=GreenShell(Clone), tag=Shell
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL BENCHMARK 1: finished, laps=3, cp=63, time=92,5
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend, tag=Cow
+DUEL IMPACT cp=13, obstacle=kanban_hontaiShape15_mm_kanban28__mm_kanban, tag=Untagged
+DUEL IMPACT cp=16, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=11, obstacle=CowRegularStandAndWalkBlend (7), tag=Cow
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL BENCHMARK 2: finished, laps=3, cp=63, time=87,1
+balance-near-validation.log
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL BENCHMARK 0: finished, laps=3, cp=63, time=96,4
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend, tag=Cow
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL BENCHMARK 1: finished, laps=3, cp=63, time=93,9
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend, tag=Cow
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL BENCHMARK 2: finished, laps=3, cp=63, time=92,6
+balance-near.log
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=13, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL BENCHMARK 0: finished, laps=3, cp=63, time=92,1
+DUEL IMPACT cp=14, obstacle=mm_jumpboard3__mm_jumpboard2, tag=TrickCollider
+DUEL IMPACT cp=17, obstacle=DashPanelShape_mm_jumpboard6__mm_jumpboard2, tag=Untagged
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL BENCHMARK 1: finished, laps=3, cp=63, time=91,2
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=13, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=11, obstacle=CowRegularStandAndWalkBlend (7), tag=Cow
+DUEL IMPACT cp=11, obstacle=CowRegularStandAndWalkBlend (7), tag=Cow
+DUEL IMPACT cp=15, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL BENCHMARK 2: finished, laps=3, cp=63, time=93,9
+balance-reference.log
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=13, obstacle=kanban_hontaiShape15_mm_kanban28__mm_kanban, tag=Untagged
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=9, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=11, obstacle=CowRegularStandAndWalkBlend (7), tag=Cow
+DUEL IMPACT cp=14, obstacle=mm_jumpboard3__mm_jumpboard2, tag=TrickCollider
+DUEL BENCHMARK 0: finished, laps=3, cp=63, time=90,8
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL BENCHMARK 1: finished, laps=3, cp=63, time=87,5
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=13, obstacle=kanban_hontaiShape15_mm_kanban28__mm_kanbantree, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=15, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL BENCHMARK 2: finished, laps=3, cp=63, time=99,5
+balance-strong.log
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend (2), tag=Cow
+DUEL IMPACT cp=13, obstacle=kanban_hontaiShape15_mm_kanban28__mm_kanbantree, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL BENCHMARK 0: finished, laps=3, cp=63, time=95,6
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=13, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=16, obstacle=Banana(Clone)(Clone), tag=Banana
+DUEL IMPACT cp=13, obstacle=ff109__mm_Fence, tag=fence
+DUEL BENCHMARK 1: finished, laps=3, cp=63, time=87,9
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL IMPACT cp=17, obstacle=DashPanelShape_mm_jumpboard6__mm_jumpboard2, tag=Untagged
+DUEL IMPACT cp=9, obstacle=CowRegularStandAndWalkBlend, tag=Cow
+DUEL IMPACT cp=14, obstacle=mm_jumpboard3__mm_jumpboard2, tag=TrickCollider
+DUEL IMPACT cp=12, obstacle=ff109__mm_Fence, tag=fence
+DUEL IMPACT cp=15, obstacle=Part_Mountain03_VolcaneRockMt_031__mm_rock, tag=fence
+DUEL BENCHMARK 2: finished, laps=3, cp=63, time=95,5
