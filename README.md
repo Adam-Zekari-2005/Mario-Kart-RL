@@ -1,8 +1,10 @@
 # Mario Kart RL
 
-Projet Unity 6000.6.4f1 : un joueur humain affronte Luigi pilote par un modele PPO sur Moo Moo Meadows.
+Projet Unity 6000.6.4f1 : Mario affronte sept personnages differents pilotes par le meme modele PPO sur Moo Moo Meadows.
 
-Pour jouer : **Mario Kart > IA > Jouer contre Luigi (modele PPO)**, ou choisir Moo Moo Meadows depuis le menu normal. Aucun Python n est necessaire pour jouer. Les menus de diagnostic a direction fixe ne testent pas le modele.
+Pour jouer : **Mario Kart > IA > Course a 8 personnages (modele PPO)**, ou choisir Moo Moo Meadows depuis le menu normal. Aucun Python n est necessaire pour jouer. Les menus de diagnostic a direction fixe ne testent pas le modele.
+
+La course comprend Mario, Luigi, Toad, Maskass, Waluigi, Lemmy, Bebe Mario et Peach. Chaque adversaire a sa case de depart, son icone et son rang. Le modele et les reglages d entrainement restent inchanges ; les sessions d apprentissage et les benchmarks de duel conservent un seul rival. Pour un test isole, utiliser `--race-opponents=1` (jusqu a 7 pour une course).
 
 - [Guide du modele, installation et entrainement](Training/README.md)
 - [Resultats du vrai duel sur trois tours](Training/Reports/03-duel-evaluations.md)
