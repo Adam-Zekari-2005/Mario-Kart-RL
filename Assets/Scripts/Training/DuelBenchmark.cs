@@ -12,7 +12,9 @@ public sealed class DuelBenchmark : MonoBehaviour
     TrackProgress progress;
     float elapsed, idle, best, grass;
     float earlyGrass;
+    float speedIntegral, throttleIntegral, boostSeconds, roadSeconds, roadSpeedIntegral;
     readonly float[] grassByCheckpoint = new float[21];
+    readonly float[] sectorSeconds = new float[21], sectorSpeed = new float[21], sectorThrottle = new float[21];
     int collisions;
     bool finished;
     float nextImpact;
@@ -67,6 +69,20 @@ public sealed class DuelBenchmark : MonoBehaviour
     {
         if (!rival || !progress.IsReady || finished || !RACE_MANAGER.RACE_STARTED) return;
         elapsed += Time.deltaTime;
+        var measuredKart = rival.GetComponent<Player>();
+        float speed = Mathf.Max(0, measuredKart.REALCURRENTSPEED);
+        speedIntegral += speed * Time.deltaTime;
+        throttleIntegral += measuredKart.Controls.Throttle * Time.deltaTime;
+        int sector = progress.NextCheckpoint;
+        if (sector >= 0 && sector < sectorSeconds.Length)
+        {
+            sectorSeconds[sector] += Time.deltaTime;
+            sectorSpeed[sector] += speed * Time.deltaTime;
+            sectorThrottle[sector] += measuredKart.Controls.Throttle * Time.deltaTime;
+        }
+        if (measuredKart.Boost_time > 0) boostSeconds += Time.deltaTime;
+        if (measuredKart.grounded && !KartEpisode.IsOnGrass(rival.transform))
+        { roadSeconds += Time.deltaTime; roadSpeedIntegral += speed * Time.deltaTime; }
         if (human.Controls.Autonomous) human.Controls.SetRaceActions(0, elapsed < 5 ? 1 : 0, false);
         progress.Sample();
         if (progress.ProgressMetres > best + .1f) { best = progress.ProgressMetres; idle = 0; }
@@ -87,7 +103,15 @@ public sealed class DuelBenchmark : MonoBehaviour
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         var items = rival.GetComponent<ItemManager>();
         var tactics = rival.GetComponent<RivalRaceTactics>();
-        if (!File.Exists(path)) File.WriteAllText(path, "trial,seed,fps,reason,laps,checkpoints,seconds,collisions,grass_seconds,recoveries,human,early_grass_seconds,items_collected,items_used,ramps,boosts,planned_bonuses,cruise_requests,tricks,grass_by_checkpoint\n");
+        string sectorsPath = Path.ChangeExtension(path, ".sectors.csv");
+        if (!File.Exists(sectorsPath)) File.WriteAllText(sectorsPath, "trial,next_checkpoint,seconds,mean_speed,mean_throttle,grass_seconds\n");
+        for (int i = 0; i < sectorSeconds.Length; i++)
+            File.AppendAllText(sectorsPath, string.Join(",", trial, i,
+                sectorSeconds[i].ToString("F3", CultureInfo.InvariantCulture),
+                (sectorSpeed[i] / Mathf.Max(.001f, sectorSeconds[i])).ToString("F3", CultureInfo.InvariantCulture),
+                (sectorThrottle[i] / Mathf.Max(.001f, sectorSeconds[i])).ToString("F3", CultureInfo.InvariantCulture),
+                grassByCheckpoint[i].ToString("F3", CultureInfo.InvariantCulture)) + "\n");
+        if (!File.Exists(path)) File.WriteAllText(path, "trial,seed,fps,reason,laps,checkpoints,seconds,collisions,grass_seconds,recoveries,human,early_grass_seconds,items_collected,items_used,ramps,boosts,planned_bonuses,cruise_requests,tricks,grass_by_checkpoint,mean_speed,mean_throttle,boost_seconds,mean_road_speed\n");
         File.AppendAllText(path, string.Join(",", trial, KartRunSettings.BaseSeed + trial,
             Time.captureFramerate, reason, progress.CompletedLaps, progress.CheckpointsPassed,
             elapsed.ToString("F3", CultureInfo.InvariantCulture), collisions,
@@ -96,7 +120,11 @@ public sealed class DuelBenchmark : MonoBehaviour
             items.ItemsCollected, items.AutomaticItemsUsed, tactics ? tactics.RampPasses : 0,
             tactics ? tactics.BoostPasses : 0, tactics ? tactics.PlannedBonuses : 0,
             tactics ? tactics.CruiseRequests : 0, tactics ? tactics.TricksPerformed : 0,
-            string.Join(";", System.Array.ConvertAll(grassByCheckpoint, x => x.ToString("F2", CultureInfo.InvariantCulture)))) + "\n");
+            string.Join(";", System.Array.ConvertAll(grassByCheckpoint, x => x.ToString("F2", CultureInfo.InvariantCulture))),
+            (speedIntegral / elapsed).ToString("F3", CultureInfo.InvariantCulture),
+            (throttleIntegral / elapsed).ToString("F3", CultureInfo.InvariantCulture),
+            boostSeconds.ToString("F3", CultureInfo.InvariantCulture),
+            (roadSpeedIntegral / Mathf.Max(.001f,roadSeconds)).ToString("F3", CultureInfo.InvariantCulture)) + "\n");
         Debug.Log($"DUEL BENCHMARK {trial}: {reason}, laps={progress.CompletedLaps}, cp={progress.CheckpointsPassed}, time={elapsed:F1}");
         trial++;
         if (trial >= int.Parse(KartRunSettings.Argument("duel-trials", "5"))) Application.Quit();

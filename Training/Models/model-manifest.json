@@ -180,9 +180,72 @@
     "item_types_play_test_passed": 14,
     "safe_bonus_route_preference": true,
     "early_bend_outward_margin_metres": 3,
-    "clear_straight_minimum_throttle": 0.85,
-    "maximum_speed_unchanged": true,
+    "clear_straight_minimum_throttle": 1.0,
+    "maximum_speed_unchanged": false,
     "policy_weights_unchanged": true,
-    "report": "Training/Reports/04-rival-objets-bonus.md"
+    "report": "Training/Reports/04-rival-objets-bonus.md",
+    "pace_update": {
+      "date": "2026-11-28",
+      "corridor_checks_metres": [
+        18,
+        30
+      ],
+      "heading_minimum_dot": 0.95,
+      "drift_acceleration_allowed_when_corridor_clear": true,
+      "report": "Training/Reports/05-vitesse-rival.md",
+      "strict_three_lap_finishes": 9,
+      "strict_trials": 9,
+      "frame_rates": [
+        30,
+        60,
+        144
+      ],
+      "recoveries": 0,
+      "mean_seconds_60": 112.115,
+      "original_mean_seconds_60": 131.09,
+      "policy_weights_unchanged": true
+    },
+    "expert_difficulty": {
+      "date": "2026-11-28",
+      "default_speed_multiplier": 1.35,
+      "boost_multiplier": 1.35,
+      "human_speed_unchanged": true,
+      "scene_human_normal_speed": 90,
+      "scene_human_boost_speed": 110,
+      "rival_normal_speed": 121.5,
+      "rival_boost_speed": 148.5,
+      "strict_trials": 9,
+      "strict_three_lap_finishes": 9,
+      "recoveries": 0,
+      "frame_rates": [
+        30,
+        60,
+        144
+      ],
+      "mean_seconds_60": 89.116,
+      "reference_mean_seconds_60": 113.548,
+      "mean_collisions_60": 6,
+      "reference_mean_collisions_60": 3.333,
+      "policy_weights_unchanged": true,
+      "report": "Training/Reports/06-mode-expert.md",
+      "release_verification": {
+        "default_expert_start_confirmed": true,
+        "trials": 2,
+        "finishes": 2,
+        "recoveries": 0,
+        "exceptions": 0,
+        "items_play_test_passed": 14,
+        "private_banana_template": true
+      }
+    },
+    "balance_review": {
+      "date": "2026-11-29",
+      "runtime_changed": false,
+      "retained_speed_multiplier": 1.35,
+      "candidate_configurations": 6,
+      "completed_races": 24,
+      "report": "Training/Reports/07-compromis-vitesse-contacts.md",
+      "decision": "Keep existing expert settings: no clearly better speed/contact trade-off demonstrated."
+    }
   }
 }

@@ -13,6 +13,7 @@ public sealed class RivalRaceTactics : MonoBehaviour
     public int BoostPasses { get; private set; }
     public int CruiseRequests { get; private set; }
     public int TricksPerformed { get; private set; }
+    public float SpeedMultiplier { get; private set; } = 1;
     Player kart;
     ItemManager items;
     TrackProgress progress;
@@ -28,6 +29,24 @@ public sealed class RivalRaceTactics : MonoBehaviour
         kart = GetComponent<Player>();
         items = GetComponent<ItemManager>();
         progress = GetComponent<TrackProgress>();
+        // Expert difficulty is an explicit rival-only speed advantage. It does
+        // not alter the human's physics or claim that PPO learned a new skill.
+        SpeedMultiplier = float.TryParse(KartRunSettings.Argument("duel-speed", "1.35"),
+            System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+            out float multiplier) ? Mathf.Clamp(multiplier, 1, 1.5f) : 1.35f;
+        kart.desiredMaxSpeed *= SpeedMultiplier;
+        kart.boost_speed *= SpeedMultiplier;
+        kart.max_speed = kart.desiredMaxSpeed;
+        Debug.Log($"RIVAL EXPERT SPEED: multiplier={SpeedMultiplier:F2}, normal={kart.desiredMaxSpeed:F1}, boost={kart.boost_speed:F1}");
+        // The course uses a live scene banana as a spawn template. Protect the
+        // rival's source from being destroyed by another projectile during a race.
+        if (items.banana && items.banana.scene.IsValid())
+        {
+            var templates = new GameObject("Luigi inactive item templates");
+            templates.transform.SetParent(transform, false);
+            templates.SetActive(false);
+            items.banana = Instantiate(items.banana, templates.transform);
+        }
         IsolateInventory();
         items.AutoUseItems = true;
         RebuildRoute();
@@ -159,13 +178,19 @@ public sealed class RivalRaceTactics : MonoBehaviour
     }
     public float AdjustThrottle(float requested)
     {
-        if (!enabled || !kart || requested < .3f || !kart.grounded || kart.GLIDER_FLY || kart.JUMP_PANEL ||
-            kart.HitByBanana_ || kart.HitByShell_ || Mathf.Abs(kart.DriftSide) > .1f || KartEpisode.IsOnGrass(transform)) return requested;
-        float floor = float.TryParse(KartRunSettings.Argument("duel-cruise", "0.85"),System.Globalization.NumberStyles.Float,
+        bool pace = KartRunSettings.Argument("duel-pace", "1") != "0";
+        if (!enabled || !kart || (!pace && (requested < .3f || Mathf.Abs(kart.DriftSide) > .1f)) ||
+            !kart.grounded || kart.GLIDER_FLY || kart.JUMP_PANEL ||
+            kart.HitByBanana_ || kart.HitByShell_ || KartEpisode.IsOnGrass(transform)) return requested;
+        float floor = float.TryParse(KartRunSettings.Argument("duel-cruise", pace ? "1" : "0.85"),System.Globalization.NumberStyles.Float,
             System.Globalization.CultureInfo.InvariantCulture,out float value) ? Mathf.Clamp01(value) : .85f;
         Vector3 guide=KartAgent.PathDirection(transform.position,GetComponent<Rigidbody>().linearVelocity.magnitude,NavigationPath,progress.TrackDirection);
-        if (Vector3.Dot(transform.forward,guide)<.98f || KartAgent.RoadAhead(kart,18,0)!=1 ||
+        if (Vector3.Dot(transform.forward,guide)<(pace ? .95f : .98f) || KartAgent.RoadAhead(kart,18,0)!=1 ||
             KartAgent.RoadAhead(kart,18,-3)!=1 || KartAgent.RoadAhead(kart,18,3)!=1) return requested;
+        // A low policy pedal is safe to override only while both the near and
+        // farther corridor stay on road. Sharp bends and hazards keep PPO's pedal.
+        if (pace && (KartAgent.RoadAhead(kart,30,0)!=1 || KartAgent.RoadAhead(kart,30,-3)!=1 ||
+            KartAgent.RoadAhead(kart,30,3)!=1)) return requested;
         foreach (float angle in FrontAngles)
             foreach (var hit in Physics.RaycastAll(transform.position+transform.up,Quaternion.AngleAxis(angle,transform.up)*transform.forward,35,~0,QueryTriggerInteraction.Ignore))
                 if (!hit.transform.IsChildOf(transform) && Mathf.Abs(Vector3.Dot(hit.normal,transform.up))<.7f) return requested;

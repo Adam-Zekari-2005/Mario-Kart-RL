@@ -1,0 +1,4 @@
+trial,seed,fps,reason,laps,checkpoints,seconds,collisions,grass_seconds,recoveries,human,early_grass_seconds,items_collected,items_used,ramps,boosts,planned_bonuses,cruise_requests,tricks,grass_by_checkpoint,mean_speed,mean_throttle,boost_seconds,mean_road_speed
+0,101042,60,finished,3,63,90.155,6,6.617,0,launch,0.000,6,6,6,3,1,1840,6,0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;1.68;0.00;0.00;0.27;0.00;0.00;0.92;2.08;0.72;0.95;0.00;0.00,75.887,0.725,5.533,75.485
+1,101043,60,finished,3,63,92.472,7,7.833,0,launch,0.000,6,6,6,3,1,1826,6,0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.45;0.00;0.00;0.02;0.00;0.00;1.47;4.02;0.88;1.00;0.00;0.00,73.879,0.709,5.517,74.708
+2,101044,60,finished,3,63,87.121,6,5.317,0,launch,0.000,6,6,6,3,1,1843,6,0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;1.08;0.00;0.00;0.00;0.00;0.00;0.25;2.12;0.80;1.07;0.00;0.00,78.119,0.730,5.533,76.996
