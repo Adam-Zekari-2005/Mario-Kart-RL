@@ -8,6 +8,7 @@ public class ItemManager : MonoBehaviour
 {
     private Player player_script;
     private PlayerSounds playersounds;
+    private RivalRaceTactics raceTactics;
     bool start_select = false;
     public GameObject ItemUI;
     public AudioSource PlaySelectsound;
@@ -88,6 +89,7 @@ public class ItemManager : MonoBehaviour
     {
         player_script = GetComponent<Player>();
         playersounds = GetComponent<PlayerSounds>();
+        raceTactics = GetComponent<RivalRaceTactics>();
         
     }
 
@@ -100,7 +102,8 @@ public class ItemManager : MonoBehaviour
         bool useBackwards = player_script.Controls.GetKeyDown(KeyCode.LeftControl);
         autoIssued = AutoUseItems && player_script.Controls.Autonomous && RACE_MANAGER.RACE_STARTED &&
             !RACE_MANAGER.RACE_COMPLETED && ItemReady && !string.IsNullOrEmpty(current_Item) &&
-            !isBullet && !StarPowerUp && Time.time >= nextAutomaticUse;
+            !isBullet && !StarPowerUp && Time.time >= nextAutomaticUse &&
+            (!raceTactics || raceTactics.CanUseAutomaticItem(current_Item));
         if (autoIssued)
         {
             bool behind = current_Item == "Banana" || current_Item == "TripleBananas" || current_Item == "Bobomb-Hold";
@@ -750,13 +753,13 @@ public class ItemManager : MonoBehaviour
             item_gameobjects[1].SetActive(false);
             clone = Instantiate(banana, BananaSpawnPos.position, BananaSpawnPos.rotation);
             clone.GetComponent<Banana>().Banana_thrown(transform.InverseTransformDirection(GetComponent<Rigidbody>().linearVelocity).z * 200);
-            clone.GetComponent<Banana>().whoThrewBanana = gameObject.name;
+            clone.GetComponent<Banana>().SetOwner(gameObject);
         }
         else
         {
             yield return new WaitForSeconds(0.25f);
             clone = Instantiate(banana, backshellPos.position, BananaSpawnPos.rotation);
-            clone.GetComponent<Banana>().whoThrewBanana = gameObject.name;
+            clone.GetComponent<Banana>().SetOwner(gameObject);
             for (int i = 0; i < 75; i++)
             {
                 if (!StarPowerUp)

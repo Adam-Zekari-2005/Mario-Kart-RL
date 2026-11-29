@@ -11,6 +11,7 @@ param(
     [switch]$Resume,
     [switch]$Graphics,
     [switch]$Editor,
+    [switch]$Expert,
     [ValidateSet('original','balanced')][string]$Profile = 'original',
     [int]$Goal = 6
 )
@@ -24,6 +25,7 @@ if ($Steps -gt 0) { $runArgs += @('--steps', $Steps) }
 if ($Resume) { $runArgs += '--resume' }
 if ($Graphics) { $runArgs += '--graphics' }
 if ($Editor) { $runArgs += '--editor' }
+if ($Expert) { $runArgs += '--expert' }
 $runArgs += @('--profile', $Profile, '--goal', $Goal)
 & $pythonPath @runArgs
 exit $LASTEXITCODE

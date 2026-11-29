@@ -1,0 +1,4 @@
+Banana: spawn protection, opponent vulnerable, owner collisions restored after separation: PASS
+Bullet collision: banana destroyed, kart preserved: PASS
+Recovery: bounded backwards displacement, braking at end, no teleport, no checkpoint credit: PASS
+DEFECT CHECK pass=True, exceptions=False, reason=completed

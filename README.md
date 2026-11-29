@@ -1,6 +1,8 @@
 # Mario Kart RL
 
-Projet Unity 6000.6.4f1 : un joueur humain affronte Luigi pilote par un modele PPO sur Moo Moo Meadows.
+Projet Unity 6000.6.4f1 : un joueur humain affronte Luigi sur Moo Moo Meadows. Le rival combine un modele PPO et une aide de conduite explicite pour anticiper les risques et viser les bonus.
+
+Pour observer sans conduire : arreter le mode Play, puis **Mario Kart > IA > Regarder Luigi (mode spectateur)**. La camera suit Luigi ; Mario est masque et ne participe pas. Le panneau affiche tour, temps, vitesse et objet. **P** met en pause/reprend ; **R** relance la course. Revenir au menu **Jouer contre Luigi** apres avoir arrete Play pour conduire normalement.
 
 Pour jouer : **Mario Kart > IA > Jouer contre Luigi (modele PPO)**, ou choisir Moo Moo Meadows depuis le menu normal. Aucun Python n est necessaire pour jouer. Les menus de diagnostic a direction fixe ne testent pas le modele.
 
@@ -10,11 +12,14 @@ Pour jouer : **Mario Kart > IA > Jouer contre Luigi (modele PPO)**, ou choisir M
 - [Acceleration et vitesse du rival](Training/Reports/05-vitesse-rival.md)
 - [Mode expert : vitesse du rival +35 %](Training/Reports/06-mode-expert.md)
 - [Recherche du compromis vitesse et contacts : essais non retenus](Training/Reports/07-compromis-vitesse-contacts.md)
+- [Conduite et objets : validation precedente](Training/Reports/08-corrections-conduite-objets.md)
+- [Anticipation des obstacles et ciblage des boosters](Training/Reports/09-anticipation-boosters.md)
+- [Correction locale de la sortie du booster](Training/Reports/10-sortie-booster.md)
 - [Modele livre et provenance](Training/Models/model-manifest.json)
 - [Environnement d apprentissage manuel](Migration/Apprentissage.md)
 - [Historique du modele solo a 24 observations](Training/Reports/02-evaluations.md)
 - [Jeu source](SOURCE-README.md) et [migration Unity](Migration/README.md)
 
-Le modele actuel recoit 31 observations, dont la direction detaillee de la route, les obstacles, le sol devant le kart et son etat de drift. Il choisit ses commandes : la trajectoire fournit une observation, pas un pilote de remplacement.
+Le modele actuel recoit 31 observations, dont la direction detaillee de la route, les obstacles, le sol devant le kart et son etat de drift. Il propose acceleration, direction et drift. En course, `RivalTrajectoryPlanner` peut corriger ces commandes apres avoir simule des trajectoires courtes, adapte la vitesse aux virages et conserve une rampe comme cible jusqu'a son passage. Ces corrections sont programmees ; elles ne sont pas des competences nouvellement apprises par PPO.
 
-La validation demande trois tours dans la vraie scene de course, sans aide dans les tests stricts. Des collisions et des passages sur le gazon restent possibles ; les chiffres exacts et les conditions figurent dans le rapport. Les anciens resultats sur un seul tour ne doivent pas etre attribues a cette version.
+La validation demande trois tours dans la vraie scene de course, sans repositionnement automatique dans les tests stricts. Les regles d objets, de freinage et de court recul font partie du rival et sont documentees dans le rapport courant. Des collisions et des passages sur le gazon restent possibles. Les anciens resultats sur un seul tour ne doivent pas etre attribues a cette version.

@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-29",
+  "selected": "safe trick only; additional coasting discarded",
+  "sets": {
+    "boost-trick-reference": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 88.41566666666667,
+      "total_collisions": 2,
+      "total_wall_contacts": 2,
+      "mean_grass_seconds": 2.4443333333333332,
+      "mean_exit_grass_seconds": 2.0033333333333334,
+      "boost_passes": 9,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "seeds": [
+        161042,
+        161043,
+        161044
+      ],
+      "fps": [
+        60
+      ]
+    },
+    "boost-trick-candidate": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 87.543,
+      "total_collisions": 0,
+      "total_wall_contacts": 0,
+      "mean_grass_seconds": 0.8496666666666667,
+      "mean_exit_grass_seconds": 0.78,
+      "boost_passes": 9,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "seeds": [
+        161042,
+        161043,
+        161044
+      ],
+      "fps": [
+        60
+      ]
+    },
+    "boost-trick-spectator": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 87.13333333333334,
+      "total_collisions": 0,
+      "total_wall_contacts": 0,
+      "mean_grass_seconds": 1.2196666666666667,
+      "mean_exit_grass_seconds": 1.0533333333333332,
+      "boost_passes": 9,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "seeds": [
+        191042,
+        191043,
+        191044
+      ],
+      "fps": [
+        144
+      ]
+    }
+  },
+  "overall": {
+    "trials": 6,
+    "three_lap_finishes": 6,
+    "mean_seconds": 87.33816666666667,
+    "total_collisions": 0,
+    "total_wall_contacts": 0,
+    "mean_grass_seconds": 1.0346666666666666,
+    "mean_exit_grass_seconds": 0.9166666666666666,
+    "boost_passes": 18,
+    "teleports": 0,
+    "reverse_recoveries": 0,
+    "own_banana_hits": 0,
+    "seeds": [
+      161042,
+      161043,
+      161044,
+      191042,
+      191043,
+      191044
+    ],
+    "fps": [
+      60,
+      144
+    ]
+  },
+  "grass_exception_enabled": false,
+  "limit": "Brief grass contact remains; zero grass is not established."
+}

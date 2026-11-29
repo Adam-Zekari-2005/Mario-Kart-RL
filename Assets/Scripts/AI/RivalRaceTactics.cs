@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Small race rules around PPO: inventory use, optional route bonuses and
-// acceleration on clear straights. Steering still comes from the neural policy.
+// acceleration on clear straights. RivalTrajectoryPlanner checks PPO's actions.
 public sealed class RivalRaceTactics : MonoBehaviour
 {
     public Transform NavigationPath { get; private set; }
@@ -14,21 +14,39 @@ public sealed class RivalRaceTactics : MonoBehaviour
     public int CruiseRequests { get; private set; }
     public int TricksPerformed { get; private set; }
     public float SpeedMultiplier { get; private set; } = 1;
+    public Vector3[] BonusTargets { get; private set; } = new Vector3[0];
     Player kart;
     ItemManager items;
     TrackProgress progress;
     Transform source;
     GameObject privateUI;
+    float brakingHorizon;
     float nextRamp, nextBoost;
+    bool waitingForBoost;
+    public bool CanPerformTrick
+    {
+        get
+        {
+            if(!waitingForBoost)return true;
+            if(Time.time>=nextBoost)return false;
+            // This plate exits into a bend. An automatic trick must not add
+            // another forced turbo on landing while the exit is already unsafe.
+            var planner=GetComponent<RivalTrajectoryPlanner>();
+            return KartRunSettings.Argument("duel-safe-boost-trick","1")=="0" || !planner || planner.SafeToAccelerate;
+        }
+    }
     static readonly float[] FrontAngles = { -12, 0, 12 };
 
     void Start()
     {
-        if (MooMooRival.LearningSession || KartRunSettings.Argument("duel-tactics", "1") == "0")
+        if ((MooMooRival.LearningSession && !MooMooRival.ExpertTraining) || KartRunSettings.Argument("duel-tactics", "1") == "0")
         { enabled = false; return; }
         kart = GetComponent<Player>();
         items = GetComponent<ItemManager>();
         progress = GetComponent<TrackProgress>();
+        brakingHorizon = float.TryParse(KartRunSettings.Argument("duel-brake", "0.6"),
+            System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,
+            out float horizon) ? Mathf.Clamp(horizon,0,1.2f) : .6f;
         // Expert difficulty is an explicit rival-only speed advantage. It does
         // not alter the human's physics or claim that PPO learned a new skill.
         SpeedMultiplier = float.TryParse(KartRunSettings.Argument("duel-speed", "1.35"),
@@ -47,9 +65,47 @@ public sealed class RivalRaceTactics : MonoBehaviour
             templates.SetActive(false);
             items.banana = Instantiate(items.banana, templates.transform);
         }
-        IsolateInventory();
-        items.AutoUseItems = true;
+        if (!MooMooRival.LearningSession)
+        {
+            IsolateInventory();
+            items.AutoUseItems = true;
+        }
         RebuildRoute();
+    }
+    public bool CanUseAutomaticItem(string item)
+    {
+        if (!enabled || KartRunSettings.Argument("duel-item-tactics", "1") == "0") return true;
+        var driver = GetComponent<MooMooRival>();
+        if (driver && driver.IsReversing) return false;
+        bool banana = item == "Banana" || item == "TripleBananas";
+        bool boost = item == "Mushroom" || item == "TripleMushroom" || item == "GoldenMushroom";
+        bool ricochet = item == "GreenShell" || item == "TripleGreenShells";
+        if (boost || ricochet)
+        {
+            var planner=GetComponent<RivalTrajectoryPlanner>();
+            if (boost && planner && !planner.SafeToAccelerate) return false;
+            if (kart.REALCURRENTSPEED<35 || kart.GLIDER_FLY || kart.JUMP_PANEL || WallThreat(1)) return false;
+            Vector3 forwardGuide=KartAgent.PathDirection(transform.position,kart.REALCURRENTSPEED,NavigationPath,progress.TrackDirection);
+            return Vector3.Dot(transform.forward,forwardGuide)>.93f;
+        }
+        if (!banana && item != "Bobomb-Hold") return true;
+        if (item == "Banana" && !items.CurrentTrailingItem) return true; // hold defensively
+        if (!kart.grounded || kart.GLIDER_FLY || kart.JUMP_PANEL || kart.REALCURRENTSPEED < 25 ||
+            KartEpisode.IsOnGrass(transform)) return false;
+        Vector3 guide = KartAgent.PathDirection(transform.position,kart.REALCURRENTSPEED,NavigationPath,progress.TrackDirection);
+        if (Mathf.Abs(kart.DriftSide) > .1f || Vector3.Dot(transform.forward,guide) < .97f ||
+            KartAgent.RoadAhead(kart,25,0)!=1 || KartAgent.RoadAhead(kart,25,-3)!=1 || KartAgent.RoadAhead(kart,25,3)!=1) return false;
+        int laps = Object.FindAnyObjectByType<RACE_MANAGER>().MAXLAPS;
+        if (progress.CompletedLaps >= laps - 1) return true; // no return past this hazard
+        foreach (var competitor in Object.FindAnyObjectByType<RACE_MANAGER>().lapCounters)
+        {
+            if (!competitor || competitor.gameObject == gameObject) continue;
+            Vector3 local = transform.InverseTransformPoint(competitor.transform.position);
+            var competitorBody = competitor.GetComponent<Rigidbody>();
+            if (local.z < -10 && local.z > -45 && Mathf.Abs(local.x) < 6 && competitorBody &&
+                Vector3.Dot(competitorBody.linearVelocity,transform.forward) > 20) return true;
+        }
+        return false; // keep a defensive item rather than seed our next lap
     }
     void Update()
     {
@@ -81,7 +137,7 @@ public sealed class RivalRaceTactics : MonoBehaviour
             .Concat(GetComponentsInChildren<SkinnedMeshRenderer>().Where(r => r.enabled)).Distinct().ToArray();
         items.normalMaterials = items.playerRenderers.Select(r => r.sharedMaterial).ToArray();
     }
-    struct Bonus { public float arc; public Vector3 offset; }
+    struct Bonus { public float arc; public Vector3 offset,center; public List<Vector3> detour; public float entry,exit; }
     void RebuildRoute()
     {
         source = items.path;
@@ -112,7 +168,8 @@ public sealed class RivalRaceTactics : MonoBehaviour
         float length = arcs[n];
         var bonuses = new List<Bonus>();
         if (KartRunSettings.Argument("duel-route-bonuses", "1") != "0")
-            foreach (var feature in FindObjectsByType<Collider>(FindObjectsSortMode.None))
+            foreach (var feature in FindObjectsByType<Collider>(FindObjectsSortMode.None)
+                .OrderByDescending(c=>c.CompareTag("GliderPanel")))
             {
                 if (!feature.isTrigger || (!feature.CompareTag("TrickCollider") && !feature.CompareTag("GliderPanel"))) continue;
                 if (Mathf.Max(feature.bounds.size.x, feature.bounds.size.z) > 60) continue;
@@ -132,29 +189,59 @@ public sealed class RivalRaceTactics : MonoBehaviour
                 Vector3 offset = Vector3.ProjectOnPlane(center-projection, Vector3.up);
                 bool safe = true;
                 // Do not lure the kart across grass to reach a tempting bonus.
-                for (float d=-45; d<=45; d+=4)
+                for (float d=-90; d<=90; d+=4)
                 {
-                    float weight = Mathf.SmoothStep(0,1,1-Mathf.Abs(d)/45);
+                    float weight = Mathf.SmoothStep(0,1,1-Mathf.Abs(d)/90);
                     if (!RoadAt(At(arc+d,points,arcs) + offset*weight)) { safe=false; break; }
                 }
-                if (safe) bonuses.Add(new Bonus { arc=arc, offset=offset });
+                if (safe) bonuses.Add(new Bonus { arc=arc, offset=offset,center=center });
+                else if(arc>110 && arc+110<length)
+                {
+                    var planner=GetComponent<RivalTrajectoryPlanner>();
+                    if(!planner)continue;
+                    Vector3 start=At(arc-110,points,arcs),end=At(arc+110,points,arcs);
+                    var approach=RivalBonusRoute.Find(start,center,planner);
+                    var departure=RivalBonusRoute.Find(center,end,planner);
+                    if(approach!=null && departure!=null)
+                    {
+                        approach.AddRange(departure.Skip(1));
+                        bonuses.Add(new Bonus{arc=arc,detour=approach,entry=arc-110,exit=arc+110,center=center});
+                    }
+                }
             }
         PlannedBonuses = bonuses.Count;
+        BonusTargets=bonuses.Select(b=>b.center).ToArray();
         NavigationPath = new GameObject("Luigi race route").transform;
         NavigationPath.gameObject.hideFlags = HideFlags.HideInHierarchy;
         for (float s=0; s<length; s+=5)
         {
+            var detour=bonuses.FirstOrDefault(b=>b.detour!=null && s>=b.entry && s<b.exit);
+            if(detour.detour!=null)
+            {
+                for(int j=0;j<detour.detour.Count-1;j++)
+                {
+                    Vector3 a=detour.detour[j],b=detour.detour[j+1];
+                    int count=Mathf.CeilToInt(Vector3.Distance(a,b)/4);
+                    for(int k=0;k<count;k++)AddRoutePoint(Vector3.Lerp(a,b,k/(float)count));
+                }
+                AddRoutePoint(detour.detour[detour.detour.Count-1]);s=detour.exit;continue;
+            }
             Vector3 point = At(s,points,arcs);
             foreach (var bonus in bonuses)
             {
+                if(bonus.detour!=null)continue;
                 float delta = Mathf.Abs(s-bonus.arc);
                 delta = Mathf.Min(delta,length-delta);
-                if (delta < 45) point += bonus.offset * Mathf.SmoothStep(0,1,1-delta/45);
+                if (delta < 90) point += bonus.offset * Mathf.SmoothStep(0,1,1-delta/90);
             }
-            var node = new GameObject("Route point").transform;
-            node.SetParent(NavigationPath,false); node.position=point;
+            AddRoutePoint(point);
         }
         Debug.Log($"RIVAL RACE ROUTE: {PlannedBonuses} reachable bonuses; early bend adjusted.");
+    }
+    void AddRoutePoint(Vector3 point)
+    {
+        var node=new GameObject("Route point").transform;
+        node.SetParent(NavigationPath,false);node.position=point;
     }
     static Vector3 At(float arc, Vector3[] points, float[] arcs)
     {
@@ -176,12 +263,24 @@ public sealed class RivalRaceTactics : MonoBehaviour
         }
         return road;
     }
+    bool WallThreat(float horizon)
+    {
+        float speed=Mathf.Max(0,kart.REALCURRENTSPEED);
+        if(speed<35)return false;
+        foreach(var hit in Physics.SphereCastAll(transform.position+transform.up,.7f,transform.forward,
+            Mathf.Clamp(speed*horizon,10,110),~0,QueryTriggerInteraction.Ignore))
+            if(!hit.transform.IsChildOf(transform) && hit.distance>.1f &&
+                (hit.collider.CompareTag("fence") || hit.collider.name.Contains("kanban")) &&
+                Mathf.Abs(Vector3.Dot(hit.normal,transform.up))<.5f) return true;
+        return false;
+    }
     public float AdjustThrottle(float requested)
     {
         bool pace = KartRunSettings.Argument("duel-pace", "1") != "0";
         if (!enabled || !kart || (!pace && (requested < .3f || Mathf.Abs(kart.DriftSide) > .1f)) ||
             !kart.grounded || kart.GLIDER_FLY || kart.JUMP_PANEL ||
             kart.HitByBanana_ || kart.HitByShell_ || KartEpisode.IsOnGrass(transform)) return requested;
+        if (brakingHorizon>0 && WallThreat(brakingHorizon)) return Mathf.Min(requested,.1f);
         float floor = float.TryParse(KartRunSettings.Argument("duel-cruise", pace ? "1" : "0.85"),System.Globalization.NumberStyles.Float,
             System.Globalization.CultureInfo.InvariantCulture,out float value) ? Mathf.Clamp01(value) : .85f;
         Vector3 guide=KartAgent.PathDirection(transform.position,GetComponent<Rigidbody>().linearVelocity.magnitude,NavigationPath,progress.TrackDirection);
@@ -197,7 +296,20 @@ public sealed class RivalRaceTactics : MonoBehaviour
         if (requested < floor) CruiseRequests++;
         return Mathf.Max(requested,floor);
     }
-    void OnTriggerEnter(Collider other) => RecordBonus(other);
+    void OnTriggerEnter(Collider other)
+    {
+        RecordBonus(other);
+        if(other.CompareTag("TrickCollider"))
+        {
+            // The blue ramp's tall trick volume starts before the thin boost
+            // plate. Jumping on entry can skip the plate entirely.
+            waitingForBoost=false;
+            foreach(var panel in Physics.OverlapSphere(other.bounds.center,7,~0,QueryTriggerInteraction.Collide))
+                if(panel.isTrigger && panel.CompareTag("GliderPanel") &&
+                    Mathf.Max(panel.bounds.size.x,panel.bounds.size.z)<60)waitingForBoost=true;
+        }
+    }
+    void OnTriggerExit(Collider other){if(other.CompareTag("TrickCollider"))waitingForBoost=false;}
     void OnCollisionEnter(Collision collision) => RecordBonus(collision.collider);
     void RecordBonus(Collider other)
     {

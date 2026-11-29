@@ -22,6 +22,8 @@ public static class RivalItemsPlayCheck
     { if(SessionState.GetInt(Key,0)==1 && (type==LogType.Exception || type==LogType.Error)) failed=true; }
     public static void Run()
     {
+        // Frozen-kart inventory test: strategic driving windows are tested in races.
+        Environment.SetEnvironmentVariable("DUEL_ITEM_TACTICS", "0");
         SessionState.SetInt(Key,1);
         SessionState.SetString(Key+"deadline",DateTime.UtcNow.AddMinutes(4).Ticks.ToString());
         EditorSceneManager.OpenScene("Assets/Scenes/MooMooMeadows.unity");

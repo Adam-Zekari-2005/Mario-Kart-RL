@@ -1,0 +1,9 @@
+BOOST CHECK panel=Mario passed=True
+BOOST CHECK panel=Luigi - rival PPO passed=True
+BOOST CHECK drift charge=0 duration=0 passed=True
+BOOST CHECK drift charge=1,49 duration=0 passed=True
+BOOST CHECK drift charge=1,5 duration=0,75 passed=True
+BOOST CHECK drift charge=3,9 duration=0,75 passed=True
+BOOST CHECK drift charge=4 duration=1,5 passed=True
+BOOST CHECK drift charge=7 duration=2,5 passed=True
+BOOST CHECK autonomous charge and release passed=True

@@ -1,0 +1,1 @@
+SPECTATOR CHECK pass=True, errors=False: AI progressed; human stationary; camera followed; pause/resume and replay passed

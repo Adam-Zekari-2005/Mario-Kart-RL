@@ -23,9 +23,16 @@ public sealed class MooMooRival : Agent
     DontGoThroughThings sweep;
     KartEpisode learningEpisode;
     float stuckTime, furthestProgress;
+    Vector3 motionAnchor;
+    float stillTime, reverseRemaining, nextReverse;
+    float reverseSide;
+    bool reversedSinceProgress;
+    public int ReverseRecoveries { get; private set; }
+    public bool IsReversing => reverseRemaining > 0;
     public int RecoveryCount { get; private set; }
     public static bool LearningSession => KartRunSettings.Argument("kart-track", "moo") == "duel" &&
         (KartRunSettings.Mode == "train" || KartRunSettings.Mode == "evaluate");
+    public static bool ExpertTraining => LearningSession && KartRunSettings.Argument("duel-expert-train", "0") == "1";
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Register()
@@ -60,11 +67,11 @@ public sealed class MooMooRival : Agent
             episode.targetLaps = 3;
             episode.checkpointGoal = 0;
             episode.rewardPerMetre = .05f;
-            episode.collisionPenalty = 2f;
-            episode.grassPenaltyPerSecond = 1f;
+            episode.collisionPenalty = ExpertTraining ? 6f : 2f;
+            episode.grassPenaltyPerSecond = ExpertTraining ? 2f : 1f;
             episode.rewardProgressOnGrass = false;
-            episode.timePenaltyPerSecond = .05f;
-            episode.failurePenalty = -5;
+            episode.timePenaltyPerSecond = ExpertTraining ? .2f : .05f;
+            episode.failurePenalty = ExpertTraining ? -20 : -5;
             episode.stuckSeconds = 6;
             episode.maximumSeconds = 180;
             rival.gameObject.AddComponent<KartRunRecorder>();
@@ -84,6 +91,7 @@ public sealed class MooMooRival : Agent
         foreach (var listener in rival.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
         Resources.Load<DuelDriverAppearance>("DuelLuigi").Apply(rival);
         rival.gameObject.AddComponent<RivalRaceTactics>();
+        rival.gameObject.AddComponent<RivalTrajectoryPlanner>();
         Physics.SyncTransforms();
         var parameters = rival.gameObject.AddComponent<BehaviorParameters>();
         parameters.BehaviorName = "Kart";
@@ -108,6 +116,7 @@ public sealed class MooMooRival : Agent
         kart.Controls.SetAutonomous(true);
         safePosition = body.position;
         safeRotation = body.rotation;
+        motionAnchor = body.position;
         sweep = GetComponent<DontGoThroughThings>();
         if (LearningSession)
         {
@@ -140,8 +149,13 @@ public sealed class MooMooRival : Agent
         if (!progress.IsReady || !RACE_MANAGER.RACE_STARTED) return;
         progress.Sample();
         if (progress.ProgressMetres > furthestProgress + .1f)
-        { furthestProgress = progress.ProgressMetres; stuckTime = 0; }
+        { furthestProgress = progress.ProgressMetres; stuckTime = 0; reversedSinceProgress = false; }
         else stuckTime += Time.fixedDeltaTime;
+        if ((body.position-motionAnchor).sqrMagnitude > 1)
+        { motionAnchor = body.position; stillTime = 0; }
+        else stillTime += Time.fixedDeltaTime;
+        if (kart.HitByBanana_ || kart.HitByShell_)
+        { stillTime = 0; motionAnchor = body.position; nextReverse = Time.time + 1.5f; }
         if (LearningSession && !Academy.Instance.IsCommunicatorOn)
         {
             Debug.LogError("Duel learning requires the Python trainer.");
@@ -173,6 +187,7 @@ public sealed class MooMooRival : Agent
             }
             return;
         }
+        if (!LearningSession && HandleReverseRecovery()) return;
         if (kart.GLIDER_FLY || kart.JUMP_PANEL || GetComponent<ItemManager>().isBullet)
         {
             offTrackTime = 0;
@@ -206,6 +221,49 @@ public sealed class MooMooRival : Agent
         else RequestAction();
     }
 
+    bool HandleReverseRecovery()
+    {
+        if (reverseRemaining > 0)
+        {
+            reverseRemaining -= Time.fixedDeltaTime;
+            kart.Controls.SetRaceActions(-reverseSide, -.55f, false);
+            if (reverseRemaining <= 0)
+            {
+                // End the bounded manoeuvre inside the checked rear corridor;
+                // otherwise the arcade motor keeps rolling backwards for seconds.
+                kart.currentspeed = 0;
+                body.linearVelocity -= Vector3.Project(body.linearVelocity,transform.forward);
+                kart.Controls.SetRaceActions(0, 0, false);
+                stillTime = 0;
+                motionAnchor = body.position;
+            }
+            return true;
+        }
+        if (KartRunSettings.Argument("duel-unstick", "1") == "0" || Time.time < nextReverse || reversedSinceProgress ||
+            stuckTime < 1.2f || stillTime < 1 || !kart.grounded || kart.GLIDER_FLY || kart.JUMP_PANEL ||
+            kart.HitByBanana_ || kart.HitByShell_ || GetComponent<ItemManager>().isBullet) return false;
+        // Reverse only into a verified road corridor, without a wall behind.
+        if (KartAgent.RoadAhead(kart,-4,0)!=1 || KartAgent.RoadAhead(kart,-8,0)!=1) return false;
+        foreach (var obstacle in Physics.OverlapSphere(body.position-transform.forward*2+transform.up,.7f,~0,QueryTriggerInteraction.Ignore))
+            if (!obstacle.transform.IsChildOf(transform)) return false;
+        foreach (var hit in Physics.SphereCastAll(body.position+transform.up,.8f,-transform.forward,9,~0,QueryTriggerInteraction.Ignore))
+            if (hit.distance>.1f && !hit.transform.IsChildOf(transform) && Mathf.Abs(Vector3.Dot(hit.normal,transform.up))<.5f) return false;
+        Vector3 guide = KartAgent.PathDirection(body.position,30,GetComponent<RivalRaceTactics>().NavigationPath,progress.TrackDirection);
+        reverseSide = Mathf.Sign(Vector3.Dot(guide,transform.right));
+        if(KartAgent.RoadAhead(kart,-4,-2)!=1 || KartAgent.RoadAhead(kart,-8,-2)!=1 ||
+            KartAgent.RoadAhead(kart,-4,2)!=1 || KartAgent.RoadAhead(kart,-8,2)!=1) reverseSide=0;
+        kart.stopDrift();
+        kart.Boost_time = 0;
+        // The kart is physically stationary; discard stale commanded motor speed.
+        kart.currentspeed = Mathf.Clamp(Vector3.Dot(body.linearVelocity,transform.forward),-2,2);
+        reverseRemaining = .5f;
+        nextReverse = Time.time + 5;
+        ReverseRecoveries++;
+        reversedSinceProgress = true;
+        kart.Controls.SetRaceActions(-reverseSide,-.55f,false);
+        return true;
+    }
+
     void Recover()
     {
         RecoveryCount++;
@@ -222,6 +280,7 @@ public sealed class MooMooRival : Agent
         kart.Controls.SetAutonomous(true);
         kart.Controls.SetRaceActions(0, 0, false);
         offTrackTime = stuckTime = 0;
+        stillTime = 0; motionAnchor = body.position; reversedSinceProgress = false;
         Physics.SyncTransforms();
         Debug.Log("PPO rival recovered after leaving the track or becoming stuck.");
     }
@@ -240,11 +299,16 @@ public sealed class MooMooRival : Agent
 
     public override void OnActionReceived(ActionBuffers actions)
     {
-        if (!RACE_MANAGER.RACE_STARTED || RACE_MANAGER.RACE_COMPLETED) return;
+        if (!RACE_MANAGER.RACE_STARTED || RACE_MANAGER.RACE_COMPLETED || reverseRemaining > 0) return;
         float throttle = KartAgent.ForwardThrottle(actions.ContinuousActions[0]);
         var tactics = GetComponent<RivalRaceTactics>();
         if (tactics) throttle = tactics.AdjustThrottle(throttle);
-        kart.Controls.SetRaceActions(actions.ContinuousActions[1], throttle, actions.DiscreteActions[0] == 1);
+        float steering=actions.ContinuousActions[1];
+        bool drift=actions.DiscreteActions[0]==1;
+        var planner=GetComponent<RivalTrajectoryPlanner>();
+        if(planner)planner.Guide(ref steering,ref throttle,ref drift);
+        if(tactics && !tactics.CanPerformTrick)drift=false;
+        kart.Controls.SetRaceActions(steering,throttle,drift);
     }
 }
 

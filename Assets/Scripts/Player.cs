@@ -120,6 +120,7 @@ public class Player : MonoBehaviour
 
     //shell and banana
     public bool HitByBanana_ = false;
+    public int OwnBananaHits { get; private set; }
     public bool HitByShell_ = false;
     [HideInInspector]
     public bool playSpinAnim = true;
@@ -246,6 +247,8 @@ public class Player : MonoBehaviour
 
     public bool TryPerformTrick()
     {
+        var tactics=Controls.Autonomous?GetComponent<RivalRaceTactics>():null;
+        if(tactics && !tactics.CanPerformTrick)return false;
         if (!trickAvailable || REALCURRENTSPEED <= 40 || GLIDER_FLY || !RACE_MANAGER.RACE_STARTED || RACE_MANAGER.RACE_COMPLETED) return false;
         trickAvailable = false;
         trickBoostPending = true;
@@ -597,9 +600,13 @@ public class Player : MonoBehaviour
         }
         if (collision.gameObject.tag == "Banana")//regular banana
         {
-            if(collision.gameObject.GetComponent<Banana>().lifetime > 0.2f && !item_manager.StarPowerUp && !item_manager.isBullet)
+            if(collision.gameObject.GetComponent<Banana>().CanHit(gameObject) && !item_manager.StarPowerUp && !item_manager.isBullet)
             {
-                StartCoroutine(hitByBanana());
+                if (!HitByBanana_ && !HitByShell_)
+                {
+                    if (collision.gameObject.GetComponent<Banana>().whoThrewBanana == gameObject.name) OwnBananaHits++;
+                    StartCoroutine(hitByBanana());
+                }
                 Destroy(collision.gameObject);
             }
             if (item_manager.StarPowerUp)
@@ -608,7 +615,7 @@ public class Player : MonoBehaviour
             }
             if (item_manager.isBullet)
             {
-                Destroy(gameObject);
+                Destroy(collision.gameObject);
             }
         }
        
