@@ -1,0 +1,11 @@
+Eight-character race integration check
+Seven AI drivers share Resources/Kart.onnx; no model or trainer changes.
+Final visual fit: 0.74 (Toad, Maskass, Waluigi, Lemmy, Baby Mario); 0.96 (Peach, Luigi).
+Visuals checked individually after the race test; collision bodies unchanged.
+ROSTER GRID passed=True count=8 names=Maskass,Toad,Bébé Mario,Waluigi,Lemmy,Peach,Luigi
+ROSTER PROGRESS t=0 Maskass:0 laps, recoveries=0;Toad:0 laps, recoveries=0;Bébé Mario:0 laps, recoveries=0;Waluigi:0 laps, recoveries=0;Lemmy:0 laps, recoveries=0;Peach:0 laps, recoveries=0;Luigi:0 laps, recoveries=0
+ROSTER PROGRESS t=30 Maskass:0 laps, recoveries=0;Toad:0 laps, recoveries=0;Bébé Mario:0 laps, recoveries=0;Waluigi:1 laps, recoveries=0;Lemmy:0 laps, recoveries=0;Peach:0 laps, recoveries=0;Luigi:0 laps, recoveries=0
+ROSTER PROGRESS t=60 Maskass:1 laps, recoveries=0;Toad:1 laps, recoveries=1;Bébé Mario:1 laps, recoveries=0;Waluigi:1 laps, recoveries=0;Lemmy:1 laps, recoveries=0;Peach:1 laps, recoveries=0;Luigi:2 laps, recoveries=0
+ROSTER PROGRESS t=90 Maskass:2 laps, recoveries=0;Toad:2 laps, recoveries=1;Bébé Mario:2 laps, recoveries=0;Waluigi:2 laps, recoveries=0;Lemmy:2 laps, recoveries=0;Peach:2 laps, recoveries=0;Luigi:3 laps, recoveries=0
+ROSTER RESULTS Luigi,Lemmy,Peach,Maskass,Toad,Waluigi,Bébé Mario,Mario
+ROSTER CHECK passed=True allSevenFinished=True

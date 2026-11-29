@@ -21,6 +21,7 @@ public static class MooMooDuelCheck
     }
     public static void Run()
     {
+        Environment.SetEnvironmentVariable("RACE_OPPONENTS", "1");
         SessionState.SetInt(Key,1);
         SessionState.SetString(Key+"deadline", DateTime.UtcNow.AddMinutes(6).Ticks.ToString());
         EditorSceneManager.OpenScene("Assets/Scenes/MooMooMeadows.unity");

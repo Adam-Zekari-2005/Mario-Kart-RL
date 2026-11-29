@@ -72,11 +72,7 @@ public class LapCounter : MonoBehaviour
                 LAPCOUNT++;
                 if (LAPCOUNT > rm.MAXLAPS)
                 {
-                    int finished = 0;
-                    foreach (var racer in rm.lapCounters)
-                        if (racer && racer != this && racer.endPosition > 0) finished++;
-                    endPosition = finished + 1;
-                    rm.calculateRacerPosition();
+                    RecordFinish();
                 }
                 for (int i = 0; i < checkpointsVisited.Length; i++)
                 {
@@ -106,6 +102,18 @@ public class LapCounter : MonoBehaviour
 
 
 
+    }
+
+    // Called once by the checkpoint counter or the rival's validated lap tracker.
+    public void RecordFinish()
+    {
+        if (endPosition > 0) return;
+        LAPCOUNT = rm.MAXLAPS + 1;
+        int finished = 0;
+        foreach (var racer in rm.lapCounters)
+            if (racer && racer != this && racer.endPosition > 0) finished++;
+        endPosition = finished + 1;
+        rm.calculateRacerPosition();
     }
 
     bool checkAllPoints()
