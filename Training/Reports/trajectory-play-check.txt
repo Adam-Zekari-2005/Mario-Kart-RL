@@ -1,0 +1,1 @@
+TRAJECTORY PLAY CHECK pass=True, errors=False: 3 laps, ramps=6, boost plate passes=3, checks=860, corrections=486; trick timing fixture passed

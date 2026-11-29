@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-29",
+  "onnx_sha256": "e0a52a8ad05179f3e156ae7b2ae70f689f1567095150cf2aef237baa4401a786",
+  "policy_changed_in_this_iteration": false,
+  "runtime_kind": "PPO plus explicit trajectory supervisor",
+  "sets": {
+    "trajectory-release-60": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 88.41566666666667,
+      "mean_collisions": 0.6666666666666666,
+      "total_collisions": 2,
+      "mean_wall_contacts": 0.6666666666666666,
+      "mean_grass_seconds": 2.4443333333333332,
+      "total_boost_passes": 9,
+      "total_ramp_passes": 18,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "maximum_stationary_seconds": 0.15,
+      "trajectory_correction_fraction": 0.5872586872586872,
+      "seeds": [
+        161042,
+        161043,
+        161044
+      ],
+      "fps": [
+        60
+      ]
+    },
+    "trajectory-release-30": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 86.73266666666666,
+      "mean_collisions": 0,
+      "total_collisions": 0,
+      "mean_wall_contacts": 0,
+      "mean_grass_seconds": 0.22233333333333336,
+      "total_boost_passes": 9,
+      "total_ramp_passes": 18,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "maximum_stationary_seconds": 0.133,
+      "trajectory_correction_fraction": 0.589237320944638,
+      "seeds": [
+        181042,
+        181043,
+        181044
+      ],
+      "fps": [
+        30
+      ]
+    },
+    "trajectory-release-spectator": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 86.925,
+      "mean_collisions": 0,
+      "total_collisions": 0,
+      "mean_wall_contacts": 0,
+      "mean_grass_seconds": 2.0116666666666667,
+      "total_boost_passes": 9,
+      "total_ramp_passes": 18,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "maximum_stationary_seconds": 0.118,
+      "trajectory_correction_fraction": 0.5798747063429914,
+      "seeds": [
+        191042,
+        191043,
+        191044
+      ],
+      "fps": [
+        144
+      ]
+    }
+  },
+  "overall": {
+    "trials": 9,
+    "three_lap_finishes": 9,
+    "mean_seconds": 87.35777777777778,
+    "mean_collisions": 0.2222222222222222,
+    "total_collisions": 2,
+    "mean_wall_contacts": 0.2222222222222222,
+    "mean_grass_seconds": 1.5594444444444444,
+    "total_boost_passes": 27,
+    "total_ramp_passes": 54,
+    "teleports": 0,
+    "reverse_recoveries": 0,
+    "own_banana_hits": 0,
+    "maximum_stationary_seconds": 0.15,
+    "trajectory_correction_fraction": 0.585479487511324,
+    "seeds": [
+      161042,
+      161043,
+      161044,
+      181042,
+      181043,
+      181044,
+      191042,
+      191043,
+      191044
+    ],
+    "fps": [
+      30,
+      60,
+      144
+    ]
+  },
+  "paired_60fps": {
+    "before": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 90.61066666666667,
+      "mean_collisions": 3.6666666666666665,
+      "total_collisions": 11,
+      "mean_wall_contacts": 2.6666666666666665,
+      "mean_grass_seconds": 6.55,
+      "total_boost_passes": 5,
+      "total_ramp_passes": 14,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "maximum_stationary_seconds": 0.15,
+      "trajectory_correction_fraction": 0.0,
+      "seeds": [
+        161042,
+        161043,
+        161044
+      ],
+      "fps": [
+        60
+      ]
+    },
+    "after": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 88.41566666666667,
+      "mean_collisions": 0.6666666666666666,
+      "total_collisions": 2,
+      "mean_wall_contacts": 0.6666666666666666,
+      "mean_grass_seconds": 2.4443333333333332,
+      "total_boost_passes": 9,
+      "total_ramp_passes": 18,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "maximum_stationary_seconds": 0.15,
+      "trajectory_correction_fraction": 0.5872586872586872,
+      "seeds": [
+        161042,
+        161043,
+        161044
+      ],
+      "fps": [
+        60
+      ]
+    }
+  },
+  "all_tests_rescue_disabled": true,
+  "human_behavior": "five-second launch in duel; hidden and disabled in spectator",
+  "impact_definition": "OnCollisionEnter, horizontal normal and normal relative speed >= 2, 0.75 s debounce"
+}

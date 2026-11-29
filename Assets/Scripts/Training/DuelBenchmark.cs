@@ -13,6 +13,9 @@ public sealed class DuelBenchmark : MonoBehaviour
     float elapsed, idle, best, grass;
     float earlyGrass;
     float speedIntegral, throttleIntegral, boostSeconds, roadSeconds, roadSpeedIntegral;
+    float longestIdle, stationary, longestStationary;
+    Vector3 previousPosition;
+    int wallContacts;
     readonly float[] grassByCheckpoint = new float[21];
     readonly float[] sectorSeconds = new float[21], sectorSpeed = new float[21], sectorThrottle = new float[21];
     int collisions;
@@ -20,6 +23,7 @@ public sealed class DuelBenchmark : MonoBehaviour
     float nextImpact;
     Player human;
     static int trial;
+    public static int Trial=>trial;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Register()
@@ -38,6 +42,7 @@ public sealed class DuelBenchmark : MonoBehaviour
         rival = FindAnyObjectByType<MooMooRival>();
         if (!rival) throw new InvalidOperationException("No PPO rival in the real race scene.");
         progress = rival.GetComponent<TrackProgress>();
+        previousPosition = rival.transform.position;
         human = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         if (KartRunSettings.Argument("duel-human", "idle") == "launch") human.Controls.SetAutonomous(true);
         rival.gameObject.AddComponent<DuelImpactCounter>().owner = this;
@@ -87,6 +92,11 @@ public sealed class DuelBenchmark : MonoBehaviour
         progress.Sample();
         if (progress.ProgressMetres > best + .1f) { best = progress.ProgressMetres; idle = 0; }
         else idle += Time.deltaTime;
+        longestIdle = Mathf.Max(longestIdle, idle);
+        float moved = Vector3.ProjectOnPlane(rival.transform.position - previousPosition, Vector3.up).magnitude;
+        stationary = moved < Time.deltaTime * 2 ? stationary + Time.deltaTime : 0;
+        longestStationary = Mathf.Max(longestStationary, stationary);
+        previousPosition = rival.transform.position;
         if (KartEpisode.IsOnGrass(rival.transform))
         {
             grass += Time.deltaTime;
@@ -111,7 +121,8 @@ public sealed class DuelBenchmark : MonoBehaviour
                 (sectorSpeed[i] / Mathf.Max(.001f, sectorSeconds[i])).ToString("F3", CultureInfo.InvariantCulture),
                 (sectorThrottle[i] / Mathf.Max(.001f, sectorSeconds[i])).ToString("F3", CultureInfo.InvariantCulture),
                 grassByCheckpoint[i].ToString("F3", CultureInfo.InvariantCulture)) + "\n");
-        if (!File.Exists(path)) File.WriteAllText(path, "trial,seed,fps,reason,laps,checkpoints,seconds,collisions,grass_seconds,recoveries,human,early_grass_seconds,items_collected,items_used,ramps,boosts,planned_bonuses,cruise_requests,tricks,grass_by_checkpoint,mean_speed,mean_throttle,boost_seconds,mean_road_speed\n");
+        var planner=rival.GetComponent<RivalTrajectoryPlanner>();
+        if (!File.Exists(path)) File.WriteAllText(path, "trial,seed,fps,reason,laps,checkpoints,seconds,collisions,grass_seconds,recoveries,human,early_grass_seconds,items_collected,items_used,ramps,boosts,planned_bonuses,cruise_requests,tricks,grass_by_checkpoint,mean_speed,mean_throttle,boost_seconds,mean_road_speed,own_banana_hits,wall_contacts,longest_no_progress,longest_stationary,reverse_recoveries,trajectory_checks,trajectory_corrections,hazard_corrections,curve_brakes,boost_cuts\n");
         File.AppendAllText(path, string.Join(",", trial, KartRunSettings.BaseSeed + trial,
             Time.captureFramerate, reason, progress.CompletedLaps, progress.CheckpointsPassed,
             elapsed.ToString("F3", CultureInfo.InvariantCulture), collisions,
@@ -124,7 +135,12 @@ public sealed class DuelBenchmark : MonoBehaviour
             (speedIntegral / elapsed).ToString("F3", CultureInfo.InvariantCulture),
             (throttleIntegral / elapsed).ToString("F3", CultureInfo.InvariantCulture),
             boostSeconds.ToString("F3", CultureInfo.InvariantCulture),
-            (roadSpeedIntegral / Mathf.Max(.001f,roadSeconds)).ToString("F3", CultureInfo.InvariantCulture)) + "\n");
+            (roadSpeedIntegral / Mathf.Max(.001f,roadSeconds)).ToString("F3", CultureInfo.InvariantCulture),
+            rival.GetComponent<Player>().OwnBananaHits, wallContacts,
+            longestIdle.ToString("F3", CultureInfo.InvariantCulture),
+            longestStationary.ToString("F3", CultureInfo.InvariantCulture), rival.ReverseRecoveries,
+            planner?planner.Plans:0,planner?planner.Corrections:0,planner?planner.HazardAvoidances:0,
+            planner?planner.CurveBrakes:0,planner?planner.BoostCuts:0) + "\n");
         Debug.Log($"DUEL BENCHMARK {trial}: {reason}, laps={progress.CompletedLaps}, cp={progress.CheckpointsPassed}, time={elapsed:F1}");
         trial++;
         if (trial >= int.Parse(KartRunSettings.Argument("duel-trials", "5"))) Application.Quit();
@@ -142,6 +158,7 @@ public sealed class DuelBenchmark : MonoBehaviour
             if (Mathf.Abs(Vector3.Dot(contact.normal, rival.transform.up)) < .5f && Mathf.Abs(Vector3.Dot(hit.relativeVelocity, contact.normal)) >= 2)
             {
                 collisions++; nextImpact = elapsed + .75f;
+                if (hit.collider.CompareTag("fence") || hit.collider.name.Contains("kanban")) wallContacts++;
                 Debug.Log($"DUEL IMPACT cp={progress.NextCheckpoint}, obstacle={hit.collider.name}, tag={hit.collider.tag}");
                 break;
             }

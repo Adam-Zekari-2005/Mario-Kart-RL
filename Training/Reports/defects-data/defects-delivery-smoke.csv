@@ -1,0 +1,2 @@
+trial,seed,fps,reason,laps,checkpoints,seconds,collisions,grass_seconds,recoveries,human,early_grass_seconds,items_collected,items_used,ramps,boosts,planned_bonuses,cruise_requests,tricks,grass_by_checkpoint,mean_speed,mean_throttle,boost_seconds,mean_road_speed,own_banana_hits,wall_contacts,longest_no_progress,longest_stationary,reverse_recoveries
+0,121042,60,finished,3,63,92.339,5,7.033,0,launch,0.000,5,5,4,1,1,1848,3,0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.00;0.62;0.15;0.23;0.05;0.00;0.00;0.28;0.10;2.75;2.85;0.00;0.00,73.773,0.694,3.867,75.685,0,2,2.133,0.150,0

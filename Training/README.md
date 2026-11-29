@@ -6,7 +6,11 @@ Ouvrir le projet avec Unity 6000.6.4f1, puis choisir **Mario Kart > IA > Jouer c
 
 Les menus marques **diagnostic / direction fixe** ne testent pas un modele entraine. Les scenes `Training` et leurs menus sont des outils distincts du vrai duel.
 
+Pour regarder le modele sans piloter Mario : **Mario Kart > IA > Regarder Luigi (mode spectateur)**, depuis Unity hors mode Play. La camera suit l'IA ; le joueur humain est retire de la simulation. P = pause/reprise, R = revoir la course. Les poids et les reglages du rival restent ceux du duel ; les interactions avec un humain actif ne sont donc pas reproduites dans ce mode d'observation.
+
 ## Resultats et fichiers a remettre
+
+Le modele courant est le checkpoint 39814 de `expert-clean-v1`, appris a la vitesse expert +35 %. La course utilise maintenant une aide explicite de trajectoire autour de PPO : [anticipation et boosters](Reports/09-anticipation-boosters.md). Les poids ONNX restent ceux de la validation precedente ; les objets, le degagement, le ciblage et les corrections de conduite sont des regles programmees.
 
 - `Reports/03-duel-evaluations.md` : mesures du vrai duel sur trois tours, cadences et donnees individuelles.
 - `Reports/02-evaluations.md` : historique de l ancien modele a 24 observations, teste principalement seul sur un tour. Ces chiffres ne valident pas le modele actuel du duel.
@@ -29,13 +33,13 @@ Dans Unity : **Mario Kart > Apprentissage > Compiler les essais IA sans affichag
 
 Copier `Training/Models/kart-ppo-checkpoint.pt` dans `results/livraison/Kart/checkpoint.pt`, puis lancer une nouvelle serie :
 
-    ./Training/Run.ps1 -Mode train -RunId ma-suite-duel -Source livraison -Track duel -Profile balanced -Goal 0 -Steps 30000
+    ./Training/Run.ps1 -Mode train -RunId ma-suite-duel -Source livraison -Track duel -Profile balanced -Goal 0 -Steps 60000 -Expert
 
 Le modele apprend dans le kart de Luigi, depuis sa place sur la grille, sur trois tours. Certaines positions initiales d entrainement sont legerement decalees lateralement et en orientation. Les evaluations emploient le depart normal. Le profil duel conserve sa physique et ses commandes propres a chaque kart.
 
 Evaluer les poids sans nouvel apprentissage :
 
-    ./Training/Run.ps1 -Mode evaluate -RunId ma-verification -Source ma-suite-duel -Track duel -Profile balanced -Goal 0 -Episodes 10 -Seed 50042
+    ./Training/Run.ps1 -Mode evaluate -RunId ma-verification -Source ma-suite-duel -Track duel -Profile balanced -Goal 0 -Episodes 10 -Seed 50042 -Expert
 
 Un nom de serie neuf conserve les anciennes mesures. `-Resume` reprend une serie d apprentissage. La commande Python `Training/run.py` accepte aussi `--exe` pour choisir une compilation separee, `--base-port` pour des tests paralleles et `--capture-fps` pour la cadence simulee. L executif doit etre recompile apres une modification des scripts ou du modele embarque.
 
@@ -43,7 +47,7 @@ Un nom de serie neuf conserve les anciennes mesures. `-Resume` reprend une serie
 
 Le comportement `Kart` recoit **31 observations**. Les 24 premieres sont les vitesses locales, la direction de route, le prochain checkpoint, la progression, le gazon, le contact au sol, le segment suivant et neuf distances vers les obstacles. Les sept suivantes decrivent le drift, sa charge, le boost et trois mesures de sol devant le kart.
 
-La direction de route utilise la trajectoire ItemPath detaillee, controlee sur Moo Moo Meadows (473 echantillons sur route, aucun sur gazon). Les checkpoints ordonnes continuent de valider la progression et les tours. Cette trajectoire fournit une observation au reseau, sans choisir ses commandes : ce n est pas un pilote par script ni une conduite a partir des pixels de la camera.
+La direction de route utilise ItemPath et les approches des bonus accessibles. Les checkpoints ordonnes continuent de valider la progression et les tours. Le reseau recoit une observation de route, sans pixels de camera. En course native, `RivalTrajectoryPlanner` supervise ensuite les commandes de PPO : il peut changer la direction, interrompre un drift et ralentir. Cette aide est desactivee dans les sessions Python d'apprentissage/evaluation, qui mesurent la politique elle-meme. `--duel-planner=0` la desactive aussi dans les essais natifs ; les regles preexistantes de vitesse et d'objets restent actives.
 
 Les sorties restent deux valeurs continues (pedale puis direction) et un choix de drift. La pedale du reseau [-1,1] est convertie en acceleration/relachement [0,1], sans marche arriere moteur. L acceleration et la direction sont dosees ; la zone neutre de direction est 0,02. Le drift n applique pas de force laterale avec une direction neutre. Les boutons de l IA sont echantillonnes au pas physique, avec une decision toutes les cinq etapes physiques. Les controles du joueur restent au clavier.
 

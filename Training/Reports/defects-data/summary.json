@@ -1,0 +1,12 @@
+{
+  "trials": 9,
+  "finishes": 9,
+  "mean_seconds": 90.27577777777778,
+  "mean_grass_seconds": 5.669666666666668,
+  "mean_collisions": 3.888888888888889,
+  "mean_wall_contacts": 1.6666666666666667,
+  "own_banana_hits": 0.0,
+  "teleports": 0.0,
+  "reverse_recoveries": 3.0,
+  "maximum_stationary_seconds": 1.729
+}

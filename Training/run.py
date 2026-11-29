@@ -59,7 +59,10 @@ def main():
     parser.add_argument("--goal", type=int, default=6, help="Nombre de checkpoints de l'objectif partiel ; 0 = tour complet")
     parser.add_argument("--base-port", type=int, help="Port de connexion local (5004 editeur, 5010 executable par defaut)")
     parser.add_argument("--capture-fps", type=int, default=60, help="Cadence simulee pour Unity/ML-Agents")
+    parser.add_argument("--expert", action="store_true", help="Apprendre le vrai kart expert +35 %, sa route et son aide de pedale")
     args = parser.parse_args()
+    if args.expert and args.track != "duel":
+        parser.error("--expert exige --track duel")
     if args.editor and args.mode not in ("train", "evaluate"):
         parser.error("--editor est reserve aux modes train et evaluate")
     if args.graphics and args.mode != "connection":
@@ -74,6 +77,12 @@ def main():
     if args.editor:
         (RESULTS / "editor-session.json").write_text(json.dumps(dict(run_id=args.run_id, seed=args.seed, track=args.track, mode=args.mode, profile=args.profile, goal=args.goal, episodes=args.episodes if args.mode == "evaluate" else 0)), encoding="utf-8")
     common = [f"--kart-run={args.run_id}", f"--kart-track={args.track}", f"--kart-seed={args.seed}", f"--kart-output={RESULTS}", f"--kart-profile={args.profile}", f"--kart-goal={args.goal}"]
+    if args.expert:
+        common.append("--duel-expert-train=1")
+        # Measure/learn the policy at expert speed; race safety braking is
+        # validated separately in the native duel, not used to hide training hits.
+        if args.mode in ("train", "evaluate"):
+            common.append("--duel-brake=0")
     if args.mode in ("baseline", "model"):
         if not EXE.exists():
             parser.error("Compiler d'abord le jeu IA avec le menu Unity.")
@@ -85,7 +94,7 @@ def main():
         config_name = "connection_3dball.yaml" if args.mode == "connection" else ("kart_balanced_ppo.yaml" if args.profile == "balanced" else "kart_ppo.yaml")
         config = ROOT / "Training/config" / config_name
         if args.track == "duel":
-            config = ROOT / "Training/config/kart_duel_ppo.yaml"
+            config = ROOT / "Training/config" / ("kart_expert_ppo.yaml" if args.expert else "kart_duel_ppo.yaml")
         if args.steps or args.editor:
             settings = yaml.safe_load(config.read_text(encoding="utf-8-sig"))
             for behavior in settings["behaviors"].values():
