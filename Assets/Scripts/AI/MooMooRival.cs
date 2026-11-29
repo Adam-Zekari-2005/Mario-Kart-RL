@@ -51,13 +51,24 @@ public sealed class MooMooRival : Agent
         var model = Resources.Load<ModelAsset>("Kart");
         if (!model) { Debug.LogError("Modèle du rival introuvable : Resources/Kart.onnx"); return; }
 
-        // Centre of the rear white grid bracket in the course mesh's local coordinates.
+        var roster = Resources.Load<RaceRoster>("RaceRoster");
+        if (!roster || roster.drivers.Length != 7 || roster.gridSlots.Length != 7)
+        { Debug.LogError("RaceRoster must contain seven distinct rivals and grid positions."); return; }
+        int count = 7;
+        if (int.TryParse(KartRunSettings.Argument("race-opponents", "7"), out int requested))
+            count = Mathf.Clamp(requested, 1, 7);
+        // Preserve the colleague's single-agent training/evaluation environment.
+        if (LearningSession || KartRunSettings.Argument("duel-test", "0") == "1") count = 1;
+        for (int i = 0; i < count; i++) SpawnRival(human, model, roster.drivers[i], roster.gridSlots[i]);
+    }
+
+    static void SpawnRival(Player human, ModelAsset model, DuelDriverAppearance appearance, Vector3 gridPosition)
+    {
         var grid = GameObject.Find("gate_WhiteLine18__mm_StartGrad").transform;
-        var slot = grid.TransformPoint(new Vector3(-53.7761f, 14.8467f, 5.8137f));
-        slot -= human.transform.forward * 1.9f; // Align the nose with the painted stripe.
+        var slot = grid.TransformPoint(gridPosition) - human.transform.forward * 1.9f;
         slot.y = human.transform.position.y;
         var rival = Instantiate(human, slot, human.transform.rotation);
-        rival.name = "Luigi - rival PPO";
+        rival.name = appearance.driverName + " - rival PPO";
         rival.tag = "Untagged";
         var episode = rival.GetComponent<KartEpisode>();
         if (LearningSession)
@@ -89,7 +100,7 @@ public sealed class MooMooRival : Agent
         if (assist) assist.enabled = false;
         foreach (var camera in rival.GetComponentsInChildren<Camera>(true)) camera.enabled = false;
         foreach (var listener in rival.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
-        Resources.Load<DuelDriverAppearance>("DuelLuigi").Apply(rival);
+        appearance.Apply(rival);
         rival.gameObject.AddComponent<RivalRaceTactics>();
         rival.gameObject.AddComponent<RivalTrajectoryPlanner>();
         Physics.SyncTransforms();
@@ -164,6 +175,7 @@ public sealed class MooMooRival : Agent
         }
         if (!LearningSession && (progress.CompletedLaps >= raceLaps || RACE_MANAGER.RACE_COMPLETED))
         {
+            if (progress.CompletedLaps >= raceLaps) laps.RecordFinish();
             if (finishCoastTime == 0)
             {
                 finishVelocity = body.linearVelocity;

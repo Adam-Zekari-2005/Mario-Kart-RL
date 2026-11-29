@@ -40,7 +40,12 @@ public class ResultsUI : MonoBehaviour
 
                 
             }
-            else if (players[i].TryGetComponent<MooMooRival>(out _) || players[i].gameObject.name == "Luigi")
+            else if (players[i].TryGetComponent<RacerIdentity>(out var identity))
+            {
+                transform.GetChild(i).GetChild(2).GetComponent<Text>().text = identity.displayName;
+                transform.GetChild(i).GetChild(1).GetComponent<Image>().sprite = playerIcons[identity.resultIconIndex];
+            }
+            else if (players[i].gameObject.name == "Luigi")
             {
                 transform.GetChild(i).GetChild(2).gameObject.GetComponent<Text>().text = "Luigi";
                 transform.GetChild(i).GetChild(1).gameObject.GetComponent<Image>().sprite = playerIcons[1];
