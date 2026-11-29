@@ -31,7 +31,7 @@ public class ResultsUI : MonoBehaviour
         for(int row=0;row<transform.childCount;row++) transform.GetChild(row).gameObject.SetActive(row<players.Count);
         for(int i = 0; i < players.Count; i++)
         {
-            if(players[i].gameObject.name == "Mario")
+            if(players[i].CompareTag("Player"))
             {
                 transform.GetChild(i).GetChild(2).gameObject.GetComponent<Text>().text = "Mario";
                 transform.GetChild(i).GetChild(1).gameObject.GetComponent<Image>().sprite = playerIcons[0];
@@ -40,7 +40,7 @@ public class ResultsUI : MonoBehaviour
 
                 
             }
-            else if (players[i].gameObject.name == "Luigi")
+            else if (players[i].TryGetComponent<MooMooRival>(out _) || players[i].gameObject.name == "Luigi")
             {
                 transform.GetChild(i).GetChild(2).gameObject.GetComponent<Text>().text = "Luigi";
                 transform.GetChild(i).GetChild(1).gameObject.GetComponent<Image>().sprite = playerIcons[1];

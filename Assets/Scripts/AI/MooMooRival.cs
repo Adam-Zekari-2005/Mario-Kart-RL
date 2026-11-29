@@ -18,6 +18,8 @@ public sealed class MooMooRival : Agent
     Vector3 safePosition;
     Quaternion safeRotation;
     float offTrackTime;
+    float finishCoastTime;
+    Vector3 finishVelocity;
     DontGoThroughThings sweep;
     KartEpisode learningEpisode;
     float stuckTime, furthestProgress;
@@ -148,13 +150,27 @@ public sealed class MooMooRival : Agent
         }
         if (!LearningSession && (progress.CompletedLaps >= raceLaps || RACE_MANAGER.RACE_COMPLETED))
         {
-            kart.Controls.SetRaceActions(0, 0, false);
-            GetComponent<ItemManager>().AutoUseItems = false;
-            kart.enabled = false;
-            body.linearVelocity = body.angularVelocity = Vector3.zero;
-            body.isKinematic = true;
-            foreach (var collider in GetComponentsInChildren<Collider>()) collider.enabled = false;
-            enabled = false;
+            if (finishCoastTime == 0)
+            {
+                finishVelocity = body.linearVelocity;
+                kart.Controls.SetRaceActions(0, 0, false);
+                GetComponent<ItemManager>().AutoUseItems = false;
+                kart.stopDrift();
+                kart.enabled = false;
+            }
+            // Continue beyond the finish line while braking.
+            finishCoastTime += Time.fixedDeltaTime;
+            var velocity = finishVelocity * Mathf.Clamp01(1 - finishCoastTime / 1.5f);
+            velocity.y = body.linearVelocity.y;
+            body.linearVelocity = velocity;
+            body.angularVelocity = Vector3.zero;
+            if (finishCoastTime >= 1.5f)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.isKinematic = true;
+                foreach (var collider in GetComponentsInChildren<Collider>()) collider.enabled = false;
+                enabled = false;
+            }
             return;
         }
         if (kart.GLIDER_FLY || kart.JUMP_PANEL || GetComponent<ItemManager>().isBullet)

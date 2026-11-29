@@ -1090,7 +1090,8 @@ public class Player : MonoBehaviour
     {
         if (other.gameObject.tag == "GliderPanel")
         {
-            if(gameObject.tag == "Player")
+            // The rival uses the same Player controller with autonomous input.
+            if (CompareTag("Player") || Controls.Autonomous)
             {
                 Boost_time = 2;
                 Boost = true;
@@ -1841,7 +1842,7 @@ public class Player : MonoBehaviour
             drift_right = false;
 
             //different boost times to get different boost durations
-            if (Drift_time > 1.5 && Drift_time < 4)
+            if (Drift_time >= 1.5f && Drift_time < 4)
             {
                 Boost = true;
                 Boost_time = 0.75f;

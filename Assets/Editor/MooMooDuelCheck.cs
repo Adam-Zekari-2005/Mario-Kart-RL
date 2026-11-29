@@ -9,7 +9,9 @@ public static class MooMooDuelCheck
 {
     const string Key = "MooMooDuelCheck";
     static float start = -1, idleTravel, drivenTravel;
-    static Vector3 grid;
+    static Vector3 grid, finishPosition;
+    static bool finishSeen;
+    static float coastTravel;
     static int nextReport;
     static bool errors, gridOK, forcedFall;
     static MooMooDuelCheck() { EditorApplication.update += Tick; Application.logMessageReceived += Log; }
@@ -70,9 +72,17 @@ public static class MooMooDuelCheck
             rival.GetComponent<DontGoThroughThings>()?.ResetSweep(body.position);
             forcedFall=true;
         }
+        if (progress.CompletedLaps >= 3)
+        {
+            if (!finishSeen) { finishSeen = true; finishPosition = rival.transform.position; }
+            coastTravel = Mathf.Max(coastTravel, Vector3.Distance(finishPosition, rival.transform.position));
+        }
         if(elapsed<210 && rival.enabled) return;
-        bool pass=!errors && !KartKeyboard.AgentControl && !human.Controls.Autonomous && idleTravel<2 && drivenTravel>5 && gridOK && forcedFall && progress.CompletedLaps==3 && OnRoad(rival.GetComponent<Player>());
-        Debug.Log($"DUEL CHECK idle={idleTravel:F2} driven={drivenTravel:F2} checkpoints={progress.CheckpointsPassed} laps={progress.CompletedLaps} t={elapsed:F1} errors={errors} pass={pass}");
+        bool finishOK = rival.GetComponent<LapCounter>().endPosition == 1
+            && Object.FindAnyObjectByType<RACE_MANAGER>().sortedRacers[0] == rival.GetComponent<LapCounter>()
+            && rival.GetComponent<Rigidbody>().isKinematic && coastTravel > 1;
+        bool pass=finishOK && !errors && !KartKeyboard.AgentControl && !human.Controls.Autonomous && idleTravel<2 && drivenTravel>5 && gridOK && forcedFall && progress.CompletedLaps==3 && OnRoad(rival.GetComponent<Player>());
+        Debug.Log($"DUEL CHECK idle={idleTravel:F2} driven={drivenTravel:F2} checkpoints={progress.CheckpointsPassed} laps={progress.CompletedLaps} t={elapsed:F1} errors={errors} coast={coastTravel:F2} finish={finishOK} pass={pass}");
         End(pass);
     }
     static bool OnRoad(Player kart)
