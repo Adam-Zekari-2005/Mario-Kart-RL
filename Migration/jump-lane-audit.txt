@@ -1,50 +1,74 @@
 Actual kart passage audit
-LANE 0 offset=-12 origin=(-16599.84, 23241.87, -11606.81) direction=(-0.91, 0.00, -0.42)
+LANE 0 offset=-12 entrySpeed=0 origin=(-16599.84, 23241.87, -11606.81) direction=(-0.91, 0.00, -0.42)
 t=0,00 pos=(-16599.84, 23241.87, -11606.81) progress=0,00 speed=0,00 forward=(-0.91, 0.00, -0.42) obstacles=
-t=0,50 pos=(-16604.15, 23241.50, -11608.84) progress=4,76 speed=18,58 forward=(-0.91, -0.03, -0.42) obstacles=
-t=1,02 pos=(-16616.29, 23241.71, -11614.43) progress=18,14 speed=33,94 forward=(-0.91, 0.03, -0.42) obstacles=
-t=1,50 pos=(-16633.91, 23243.71, -11622.71) progress=37,60 speed=45,22 forward=(-0.90, 0.15, -0.42) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.90, -0.15, 0.42)
-t=2,02 pos=(-16649.71, 23247.31, -11630.33) progress=55,14 speed=32,41 forward=(-0.89, 0.19, -0.42) obstacles=
-t=2,52 pos=(-16663.74, 23248.34, -11636.89) progress=70,63 speed=30,29 forward=(-0.92, 0.03, -0.40) obstacles=
+t=0,51 pos=(-16604.15, 23241.50, -11608.84) progress=4,76 speed=18,58 forward=(-0.91, -0.03, -0.42) obstacles=
+t=1,01 pos=(-16616.29, 23241.71, -11614.43) progress=18,14 speed=33,94 forward=(-0.91, 0.03, -0.42) obstacles=
+t=1,51 pos=(-16633.91, 23243.71, -11622.71) progress=37,60 speed=45,22 forward=(-0.90, 0.15, -0.42) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.90, -0.15, 0.42)
+t=2,01 pos=(-16649.71, 23247.31, -11630.33) progress=55,14 speed=32,41 forward=(-0.89, 0.19, -0.42) obstacles=
+t=2,51 pos=(-16663.74, 23248.34, -11636.89) progress=70,63 speed=30,29 forward=(-0.92, 0.03, -0.40) obstacles=
 RESULT lane=0 offset=-12 progress=70,63 boost=False passed=True
-LANE 1 offset=-18 origin=(-16597.31, 23241.68, -11612.25) direction=(-0.91, 0.00, -0.42)
+LANE 1 offset=-18 entrySpeed=0 origin=(-16597.31, 23241.68, -11612.25) direction=(-0.91, 0.00, -0.42)
 t=0,00 pos=(-16597.31, 23241.68, -11612.25) progress=0,00 speed=0,00 forward=(-0.91, 0.00, -0.42) obstacles=
-t=0,51 pos=(-16604.12, 23241.44, -11615.45) progress=7,51 speed=23,97 forward=(-0.91, 0.01, -0.42) obstacles=
-t=1,01 pos=(-16618.50, 23241.89, -11622.15) progress=23,38 speed=37,56 forward=(-0.91, 0.04, -0.42) obstacles=load__mm_road distance=1,92 normal=(0.07, 1.00, 0.00)
-t=1,51 pos=(-16637.56, 23244.27, -11631.34) progress=44,54 speed=45,86 forward=(-0.89, 0.16, -0.42) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.89, -0.16, 0.42)
-t=2,01 pos=(-16653.55, 23247.03, -11639.13) progress=62,32 speed=31,67 forward=(-0.90, 0.12, -0.42) obstacles=
-t=2,51 pos=(-16667.36, 23247.49, -11645.54) progress=77,55 speed=29,43 forward=(-0.92, 0.01, -0.40) obstacles=
-RESULT lane=1 offset=-18 progress=77,55 boost=False passed=True
-LANE 2 offset=-24 origin=(-16594.79, 23241.36, -11617.70) direction=(-0.91, 0.00, -0.42)
+t=0,50 pos=(-16603.68, 23241.43, -11615.24) progress=7,04 speed=23,28 forward=(-0.91, 0.00, -0.42) obstacles=
+t=1,00 pos=(-16617.82, 23241.84, -11621.83) progress=22,64 speed=36,90 forward=(-0.91, 0.03, -0.42) obstacles=load__mm_road distance=1,42 normal=(0.07, 1.00, 0.00)
+t=1,50 pos=(-16636.74, 23244.13, -11630.94) progress=43,63 speed=47,18 forward=(-0.89, 0.16, -0.42) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.89, -0.16, 0.42)
+t=2,00 pos=(-16652.98, 23246.97, -11638.85) progress=61,69 speed=31,02 forward=(-0.90, 0.13, -0.42) obstacles=
+t=2,50 pos=(-16666.82, 23247.49, -11645.30) progress=76,96 speed=29,29 forward=(-0.92, 0.01, -0.40) obstacles=
+RESULT lane=1 offset=-18 progress=76,96 boost=False passed=True
+LANE 2 offset=-24 entrySpeed=0 origin=(-16594.79, 23241.36, -11617.70) direction=(-0.91, 0.00, -0.42)
 t=0,00 pos=(-16594.79, 23241.36, -11617.70) progress=0,00 speed=0,00 forward=(-0.91, 0.00, -0.42) obstacles=
-t=0,51 pos=(-16601.13, 23241.25, -11620.68) progress=7,00 speed=22,02 forward=(-0.91, 0.02, -0.42) obstacles=
-t=1,01 pos=(-16615.30, 23241.63, -11627.28) progress=22,64 speed=37,94 forward=(-0.91, 0.03, -0.42) obstacles=load__mm_road distance=1,62 normal=(0.06, 1.00, -0.01)
-t=1,51 pos=(-16634.54, 23243.48, -11636.47) progress=43,96 speed=50,37 forward=(-0.90, 0.11, -0.42) obstacles=loftedSurface107__mm_Lawn02 distance=0,00 normal=(0.90, -0.11, 0.42); load__mm_road distance=0,00 normal=(0.90, -0.11, 0.42); loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.90, -0.11, 0.42)
-t=2,01 pos=(-16653.70, 23246.11, -11645.73) progress=65,23 speed=34,63 forward=(-0.90, 0.10, -0.42) obstacles=
-t=2,51 pos=(-16668.08, 23246.59, -11652.43) progress=81,10 speed=32,45 forward=(-0.91, 0.04, -0.41) obstacles=load__mm_road distance=0,23 normal=(0.09, 1.00, 0.01)
-RESULT lane=2 offset=-24 progress=81,10 boost=False passed=True
-LANE 3 offset=12 origin=(-16609.93, 23243.56, -11585.04) direction=(-0.91, 0.00, -0.42)
+t=0,52 pos=(-16601.56, 23241.26, -11620.88) progress=7,48 speed=24,02 forward=(-0.91, 0.02, -0.42) obstacles=
+t=1,02 pos=(-16615.98, 23241.67, -11627.60) progress=23,40 speed=37,89 forward=(-0.91, 0.03, -0.42) obstacles=
+t=1,52 pos=(-16635.40, 23243.58, -11636.89) progress=44,91 speed=48,06 forward=(-0.90, 0.11, -0.42) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.90, -0.11, 0.42)
+t=2,02 pos=(-16654.31, 23246.17, -11646.02) progress=65,91 speed=34,07 forward=(-0.90, 0.10, -0.42) obstacles=
+t=2,52 pos=(-16668.68, 23246.65, -11652.70) progress=81,76 speed=33,16 forward=(-0.91, 0.05, -0.41) obstacles=load__mm_road distance=0,69 normal=(0.07, 1.00, 0.01)
+RESULT lane=2 offset=-24 progress=81,76 boost=False passed=True
+LANE 3 offset=12 entrySpeed=0 origin=(-16609.93, 23243.56, -11585.04) direction=(-0.91, 0.00, -0.42)
 t=0,00 pos=(-16609.93, 23243.56, -11585.04) progress=0,00 speed=0,00 forward=(-0.91, 0.00, -0.42) obstacles=
-t=0,51 pos=(-16614.36, 23242.84, -11587.20) progress=4,92 speed=19,05 forward=(-0.91, -0.10, -0.41) obstacles=load__mm_road distance=0,00 normal=(0.91, 0.10, 0.41)
-t=1,01 pos=(-16626.20, 23242.86, -11593.02) progress=18,12 speed=33,90 forward=(-0.90, 0.03, -0.43) obstacles=load__mm_road distance=0,00 normal=(0.90, -0.03, 0.43)
-t=1,51 pos=(-16643.53, 23245.19, -11601.67) progress=37,48 speed=42,38 forward=(-0.88, 0.18, -0.44) obstacles=loftedSurface107__mm_Lawn01 distance=1,97 normal=(0.52, 0.00, 0.85)
-t=2,01 pos=(-16660.08, 23248.38, -11609.97) progress=55,98 speed=31,48 forward=(-0.88, 0.14, -0.45) obstacles=
-t=2,51 pos=(-16674.39, 23248.21, -11617.29) progress=72,05 speed=32,90 forward=(-0.88, -0.05, -0.47) obstacles=
-RESULT lane=3 offset=12 progress=72,05 boost=False passed=True
-LANE 4 offset=18 origin=(-16612.46, 23244.75, -11579.60) direction=(-0.91, 0.00, -0.42)
+t=0,50 pos=(-16614.01, 23242.88, -11587.04) progress=4,54 speed=18,35 forward=(-0.91, -0.10, -0.41) obstacles=load__mm_road distance=0,16 normal=(0.57, 0.00, -0.82)
+t=1,00 pos=(-16625.60, 23242.83, -11592.72) progress=17,44 speed=33,29 forward=(-0.90, 0.03, -0.43) obstacles=load__mm_road distance=0,00 normal=(0.90, -0.03, 0.43)
+t=1,50 pos=(-16642.79, 23245.05, -11601.29) progress=36,64 speed=46,51 forward=(-0.88, 0.18, -0.44) obstacles=
+t=2,02 pos=(-16660.08, 23248.38, -11609.97) progress=55,98 speed=31,48 forward=(-0.88, 0.14, -0.45) obstacles=
+t=2,50 pos=(-16673.81, 23248.26, -11616.99) progress=71,39 speed=31,93 forward=(-0.88, -0.04, -0.47) obstacles=
+RESULT lane=3 offset=12 progress=71,39 boost=False passed=True
+LANE 4 offset=18 entrySpeed=0 origin=(-16612.46, 23244.75, -11579.60) direction=(-0.91, 0.00, -0.42)
 t=0,00 pos=(-16612.46, 23244.75, -11579.60) progress=0,00 speed=0,00 forward=(-0.91, 0.00, -0.42) obstacles=
-t=0,51 pos=(-16618.92, 23243.91, -11582.72) progress=7,17 speed=23,89 forward=(-0.91, -0.09, -0.41) obstacles=load__mm_road distance=0,00 normal=(0.91, 0.09, 0.41)
-t=1,01 pos=(-16632.67, 23244.04, -11589.49) progress=22,50 speed=36,41 forward=(-0.90, 0.02, -0.43) obstacles=load__mm_road distance=0,00 normal=(0.90, -0.02, 0.43)
-t=1,51 pos=(-16651.61, 23246.07, -11598.62) progress=43,52 speed=44,90 forward=(-0.89, 0.13, -0.43) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.89, -0.13, 0.43)
-t=2,01 pos=(-16667.97, 23247.73, -11606.50) progress=61,68 speed=32,12 forward=(-0.89, 0.05, -0.45) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.89, -0.05, 0.45)
-t=2,51 pos=(-16681.57, 23247.22, -11613.29) progress=76,87 speed=29,50 forward=(-0.89, -0.05, -0.46) obstacles=
-RESULT lane=4 offset=18 progress=76,87 boost=False passed=True
-LANE 5 offset=0 origin=(-16604.88, 23242.13, -11595.92) direction=(-0.91, 0.00, -0.42)
+t=0,50 pos=(-16618.92, 23243.91, -11582.72) progress=7,17 speed=23,89 forward=(-0.91, -0.09, -0.41) obstacles=load__mm_road distance=0,00 normal=(0.91, 0.09, 0.41)
+t=1,02 pos=(-16633.33, 23244.10, -11589.81) progress=23,24 speed=37,14 forward=(-0.90, 0.03, -0.43) obstacles=load__mm_road distance=0,00 normal=(0.90, -0.03, 0.43)
+t=1,52 pos=(-16652.38, 23246.21, -11599.00) progress=44,38 speed=43,82 forward=(-0.89, 0.14, -0.43) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.89, -0.14, 0.43)
+t=2,02 pos=(-16668.56, 23247.71, -11606.80) progress=62,33 speed=33,01 forward=(-0.89, 0.04, -0.45) obstacles=
+t=2,51 pos=(-16682.09, 23247.18, -11613.56) progress=77,46 speed=29,52 forward=(-0.89, -0.05, -0.46) obstacles=
+RESULT lane=4 offset=18 progress=77,46 boost=False passed=True
+LANE 5 offset=0 entrySpeed=0 origin=(-16604.88, 23242.13, -11595.92) direction=(-0.91, 0.00, -0.42)
 t=0,00 pos=(-16604.88, 23242.13, -11595.92) progress=0,00 speed=0,00 forward=(-0.91, 0.00, -0.42) obstacles=
-t=0,51 pos=(-16611.79, 23241.49, -11599.17) progress=7,63 speed=23,65 forward=(-0.91, -0.05, -0.42) obstacles=DashPanelShape_mm_jumpboard6__mm_jumpboard2 distance=1,51 normal=(0.90, 0.00, 0.44)
-t=1,01 pos=(-16624.35, 23244.80, -11605.13) progress=21,53 speed=37,49 forward=(-0.84, 0.35, -0.40) obstacles=
-t=1,51 pos=(-16643.52, 23248.40, -11614.25) progress=42,76 speed=50,82 forward=(-0.87, 0.28, -0.41) obstacles=
-t=2,01 pos=(-16683.32, 23251.50, -11632.97) progress=86,75 speed=108,97 forward=(-0.90, 0.14, -0.42) obstacles=
-t=2,51 pos=(-16731.88, 23249.77, -11655.50) progress=140,28 speed=109,86 forward=(-0.91, 0.04, -0.42) obstacles=
-RESULT lane=5 offset=0 progress=140,28 boost=True passed=True
+t=0,50 pos=(-16611.37, 23241.48, -11598.98) progress=7,17 speed=23,72 forward=(-0.91, -0.05, -0.42) obstacles=DashPanelShape_mm_jumpboard6__mm_jumpboard2 distance=1,98 normal=(0.90, 0.00, 0.44)
+t=1,00 pos=(-16623.92, 23244.70, -11604.92) progress=21,05 speed=37,05 forward=(-0.87, 0.26, -0.41) obstacles=DashPanelShape_ef_dashboard__ef_dashboard (1) distance=0,09 normal=(0.90, 0.00, 0.44); DashPanelShape_mm_jumpboard6__mm_jumpboard2 distance=0,00 normal=(0.87, -0.26, 0.41); DashPanelShape_mm_jumpboard6__PanelFlame distance=0,00 normal=(0.87, -0.26, 0.41)
+t=1,50 pos=(-16643.03, 23248.67, -11614.00) progress=42,21 speed=50,13 forward=(-0.87, 0.27, -0.41) obstacles=
+t=2,00 pos=(-16681.85, 23251.47, -11632.28) progress=85,12 speed=109,10 forward=(-0.90, 0.13, -0.42) obstacles=
+t=2,50 pos=(-16730.58, 23249.71, -11654.96) progress=138,87 speed=108,38 forward=(-0.91, 0.05, -0.42) obstacles=
+RESULT lane=5 offset=0 progress=138,87 boost=True passed=True
+LANE 6 offset=-2 entrySpeed=60 origin=(-16604.04, 23242.01, -11597.74) direction=(-0.91, 0.00, -0.42)
+t=0,00 pos=(-16604.04, 23242.01, -11597.74) progress=0,00 speed=60,00 forward=(-0.91, 0.00, -0.42) obstacles=
+t=0,52 pos=(-16629.75, 23246.70, -11609.83) progress=28,41 speed=63,91 forward=(-0.88, 0.25, -0.41) obstacles=DashPanelShape_ef_dashboard__ef_dashboard (1) distance=0,00 normal=(0.88, -0.25, 0.41); DashPanelShape_mm_jumpboard6__mm_jumpboard2 distance=0,00 normal=(0.88, -0.25, 0.41)
+t=1,02 pos=(-16660.83, 23249.43, -11624.60) progress=62,82 speed=103,02 forward=(-0.89, 0.16, -0.42) obstacles=
+t=1,50 pos=(-16709.81, 23248.79, -11647.17) progress=116,75 speed=107,15 forward=(-0.91, 0.07, -0.42) obstacles=load__mm_road distance=0,00 normal=(0.91, -0.07, 0.42)
+t=2,02 pos=(-16756.96, 23250.53, -11668.77) progress=168,61 speed=102,72 forward=(-0.91, 0.06, -0.42) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.91, -0.06, 0.42)
+t=2,52 pos=(-16805.02, 23251.51, -11691.14) progress=221,62 speed=104,20 forward=(-0.90, 0.03, -0.43) obstacles=load__mm_road distance=0,00 normal=(0.90, -0.03, 0.43)
+RESULT lane=6 offset=-2 progress=221,62 boost=True passed=True
+LANE 7 offset=0 entrySpeed=60 origin=(-16604.88, 23242.13, -11595.92) direction=(-0.91, 0.00, -0.42)
+t=0,00 pos=(-16604.88, 23242.13, -11595.92) progress=0,00 speed=60,00 forward=(-0.91, 0.00, -0.42) obstacles=
+t=0,52 pos=(-16631.64, 23247.09, -11608.55) progress=29,59 speed=64,27 forward=(-0.87, 0.25, -0.41) obstacles=DashPanelShape_ef_dashboard__ef_dashboard (1) distance=0,00 normal=(0.87, -0.25, 0.41); DashPanelShape_mm_jumpboard6__mm_jumpboard2 distance=0,00 normal=(0.87, -0.25, 0.41)
+t=1,02 pos=(-16663.67, 23249.69, -11623.72) progress=65,02 speed=109,01 forward=(-0.90, 0.12, -0.42) obstacles=
+t=1,52 pos=(-16712.26, 23248.93, -11646.53) progress=118,70 speed=107,15 forward=(-0.90, 0.07, -0.42) obstacles=load__mm_road distance=0,00 normal=(0.90, -0.07, 0.42)
+t=2,00 pos=(-16756.44, 23250.29, -11667.08) progress=167,43 speed=103,47 forward=(-0.90, 0.05, -0.42) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.90, -0.05, 0.42)
+t=2,52 pos=(-16806.65, 23251.66, -11690.85) progress=222,98 speed=106,03 forward=(-0.90, 0.05, -0.43) obstacles=load__mm_road distance=0,00 normal=(0.90, -0.05, 0.43)
+RESULT lane=7 offset=0 progress=222,98 boost=True passed=True
+LANE 8 offset=2 entrySpeed=60 origin=(-16605.73, 23242.25, -11594.11) direction=(-0.91, 0.00, -0.42)
+t=0,00 pos=(-16605.73, 23242.25, -11594.11) progress=0,00 speed=60,00 forward=(-0.91, 0.00, -0.42) obstacles=
+t=0,52 pos=(-16632.38, 23247.13, -11606.74) progress=29,50 speed=64,24 forward=(-0.87, 0.25, -0.42) obstacles=DashPanelShape_ef_dashboard__ef_dashboard (1) distance=0,00 normal=(0.87, -0.25, 0.42); DashPanelShape_mm_jumpboard6__mm_jumpboard2 distance=0,00 normal=(0.87, -0.25, 0.42)
+t=1,02 pos=(-16664.42, 23249.48, -11621.96) progress=64,97 speed=108,60 forward=(-0.90, 0.14, -0.42) obstacles=
+t=1,50 pos=(-16710.54, 23248.62, -11643.75) progress=115,97 speed=106,17 forward=(-0.90, 0.06, -0.43) obstacles=load__mm_road distance=0,00 normal=(0.90, -0.06, 0.43)
+t=2,02 pos=(-16759.75, 23250.46, -11666.78) progress=170,30 speed=104,27 forward=(-0.90, 0.05, -0.43) obstacles=loftedSurface107__mm_Lawn01 distance=0,00 normal=(0.90, -0.05, 0.43)
+t=2,52 pos=(-16807.90, 23251.83, -11689.77) progress=223,65 speed=105,92 forward=(-0.90, 0.05, -0.43) obstacles=load__mm_road distance=0,00 normal=(0.90, -0.05, 0.43)
+RESULT lane=8 offset=2 progress=223,65 boost=True passed=True
 PASS: actual kart lanes and ramp boost verified.

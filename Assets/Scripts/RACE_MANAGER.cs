@@ -205,6 +205,10 @@ public class RACE_MANAGER : MonoBehaviour
     }
     int SortByScore(LapCounter p1, LapCounter p2)
     {
+        if (p1.endPosition > 0 && p2.endPosition > 0)
+            return p1.endPosition.CompareTo(p2.endPosition);
+        if (p1.endPosition > 0) return -1;
+        if (p2.endPosition > 0) return 1;
         if(p1.totalCheckpointVal != p2.totalCheckpointVal)
             return -p1.totalCheckpointVal.CompareTo(p2.totalCheckpointVal);
         else

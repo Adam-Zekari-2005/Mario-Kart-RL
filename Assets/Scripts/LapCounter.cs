@@ -51,10 +51,10 @@ public class LapCounter : MonoBehaviour
             UIDisplayLap[1].text = LAPCOUNT + "/" + rm.MAXLAPS;
 
         }
-        if (gameObject.tag == "Player" && LAPCOUNT > rm.MAXLAPS && endPosition == 0)
+        if (gameObject.tag == "Player" && LAPCOUNT > rm.MAXLAPS && !RACE_MANAGER.RACE_COMPLETED)
         {
             RACE_MANAGER.RACE_COMPLETED = true;
-            endPosition = Position;
+            rm.calculateRacerPosition();
             GetComponent<Player>().stopDrift();
             StartCoroutine(stopDriftRot());
         }
@@ -64,11 +64,20 @@ public class LapCounter : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (endPosition > 0 || !RACE_MANAGER.RACE_STARTED) return;
         if (other.transform.tag == "NextLapCollider")
         {
             if (checkAllPoints())
             {
                 LAPCOUNT++;
+                if (LAPCOUNT > rm.MAXLAPS)
+                {
+                    int finished = 0;
+                    foreach (var racer in rm.lapCounters)
+                        if (racer && racer != this && racer.endPosition > 0) finished++;
+                    endPosition = finished + 1;
+                    rm.calculateRacerPosition();
+                }
                 for (int i = 0; i < checkpointsVisited.Length; i++)
                 {
                     checkpointsVisited[i] = false;

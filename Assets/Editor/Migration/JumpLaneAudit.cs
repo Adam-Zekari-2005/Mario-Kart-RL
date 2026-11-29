@@ -10,7 +10,9 @@ using Object = UnityEngine.Object;
 public static class JumpLaneAudit
 {
     const string Key = "JumpLaneAudit";
-    static readonly float[] offsets = { -12, -18, -24, 12, 18, 0 };
+    // Include the 60-unit/s approaches that used to stick under continuous collision detection.
+    static readonly float[] offsets = { -12, -18, -24, 12, 18, 0, -2, 0, 2 };
+    static readonly float[] speeds = { 0, 0, 0, 0, 0, 0, 60, 60, 60 };
     static float started = -1, nextSample;
     static int lane;
     static Vector3 direction, origin;
@@ -62,17 +64,19 @@ public static class JumpLaneAudit
             origin = ground.point + Vector3.up * 1.2f;
             player.transform.SetPositionAndRotation(origin, Quaternion.LookRotation(direction));
             body.position = origin; body.rotation = player.transform.rotation;
-            body.linearVelocity = Vector3.zero; body.angularVelocity = Vector3.zero;
+            body.linearVelocity = direction * speeds[lane]; body.angularVelocity = Vector3.zero;
             var tunnellingGuard = player.GetComponent<DontGoThroughThings>();
             if (tunnellingGuard)
                 typeof(DontGoThroughThings).GetField("previousPosition", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
                     .SetValue(tunnellingGuard, origin);
-            player.currentspeed = 0;
+            player.currentspeed = speeds[lane];
+            player.Boost_time = 0;
+            player.JUMP_PANEL = false;
             Physics.SyncTransforms();
             started = Time.time; nextSample = 0;
             boostSeen = false;
             deadline = EditorApplication.timeSinceStartup + 90;
-            File.AppendAllText("Migration/jump-lane-audit.txt", $"LANE {lane} offset={offsets[lane]} origin={origin} direction={direction}\n");
+            File.AppendAllText("Migration/jump-lane-audit.txt", $"LANE {lane} offset={offsets[lane]} entrySpeed={speeds[lane]} origin={origin} direction={direction}\n");
         }
         float elapsed = Time.time - started;
         KartKeyboard.TestHeld = k => k == KeyCode.UpArrow;
@@ -90,14 +94,15 @@ public static class JumpLaneAudit
         }
         if (elapsed < 2.5f && EditorApplication.timeSinceStartup < deadline) return;
         float progress = Vector3.Dot(player.transform.position - origin, direction);
-        bool ok = progress > 35 && progress < 200 && (offsets[lane] != 0 || boostSeen);
+        bool ok = progress > 35 && progress < player.boost_speed * elapsed + 10 && (offsets[lane] != 0 || boostSeen);
         File.AppendAllText("Migration/jump-lane-audit.txt", $"RESULT lane={lane} offset={offsets[lane]} progress={progress:F2} boost={boostSeen} passed={ok}\n");
         if (SessionState.GetBool(Key + "verify", false) && !ok)
             SessionState.SetInt(Key + "failures", SessionState.GetInt(Key + "failures", 0) + 1);
         var camera = Object.FindAnyObjectByType<RACE_MANAGER>().FrontCam.GetComponent<Camera>();
         camera.transform.position = player.transform.position - player.transform.forward * 10 + Vector3.up * 5;
         camera.transform.LookAt(player.transform.position + player.transform.forward * 8);
-        MigrationAudit.Capture(camera, $"Migration/Previews/JumpLane-{lane}.png");
+        if (!SessionState.GetBool(Key + "verify", false))
+            MigrationAudit.Capture(camera, $"Migration/Previews/JumpLane-{lane}.png");
         lane++; started = -1;
         if (lane < offsets.Length) return;
         KartKeyboard.TestHeld = null;
