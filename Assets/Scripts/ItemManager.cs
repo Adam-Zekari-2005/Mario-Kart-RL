@@ -96,6 +96,7 @@ public class ItemManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (KartGamepad.Blocked) return;
 
         wayPointSystemCurrent();
         bool useForward = player_script.Controls.GetKeyDown(KeyCode.RightShift);
@@ -798,62 +799,52 @@ public class ItemManager : MonoBehaviour
         coinSparkle.Play();
 
     }
+    // Shared by the human driver and the PPO racers.
+    public const float StarDuration = 7.5f;
     IEnumerator UseStar()
     {
-        bool humanMusic = CompareTag("Player");
-        AudioSource music = humanMusic ? GameObject.FindGameObjectWithTag("CourseMusic").GetComponent<AudioSource>() : null;
-        AudioSource music2 = humanMusic ? music.transform.parent.GetComponent<AudioSource>() : null;
+        if (StarPowerUp) yield break;
+        var musicObject = CompareTag("Player") ? GameObject.FindGameObjectWithTag("CourseMusic") : null;
+        var music = musicObject ? musicObject.GetComponent<AudioSource>() : null;
+        var music2 = music && music.transform.parent ? music.transform.parent.GetComponent<AudioSource>() : null;
+        var starMusicObject = CompareTag("Player") ? GameObject.Find("StarMusic") : null;
+        var starMusic = starMusicObject ? starMusicObject.GetComponent<AudioSource>() : null;
         float volume = music ? music.volume : 0;
         float volume2 = music2 ? music2.volume : 0;
-
-        item_gameobjects[item_index].SetActive(false);
+        if (item_index >= 0 && item_index < item_gameobjects.Length && item_gameobjects[item_index])
+            item_gameobjects[item_index].SetActive(false);
         StarPowerUp = true;
-        for(int i = 0; i < playerRenderers.Length; i++)
+        try
         {
-            playerRenderers[i].material = starMat;
-            playerRenderers[i].sharedMaterial = starMat;
-        }
-        if (humanMusic)
-        {
-            music.volume = music2.volume = 0;
-            GameObject.Find("StarMusic").GetComponent<AudioSource>().Play();
-        }
-        for(int i = 0; i < starPS.transform.childCount; i++)
-        {
-            starPS.transform.GetChild(i).GetComponent<ParticleSystem>().Play();
-        }
-
-        if (playersounds.Check_if_playing())
-        {
-            playersounds.MarioStarSounds[playersounds.star_count_sound].Play();
-            playersounds.star_count_sound++;
-            if(playersounds.star_count_sound > 2)
+            foreach (var renderer in playerRenderers)
+                if (renderer) renderer.sharedMaterial = starMat;
+            if (music) music.volume = 0;
+            if (music2) music2.volume = 0;
+            if (starMusic) starMusic.Play();
+            if (starPS)
+                foreach (var particles in starPS.GetComponentsInChildren<ParticleSystem>())
+                    particles.Play();
+            if (playersounds && playersounds.MarioStarSounds != null && playersounds.MarioStarSounds.Length > 0)
             {
-                playersounds.star_count_sound = 0;
+                int index = Mathf.Clamp(playersounds.star_count_sound, 0, playersounds.MarioStarSounds.Length - 1);
+                if (playersounds.MarioStarSounds[index]) playersounds.MarioStarSounds[index].Play();
+                playersounds.star_count_sound = (index + 1) % playersounds.MarioStarSounds.Length;
             }
+            yield return new WaitForSeconds(StarDuration);
         }
-
-
-        yield return new WaitForSeconds(7.5f);
-
-        if (humanMusic)
+        finally
         {
-            music.volume = volume;
-            music2.volume = volume2;
-            GameObject.Find("StarMusic").GetComponent<AudioSource>().Stop();
+            // Gameplay must expire even when an optional sound or visual is missing.
+            StarPowerUp = false;
+            if (music) music.volume = volume;
+            if (music2) music2.volume = volume2;
+            if (starMusic) starMusic.Stop();
+            for (int i = 0; i < playerRenderers.Length && i < normalMaterials.Length; i++)
+                if (playerRenderers[i]) playerRenderers[i].sharedMaterial = normalMaterials[i];
+            if (starPS)
+                foreach (var particles in starPS.GetComponentsInChildren<ParticleSystem>())
+                    particles.Stop();
         }
-        StarPowerUp = false;
-        for (int i = 0; i < playerRenderers.Length; i++)
-        {
-            playerRenderers[i].material = normalMaterials[i];
-            playerRenderers[i].sharedMaterial = normalMaterials[i];
-        }
-        for (int i = 0; i < starPS.transform.childCount; i++)
-        {
-            starPS.transform.GetChild(i).GetComponent<ParticleSystem>().Stop();
-        }
-
-
     }
     IEnumerator UseBullet()
     {

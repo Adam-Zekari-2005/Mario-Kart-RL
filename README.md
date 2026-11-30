@@ -25,3 +25,11 @@ La course comprend Mario, Luigi, Toad, Maskass, Waluigi, Lemmy, Bebe Mario et Pe
 Le modele actuel recoit 31 observations, dont la direction detaillee de la route, les obstacles, le sol devant le kart et son etat de drift. Il propose acceleration, direction et drift. En course, `RivalTrajectoryPlanner` peut corriger ces commandes apres avoir simule des trajectoires courtes, adapte la vitesse aux virages et conserve une rampe comme cible jusqu'a son passage. Ces corrections sont programmees ; elles ne sont pas des competences nouvellement apprises par PPO.
 
 La validation demande trois tours dans la vraie scene de course, sans repositionnement automatique dans les tests stricts. Les regles d objets, de freinage et de court recul font partie du rival et sont documentees dans le rapport courant. Des collisions et des passages sur le gazon restent possibles. Les anciens resultats sur un seul tour ne doivent pas etre attribues a cette version.
+
+## Manette PS5 et menu Options
+
+Le clavier reste disponible. Une manette reconnue par Unity permet de conduire avec le stick gauche, d'accelerer avec R2 et de freiner/reculer avec L2. Croix sert au derapage et aux figures, R1 utilise l'objet devant, L1 derriere, et Triangle replace le kart sur la piste.
+
+Le bouton Options (ou Echap au clavier) ouvre le menu de pause. Le bouton a trois barres en haut a droite permet aussi de l'ouvrir a la souris. « Parametres de la manette » affiche le schema et les commandes ; « Recommencer la course » relance la scene apres confirmation. Dans le menu, utiliser le stick ou la croix directionnelle pour naviguer, Croix pour valider et Rond pour revenir.
+
+La direction et les gachettes sont analogiques. Aucun changement n'est apporte aux entrees autonomes du PPO.

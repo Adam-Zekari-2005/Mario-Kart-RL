@@ -232,6 +232,7 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        if (KartGamepad.Blocked) return;
         if (!Controls.Autonomous) HandleDriftInput();
     }
 

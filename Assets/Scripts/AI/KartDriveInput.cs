@@ -30,9 +30,9 @@ public sealed class KartDriveInput
         previous = sampled;
         sampled = drift && Mathf.Abs(steering) > DeadZone;
     }
-    public float Throttle => Autonomous ? Mathf.Max(0, pedal) : 1;
-    public float Brake => Autonomous ? Mathf.Max(0, -pedal) : 1;
-    public float SteeringGain => Autonomous ? Mathf.Abs(GetAxis("Horizontal")) : 1;
+    public float Throttle => Autonomous ? Mathf.Max(0, pedal) : KartKeyboard.HumanThrottle;
+    public float Brake => Autonomous ? Mathf.Max(0, -pedal) : KartKeyboard.HumanBrake;
+    public float SteeringGain => Autonomous || Mathf.Abs(KartGamepad.Steering) > 0 ? Mathf.Abs(GetAxis("Horizontal")) : 1;
 
     public void SetAutonomous(bool enabled)
     {
