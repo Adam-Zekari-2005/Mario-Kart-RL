@@ -104,32 +104,46 @@ public static class KartKeyboard
     public static bool GetKey(KeyCode logical)
     {
         if (AgentControl) return AgentKey(logical);
+        if (KartGamepad.Blocked) return false;
+        if (KartGamepad.Held(logical)) return true;
         var keys=Keys(logical);if(keys==null)return Held(logical);
         foreach(var key in keys)if(Held(key))return true;return false;
     }
     public static bool GetKeyDown(KeyCode logical)
     {
         if (AgentControl) { SampleAgentButtons(); return logical == KeyCode.V && sampledDrift && !previousDrift; }
+        if (KartGamepad.Blocked) return false;
+        if (KartGamepad.Down(logical)) return true;
         var keys=Keys(logical);if(keys==null)return Down(logical);
         foreach(var key in keys)if(Down(key))return true;return false;
     }
     public static bool GetKeyUp(KeyCode logical)
     {
         if (AgentControl) { SampleAgentButtons(); return logical == KeyCode.V && !sampledDrift && previousDrift; }
+        if (KartGamepad.Blocked) return false;
         if(GetKey(logical))return false;
+        if (KartGamepad.Up(logical)) return true;
         var keys=Keys(logical);if(keys==null)return Up(logical);
         foreach(var key in keys)if(Up(key))return true;return false;
     }
+    static bool AnyHeld(KeyCode[] keys)
+    {
+        foreach (var key in keys) if (Held(key)) return true;
+        return false;
+    }
+    public static float HumanThrottle => AgentControl ? Mathf.Max(0, AgentThrottle) : KartGamepad.Blocked ? 0 : AnyHeld(Accelerate) ? 1 : KartGamepad.Throttle;
+    public static float HumanBrake => AgentControl ? Mathf.Max(0, -AgentThrottle) : KartGamepad.Blocked ? 0 : AnyHeld(Reverse) ? 1 : KartGamepad.Brake;
     public static float GetAxis(string axis)
     {
         if (AgentControl && axis == "Horizontal") return AgentSteering;
+        if (KartGamepad.Blocked) return 0;
         if(axis!="Horizontal")return Input.GetAxis(axis);
         if(frame!=Time.frameCount)
         {
             frame=Time.frameCount;
-            float target=(GetKey(KeyCode.RightArrow)?1:0)-(GetKey(KeyCode.LeftArrow)?1:0);
+            float target=(AnyHeld(Right)?1:0)-(AnyHeld(Left)?1:0);
             steering=Mathf.MoveTowards(steering,target,7*Time.deltaTime);
         }
-        return steering;
+        return !AnyHeld(Left) && !AnyHeld(Right) && Mathf.Abs(KartGamepad.Steering) > 0 ? KartGamepad.Steering : steering;
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -961,7 +961,7 @@ public class OpponentItemManager : MonoBehaviour
         */
 
 
-        yield return new WaitForSeconds(7.5f);
+        yield return new WaitForSeconds(ItemManager.StarDuration);
 
         StarPowerUp = false;
         for (int i = 0; i < playerRenderers.Length; i++)

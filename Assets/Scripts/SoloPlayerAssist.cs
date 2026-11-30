@@ -19,6 +19,7 @@ public sealed class SoloPlayerAssist : MonoBehaviour
     }
     void Update()
     {
+        if (KartGamepad.Blocked) return;
         if(KartKeyboard.GetKeyDown(KeyCode.F1))showHelp=!showHelp;
         if(!RACE_MANAGER.RACE_STARTED||RACE_MANAGER.RACE_COMPLETED)return;
         cooldown-=Time.deltaTime;
@@ -67,6 +68,7 @@ public sealed class SoloPlayerAssist : MonoBehaviour
     }
     void OnGUI()
     {
+        if (KartGamepad.Blocked || KartGamepad.Connected) return;
         if(!showHelp){GUI.Label(new Rect(12,12,200,24),"F1 : commandes");return;}
         GUI.Box(new Rect(12,12,405,155),"Commandes — F1 pour masquer");
         GUI.Label(new Rect(24,38,385,130),"Flèches / ZQSD : conduire (bas/S : frein puis recul)\nEspace + direction : drift en roulant\nRelâcher Espace : mini-turbo si le drift est chargé\nMaj : objet devant • Ctrl : objet derrière\nTraverser une boîte ? pour récupérer un objet\nChampignon : Maj pour le boost • R : retour sur piste");
