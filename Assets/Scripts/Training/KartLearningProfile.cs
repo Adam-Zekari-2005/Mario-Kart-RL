@@ -23,6 +23,7 @@ public sealed class KartLearningProfile : MonoBehaviour
     }
     IEnumerator Start()
     {
+        if (OriginalBotRace.Enabled && MooMooRival.LearningSession) { yield return null; MixedRaceEvaluation.BeginRace(); yield break; }
         if (Profile != "balanced") yield break;
         // Let the race/player/camera Start methods initialize before bypassing only
         // the opening cinematic. This does not teleport or guide the kart.

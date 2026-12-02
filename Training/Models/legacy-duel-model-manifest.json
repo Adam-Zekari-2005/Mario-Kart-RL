@@ -1,0 +1,430 @@
+{
+  "schema_version": 4,
+  "date": "2026-11-29",
+  "source_run": "expert-clean-v1",
+  "source_step": 39814,
+  "sha256": "e0a52a8ad05179f3e156ae7b2ae70f689f1567095150cf2aef237baa4401a786",
+  "unity_asset": "Assets/Resources/Kart.onnx",
+  "unity": "6000.6.4f1",
+  "training_track": "MooMooMeadows (actual duel, expert +35%)",
+  "required_laps": 3,
+  "observations": 31,
+  "continuous_actions": 2,
+  "discrete_branches": [
+    2
+  ],
+  "policy_outputs_reverse": false,
+  "reverse_recovery_enabled": true,
+  "items_enabled_in_training": false,
+  "controls": {
+    "per_kart": true,
+    "physics_button_sampling": true,
+    "analog_throttle_and_steering": true,
+    "steering_dead_zone": 0.02,
+    "drift_requires_non_neutral_steering": true,
+    "physics_step_seconds": 0.02,
+    "decision_period": 5
+  },
+  "navigation": "PPO proposes throttle, steering and drift from 31 observations. In native racing, RivalTrajectoryPlanner explicitly supervises these actions using predicted driving arcs, road geometry, moving hazards and committed ramp goals. The supervisor is disabled during Python training/evaluation.",
+  "extra_observations": [
+    "drift_side",
+    "drift_intent",
+    "drift_charge",
+    "boost_time",
+    "road_ahead_left",
+    "road_ahead_center",
+    "road_ahead_right"
+  ],
+  "training_ancestry": [
+    {
+      "run": "balanced-full-v1",
+      "step": 39951,
+      "role": "original solo 24-input checkpoint"
+    },
+    {
+      "run": "duel-physics-fast-v1",
+      "step": 19812
+    },
+    {
+      "operation": "24 to 31 inputs; zero new input weights; normalization extended; optimizer reset"
+    },
+    {
+      "run": "duel-road-v1",
+      "step": 39848
+    },
+    {
+      "operation": "analog-control warm start; steering output head scaled by 5; optimizer reset"
+    },
+    {
+      "run": "duel-analog-v1",
+      "step": 19878
+    },
+    {
+      "run": "duel-nav-v1",
+      "step": 30031
+    },
+    {
+      "run": "expert-clean-v1",
+      "initialized_from": "duel-nav-v1",
+      "selected_step": 39814,
+      "last_step": 60098,
+      "selected_checkpoint": "Kart-39814.pt",
+      "config": "Training/config/kart_expert_ppo.yaml",
+      "speed_multiplier": 1.35,
+      "automatic_items": false,
+      "human_behavior": "stationary in training; five-second launch in native validation",
+      "braking_horizon_seconds": 0
+    }
+  ],
+  "reward": {
+    "new_road_progress": 0.05,
+    "grass_progress_reward": false,
+    "lap": 100,
+    "collision": -6,
+    "grass_per_second": -2,
+    "time_per_second": -0.2,
+    "failure": -20
+  },
+  "termination": {
+    "laps": 3,
+    "stuck_seconds": 6,
+    "maximum_seconds": 180
+  },
+  "runtime_tactics": {
+    "automatic_items": true,
+    "inventory_types_tested": 14,
+    "owner_banana_spawn_grace_seconds": 0.75,
+    "owner_banana_clearance_metres": 5,
+    "permanent_owner_immunity": false,
+    "rear_hazards": "moving chaser or final lap, on a clear straight; otherwise retain defensively",
+    "boosts_and_green_shells": "wait for clear direction and no imminent wall",
+    "speed_multiplier": 1.35,
+    "rival_normal_speed": 121.5,
+    "rival_boost_speed": 148.5,
+    "human_speed_unchanged": true,
+    "braking_wall_horizon_seconds": 0.6,
+    "braking_pedal_cap": 0.1,
+    "reverse_after_stuck_seconds": 1.2,
+    "reverse_duration_seconds": 0.5,
+    "reverse_requires_verified_rear_road": true,
+    "reverse_credits_checkpoints": false,
+    "reverse_brakes_at_end": true,
+    "trajectory_supervision": true,
+    "trajectory_horizon_seconds": 0.72,
+    "trajectory_decisions_per_second": 10,
+    "steering_candidates": 11,
+    "curve_speed_limit_floor": 70,
+    "bonus_route_search": "A* over road, with clearance; no grass shortcut",
+    "bonus_goal_commitment": true,
+    "delayed_blue_ramp_trick": true,
+    "unsafe_boost_can_be_cancelled": true,
+    "trajectory_change_updated_policy_weights": false,
+    "blue_ramp_trick_requires_safe_exit": true,
+    "post_boost_grass_exception": false
+  },
+  "native_validation_strict_rescue_disabled": true,
+  "validation": {
+    "boost-trick-candidate": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 87.543,
+      "total_collisions": 0,
+      "total_wall_contacts": 0,
+      "mean_grass_seconds": 0.8496666666666667,
+      "mean_exit_grass_seconds": 0.78,
+      "boost_passes": 9,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "seeds": [
+        161042,
+        161043,
+        161044
+      ],
+      "fps": [
+        60
+      ]
+    },
+    "boost-trick-spectator": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 87.13333333333334,
+      "total_collisions": 0,
+      "total_wall_contacts": 0,
+      "mean_grass_seconds": 1.2196666666666667,
+      "mean_exit_grass_seconds": 1.0533333333333332,
+      "boost_passes": 9,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "seeds": [
+        191042,
+        191043,
+        191044
+      ],
+      "fps": [
+        144
+      ]
+    }
+  },
+  "onnx_checker_passed": true,
+  "unity_cpu_inference_passed": true,
+  "functional_checks": "Training/Reports/defect-functional-checks.txt",
+  "previous_policy_manifest": "Training/Models/before-defects-manifest.json",
+  "report": "Training/Reports/10-sortie-booster.md",
+  "limitations": [
+    "Only Moo Moo Meadows is validated.",
+    "Native validation covers a five-second human launch and spectator mode, not every strategy of an active human.",
+    "Trajectory corrections, ramp targeting, inventory strategy, braking and recovery are programmed rules, not newly learned PPO skills.",
+    "The ONNX model alone does not include the runtime supervisor.",
+    "Unity physics and animation timing can vary between runs.",
+    "Six safe-trick validation races have zero counted impacts; brief grass contact remains, so zero grass is not guaranteed."
+  ],
+  "pre_trajectory_validation": {
+    "defects-release-60": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 89.20466666666665,
+      "mean_collisions": 4.333333333333333,
+      "mean_wall_contacts": 1.6666666666666667,
+      "mean_grass_seconds": 5.555666666666667,
+      "own_banana_hits": 0.0,
+      "teleports": 0.0,
+      "reverse_recoveries": 0.0,
+      "seeds": [
+        121042,
+        121043,
+        121044
+      ]
+    },
+    "defects-release-30": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 90.71,
+      "mean_collisions": 3.6666666666666665,
+      "mean_wall_contacts": 1.0,
+      "mean_grass_seconds": 6.566666666666666,
+      "own_banana_hits": 0.0,
+      "teleports": 0.0,
+      "reverse_recoveries": 0.0,
+      "seeds": [
+        141042,
+        141043,
+        141044
+      ]
+    },
+    "defects-release-144": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 90.91266666666667,
+      "mean_collisions": 3.6666666666666665,
+      "mean_wall_contacts": 2.3333333333333335,
+      "mean_grass_seconds": 4.886666666666667,
+      "own_banana_hits": 0.0,
+      "teleports": 0.0,
+      "reverse_recoveries": 3.0,
+      "seeds": [
+        151042,
+        151043,
+        151044
+      ]
+    }
+  },
+  "runtime_scripts_required": [
+    "Assets/Scripts/AI/RivalTrajectoryPlanner.cs",
+    "Assets/Scripts/AI/RivalBonusRoute.cs",
+    "Assets/Scripts/AI/RivalRaceTactics.cs",
+    "Assets/Scripts/AI/MooMooRival.cs"
+  ],
+  "paired_runtime_comparison": {
+    "before": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 90.61066666666667,
+      "mean_collisions": 3.6666666666666665,
+      "total_collisions": 11,
+      "mean_wall_contacts": 2.6666666666666665,
+      "mean_grass_seconds": 6.55,
+      "total_boost_passes": 5,
+      "total_ramp_passes": 14,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "maximum_stationary_seconds": 0.15,
+      "trajectory_correction_fraction": 0.0,
+      "seeds": [
+        161042,
+        161043,
+        161044
+      ],
+      "fps": [
+        60
+      ]
+    },
+    "after": {
+      "trials": 3,
+      "three_lap_finishes": 3,
+      "mean_seconds": 88.41566666666667,
+      "mean_collisions": 0.6666666666666666,
+      "total_collisions": 2,
+      "mean_wall_contacts": 0.6666666666666666,
+      "mean_grass_seconds": 2.4443333333333332,
+      "total_boost_passes": 9,
+      "total_ramp_passes": 18,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "maximum_stationary_seconds": 0.15,
+      "trajectory_correction_fraction": 0.5872586872586872,
+      "seeds": [
+        161042,
+        161043,
+        161044
+      ],
+      "fps": [
+        60
+      ]
+    }
+  },
+  "validation_overall": {
+    "trials": 6,
+    "three_lap_finishes": 6,
+    "mean_seconds": 87.33816666666667,
+    "total_collisions": 0,
+    "total_wall_contacts": 0,
+    "mean_grass_seconds": 1.0346666666666666,
+    "mean_exit_grass_seconds": 0.9166666666666666,
+    "boost_passes": 18,
+    "teleports": 0,
+    "reverse_recoveries": 0,
+    "own_banana_hits": 0,
+    "seeds": [
+      161042,
+      161043,
+      161044,
+      191042,
+      191043,
+      191044
+    ],
+    "fps": [
+      60,
+      144
+    ]
+  },
+  "trajectory_functional_checks": "Training/Reports/trajectory-play-check.txt",
+  "pre_safe_boost_trick_validation": {
+    "sets": {
+      "trajectory-release-60": {
+        "trials": 3,
+        "three_lap_finishes": 3,
+        "mean_seconds": 88.41566666666667,
+        "mean_collisions": 0.6666666666666666,
+        "total_collisions": 2,
+        "mean_wall_contacts": 0.6666666666666666,
+        "mean_grass_seconds": 2.4443333333333332,
+        "total_boost_passes": 9,
+        "total_ramp_passes": 18,
+        "teleports": 0,
+        "reverse_recoveries": 0,
+        "own_banana_hits": 0,
+        "maximum_stationary_seconds": 0.15,
+        "trajectory_correction_fraction": 0.5872586872586872,
+        "seeds": [
+          161042,
+          161043,
+          161044
+        ],
+        "fps": [
+          60
+        ]
+      },
+      "trajectory-release-30": {
+        "trials": 3,
+        "three_lap_finishes": 3,
+        "mean_seconds": 86.73266666666666,
+        "mean_collisions": 0,
+        "total_collisions": 0,
+        "mean_wall_contacts": 0,
+        "mean_grass_seconds": 0.22233333333333336,
+        "total_boost_passes": 9,
+        "total_ramp_passes": 18,
+        "teleports": 0,
+        "reverse_recoveries": 0,
+        "own_banana_hits": 0,
+        "maximum_stationary_seconds": 0.133,
+        "trajectory_correction_fraction": 0.589237320944638,
+        "seeds": [
+          181042,
+          181043,
+          181044
+        ],
+        "fps": [
+          30
+        ]
+      },
+      "trajectory-release-spectator": {
+        "trials": 3,
+        "three_lap_finishes": 3,
+        "mean_seconds": 86.925,
+        "mean_collisions": 0,
+        "total_collisions": 0,
+        "mean_wall_contacts": 0,
+        "mean_grass_seconds": 2.0116666666666667,
+        "total_boost_passes": 9,
+        "total_ramp_passes": 18,
+        "teleports": 0,
+        "reverse_recoveries": 0,
+        "own_banana_hits": 0,
+        "maximum_stationary_seconds": 0.118,
+        "trajectory_correction_fraction": 0.5798747063429914,
+        "seeds": [
+          191042,
+          191043,
+          191044
+        ],
+        "fps": [
+          144
+        ]
+      }
+    },
+    "overall": {
+      "trials": 9,
+      "three_lap_finishes": 9,
+      "mean_seconds": 87.35777777777778,
+      "mean_collisions": 0.2222222222222222,
+      "total_collisions": 2,
+      "mean_wall_contacts": 0.2222222222222222,
+      "mean_grass_seconds": 1.5594444444444444,
+      "total_boost_passes": 27,
+      "total_ramp_passes": 54,
+      "teleports": 0,
+      "reverse_recoveries": 0,
+      "own_banana_hits": 0,
+      "maximum_stationary_seconds": 0.15,
+      "trajectory_correction_fraction": 0.585479487511324,
+      "seeds": [
+        161042,
+        161043,
+        161044,
+        181042,
+        181043,
+        181044,
+        191042,
+        191043,
+        191044
+      ],
+      "fps": [
+        30,
+        60,
+        144
+      ]
+    }
+  },
+  "final_binary_smoke": {
+    "file": "Training/Reports/boost-exit-data/boost-exit-smoke.csv",
+    "three_lap_finishes": 1,
+    "collisions": 0,
+    "boosts": 3,
+    "teleports": 0
+  }
+}

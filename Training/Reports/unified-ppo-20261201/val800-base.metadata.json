@@ -1,0 +1,19 @@
+{
+  "run": "val800-base",
+  "mode": "evaluate",
+  "checkpoint_sha256": "3606414a93e8893c0acc5aa5d4a8ce27898c7b6fdbfdc0712387deea6f2e31fd",
+  "seed": 800,
+  "road_route": true,
+  "brake": false,
+  "num_envs": 1,
+  "decision_period": 5,
+  "evaluation_time_scale": 1.0,
+  "pure_ppo_driving": true,
+  "trajectory_supervisor": false,
+  "scripted_items": true,
+  "original_bots": 6,
+  "human_in_evaluation": false,
+  "common_start_boost_seconds": 1,
+  "common_start_boost_speed": 110,
+  "policy_speed_multiplier": 1.35
+}

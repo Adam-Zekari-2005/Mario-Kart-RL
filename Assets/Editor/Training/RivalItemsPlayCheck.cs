@@ -22,6 +22,8 @@ public static class RivalItemsPlayCheck
     { if(SessionState.GetInt(Key,0)==1 && (type==LogType.Exception || type==LogType.Error)) failed=true; }
     public static void Run()
     {
+        // Archived driving aids, not used by the game any more.
+        System.Environment.SetEnvironmentVariable("LEGACY_ASSISTS", "1");
         // Frozen-kart inventory test: strategic driving windows are tested in races.
         Environment.SetEnvironmentVariable("DUEL_ITEM_TACTICS", "0");
         SessionState.SetInt(Key,1);

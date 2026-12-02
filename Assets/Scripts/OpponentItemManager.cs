@@ -88,6 +88,7 @@ public class OpponentItemManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (KartGamepad.Blocked) return;
         invincibleTime -= Time.deltaTime;
         if(invincibleTime > 0)
         {
@@ -187,9 +188,9 @@ public class OpponentItemManager : MonoBehaviour
         if(other.gameObject.tag == "Explosion" && !StarPowerUp)
         {
             hitByBanana();//effect as if a normal Banana hit the opponent
-            if (other.gameObject.name != "Explosion Blue Shell" && other.gameObject.GetComponent<Bobomb>().whoThrewBomb == "Player")
+            if (other.gameObject.name != "Explosion Blue Shell" && other.TryGetComponent<Bobomb>(out var bomb) && bomb.whoThrewBomb == "Player")
             {
-                GameObject.Find("Player").GetComponent<Player>().Driver.SetTrigger("HitItem");
+                GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().Driver.SetTrigger("HitItem");
             }
 
         }
@@ -278,7 +279,7 @@ public class OpponentItemManager : MonoBehaviour
                 || (Physics.Raycast(transform.position, Quaternion.AngleAxis(-10, transform.up) * -transform.forward, out hit, Mathf.Infinity, mask)
                 )) && timeHavingItem > 5)
             {
-                if (hit.collider.tag == "Opponent" || hit.collider.tag == "Player")
+                if (hit.collider.tag == "Opponent" || hit.collider.GetComponent<Player>() != null)
                 {
                     StartCoroutine(useShell(-1, shellposBack));
                     already_has_item = false;
@@ -291,7 +292,7 @@ public class OpponentItemManager : MonoBehaviour
                || (Physics.Raycast(transform.position, Quaternion.AngleAxis(-10, transform.up) * transform.forward, out hit, Mathf.Infinity, mask)
                )))
             {
-                if (hit.collider.tag == "Opponent" || hit.collider.tag == "Player")
+                if (hit.collider.tag == "Opponent" || hit.collider.GetComponent<Player>() != null)
                 {
                     StartCoroutine(useShell(1, shellPos));
                     already_has_item = false;
@@ -329,7 +330,10 @@ public class OpponentItemManager : MonoBehaviour
                 || (Physics.Raycast(transform.position, Quaternion.AngleAxis(-5, transform.up) * -transform.forward, out hit, Mathf.Infinity, mask)
                 ))) && timeHavingItem > 5)
                 {
-                    if(hit.transform.tag == "Opponent" || hit.transform.tag == "Player")
+                    // The timeout short-circuits the raycasts above: hit is then empty.
+                    // Release the shell backwards instead of dereferencing that empty hit.
+                    if(timeHavingItem > 10 || (hit.collider &&
+                        (hit.collider.CompareTag("Opponent") || hit.collider.GetComponentInParent<Player>())))
                     {
                         StartCoroutine(useRedShell(-1, shellposBack));
                         already_has_item = false;
@@ -588,7 +592,7 @@ public class OpponentItemManager : MonoBehaviour
                     || (Physics.Raycast(transform.position, Quaternion.AngleAxis(-10, transform.up) * -transform.forward, out hit, Mathf.Infinity, mask)
                     )) && timeHavingItem > 5)
                 {
-                    if (hit.collider.tag == "Opponent" || hit.collider.tag == "Player")
+                    if (hit.collider.tag == "Opponent" || hit.collider.GetComponent<Player>() != null)
                     {
                         StartCoroutine(useShell(-1, shellposBack));
                         ai_script.DriverAnim.SetTrigger("ThrowBack");
@@ -604,7 +608,7 @@ public class OpponentItemManager : MonoBehaviour
                    || (Physics.Raycast(transform.position, Quaternion.AngleAxis(-10, transform.up) * transform.forward, out hit, Mathf.Infinity, mask)
                    )))
                 {
-                    if (hit.collider.tag == "Opponent" || hit.collider.tag == "Player")
+                    if (hit.collider.tag == "Opponent" || hit.collider.GetComponent<Player>() != null)
                     {
                         StartCoroutine(useShell(1, shellPos));
                         ai_script.DriverAnim.SetTrigger("ThrowForward");

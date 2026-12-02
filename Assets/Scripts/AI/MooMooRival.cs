@@ -15,6 +15,7 @@ public sealed class MooMooRival : Agent
     Rigidbody body;
     LapCounter laps;
     int step, raceLaps;
+    int decisionPeriod = 5;
     Vector3 safePosition;
     Quaternion safeRotation;
     float offTrackTime;
@@ -32,6 +33,10 @@ public sealed class MooMooRival : Agent
     public int RecoveryCount { get; private set; }
     public static bool LearningSession => KartRunSettings.Argument("kart-track", "moo") == "duel" &&
         (KartRunSettings.Mode == "train" || KartRunSettings.Mode == "evaluate");
+    // The PPO drives alone in every mode. The old driving aids (trajectory planner,
+    // pedal floor, reverse, teleport) are only an explicit opt-in used to reproduce
+    // archived experiments; no game menu enables them.
+    public static bool PurePolicy => KartRunSettings.Argument("legacy-assists", "0") != "1" || OriginalBotRace.Enabled;
     public static bool ExpertTraining => LearningSession && KartRunSettings.Argument("duel-expert-train", "0") == "1";
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -41,14 +46,25 @@ public sealed class MooMooRival : Agent
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
+    // The circuit uses a live scene banana as the spawn template of every racer.
+    // Copy it before spawning anyone: once a kart ran over it, banana throws failed.
+    static void ProtectBananaTemplate(ItemManager items)
+    {
+        if (!items || !items.banana || !items.banana.scene.IsValid()) return;
+        var templates = new GameObject("Inactive item templates");
+        templates.SetActive(false);
+        items.banana = Instantiate(items.banana, templates.transform);
+    }
+
     static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.path != RaceScene) return;
+        if(OriginalBotRace.Enabled) UnityEngine.Random.InitState(KartRunSettings.BaseSeed+(MixedRaceEvaluation.Enabled?MixedRaceEvaluation.Trial:KartRunSettings.Episodes));
         var human = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         // Reward collection and episode resets belong to the separate training scenes.
         var humanEpisode = human.GetComponent<KartEpisode>();
         if (humanEpisode) { humanEpisode.enabled = false; Destroy(humanEpisode); }
-        var model = Resources.Load<ModelAsset>("Kart");
+        var model = KartPolicyProfile.Model;
         if (!model) { Debug.LogError("Modèle du rival introuvable : Resources/Kart.onnx"); return; }
 
         var roster = Resources.Load<RaceRoster>("RaceRoster");
@@ -59,7 +75,14 @@ public sealed class MooMooRival : Agent
             count = Mathf.Clamp(requested, 1, 7);
         // Preserve the colleague's single-agent training/evaluation environment.
         if (LearningSession || KartRunSettings.Argument("duel-test", "0") == "1") count = 1;
+        if (OriginalBotRace.Enabled) count = 1;
+        if (PurePolicy) ProtectBananaTemplate(human.GetComponent<ItemManager>());
         for (int i = 0; i < count; i++) SpawnRival(human, model, roster.drivers[i], roster.gridSlots[i]);
+        if (OriginalBotRace.Enabled) OriginalBotRace.Spawn(human, roster);
+        // Same launch rule as in training, for the human too, in every PPO race.
+        else if (PurePolicy && !LearningSession)
+            foreach (var racer in Object.FindAnyObjectByType<RACE_MANAGER>().lapCounters)
+                if (!racer.GetComponent<FairRaceStart>()) racer.gameObject.AddComponent<FairRaceStart>();
     }
 
     static void SpawnRival(Player human, ModelAsset model, DuelDriverAppearance appearance, Vector3 gridPosition)
@@ -84,7 +107,19 @@ public sealed class MooMooRival : Agent
             episode.timePenaltyPerSecond = ExpertTraining ? .2f : .05f;
             episode.failurePenalty = ExpertTraining ? -20 : -5;
             episode.stuckSeconds = 6;
-            episode.maximumSeconds = 180;
+            episode.maximumSeconds = OriginalBotRace.Enabled ? 300 : 180;
+            if (OriginalBotRace.Enabled)
+            {
+                episode.timePenaltyPerSecond = .5f;
+                // Opt-in learning experiment (--collision-penalty); 4 by default.
+                episode.collisionPenalty = float.TryParse(KartRunSettings.Argument("collision-penalty", "4"),
+                    System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+                    out float penalty) ? Mathf.Clamp(penalty, 0, 30) : 4f;
+                episode.grassPenaltyPerSecond = 1f;
+                episode.stationaryPenaltyPerSecond = 2f;
+                episode.failurePenalty = -20;
+                episode.stuckSeconds = 12;
+            }
             rival.gameObject.AddComponent<KartRunRecorder>();
             rival.gameObject.AddComponent<KartLearningProfile>();
             // Train the actual opponent from its own grid position, including
@@ -102,7 +137,7 @@ public sealed class MooMooRival : Agent
         foreach (var listener in rival.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
         appearance.Apply(rival);
         rival.gameObject.AddComponent<RivalRaceTactics>();
-        rival.gameObject.AddComponent<RivalTrajectoryPlanner>();
+        if (!PurePolicy) rival.gameObject.AddComponent<RivalTrajectoryPlanner>();
         Physics.SyncTransforms();
         var parameters = rival.gameObject.AddComponent<BehaviorParameters>();
         parameters.BehaviorName = "Kart";
@@ -119,6 +154,7 @@ public sealed class MooMooRival : Agent
 
     public override void Initialize()
     {
+        if (PurePolicy) decisionPeriod = KartPolicyProfile.DecisionPeriod;
         kart = GetComponent<Player>();
         progress = GetComponent<TrackProgress>();
         body = GetComponent<Rigidbody>();
@@ -199,7 +235,7 @@ public sealed class MooMooRival : Agent
             }
             return;
         }
-        if (!LearningSession && HandleReverseRecovery()) return;
+        if (!LearningSession && !PurePolicy && HandleReverseRecovery()) return;
         if (kart.GLIDER_FLY || kart.JUMP_PANEL || GetComponent<ItemManager>().isBullet)
         {
             offTrackTime = 0;
@@ -224,12 +260,12 @@ public sealed class MooMooRival : Agent
         else if ((offTrackTime += Time.fixedDeltaTime) > 2.5f)
         {
             if (learningEpisode) { learningEpisode.EndEpisode("sortie piste", true); return; }
-            if (KartRunSettings.Argument("duel-rescue", "1") != "0") Recover();
+            if (!PurePolicy && KartRunSettings.Argument("duel-rescue", "1") != "0") Recover();
         }
         // A collision on the grass or against a wall must not freeze the rival
         // for the rest of the race. This is explicit recovery, not a learned action.
-        if (!learningEpisode && stuckTime > 8 && KartRunSettings.Argument("duel-rescue", "1") != "0") Recover();
-        if (step++ % 5 == 0) RequestDecision();
+        if (!PurePolicy && !learningEpisode && stuckTime > 8 && KartRunSettings.Argument("duel-rescue", "1") != "0") Recover();
+        if (step++ % decisionPeriod == 0) RequestDecision();
         else RequestAction();
     }
 
@@ -312,9 +348,9 @@ public sealed class MooMooRival : Agent
     public override void OnActionReceived(ActionBuffers actions)
     {
         if (!RACE_MANAGER.RACE_STARTED || RACE_MANAGER.RACE_COMPLETED || reverseRemaining > 0) return;
-        float throttle = KartAgent.ForwardThrottle(actions.ContinuousActions[0]);
+        float throttle = PurePolicy ? KartPolicyProfile.Pedal(actions.ContinuousActions[0]) : KartAgent.ForwardThrottle(actions.ContinuousActions[0]);
         var tactics = GetComponent<RivalRaceTactics>();
-        if (tactics) throttle = tactics.AdjustThrottle(throttle);
+        if (tactics && !PurePolicy) throttle = tactics.AdjustThrottle(throttle);
         float steering=actions.ContinuousActions[1];
         bool drift=actions.DiscreteActions[0]==1;
         var planner=GetComponent<RivalTrajectoryPlanner>();

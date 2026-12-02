@@ -2,7 +2,7 @@
 
 ## Jouer contre le modele
 
-Ouvrir le projet avec Unity 6000.6.4f1, puis choisir **Mario Kart > IA > Jouer contre Luigi (modele PPO)**. Le joueur conduit Mario au clavier ; Luigi utilise `Assets/Resources/Kart.onnx`. Aucun Python ne doit tourner pour jouer. Le meme duel est disponible en choisissant Moo Moo Meadows depuis le menu normal.
+Ouvrir le projet avec Unity 6000.6.4f1, puis choisir **Mario Kart > IA > Jouer en 1V1 contre le PPO** ou **Jouer avec le PPO contre 6 bots difficiles**. Les deux modes utilisent le meme `Assets/Resources/Kart.onnx` et le profil `KartProfile.json`. Aucun Python ne doit tourner pour jouer.
 
 Les menus marques **diagnostic / direction fixe** ne testent pas un modele entraine. Les scenes `Training` et leurs menus sont des outils distincts du vrai duel.
 
@@ -10,7 +10,7 @@ Pour regarder le modele sans piloter Mario : **Mario Kart > IA > Regarder Luigi 
 
 ## Resultats et fichiers a remettre
 
-Le modele courant est le checkpoint 39814 de `expert-clean-v1`, appris a la vitesse expert +35 %. La course utilise maintenant une aide explicite de trajectoire autour de PPO : [anticipation et boosters](Reports/09-anticipation-boosters.md). Les poids ONNX restent ceux de la validation precedente ; les objets, le degagement, le ciblage et les corrections de conduite sont des regles programmees.
+Le modele courant vient de `chocs-g8b-300k` (step 159755, penalite de choc 8, depuis `long-brake-160k`) : PPO seul, frein/recul appris, sans aide de trajectoire. Voir [le rapport](Reports/unified-ppo-20261201/README.md). Les sections ci-dessous sur `-Expert`, `RivalTrajectoryPlanner` et les replacements decrivent les experiences archivees (`--legacy-assists=1`) ; pour entrainer le modele actif, suivre [COMPETITION.md](COMPETITION.md).
 
 - `Reports/03-duel-evaluations.md` : mesures du vrai duel sur trois tours, cadences et donnees individuelles.
 - `Reports/02-evaluations.md` : historique de l ancien modele a 24 observations, teste principalement seul sur un tour. Ces chiffres ne valident pas le modele actuel du duel.
@@ -31,7 +31,7 @@ Le projet utilise Python 3.10.11 x64 local, ML-Agents Python 1.1.0, PyTorch 2.2.
 
 Dans Unity : **Mario Kart > Apprentissage > Compiler les essais IA sans affichage**. Cette compilation inclut la vraie scene MooMooMeadows et produit `Builds/TrainingHeadless/KartTrainingHeadless.exe`. Les shaders sont exclus uniquement de cette compilation sans affichage ; le jeu manuel conserve ses ressources.
 
-Copier `Training/Models/kart-ppo-checkpoint.pt` dans `results/livraison/Kart/checkpoint.pt`, puis lancer une nouvelle serie :
+Copier `Training/Models/legacy-duel-kart-ppo-checkpoint.pt` dans `results/livraison/Kart/checkpoint.pt`, puis lancer une nouvelle serie :
 
     ./Training/Run.ps1 -Mode train -RunId ma-suite-duel -Source livraison -Track duel -Profile balanced -Goal 0 -Steps 60000 -Expert
 

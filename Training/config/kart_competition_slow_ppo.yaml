@@ -1,0 +1,32 @@
+# Slow fine-tuning of the active model: small, averaged updates.
+behaviors:
+  Kart:
+    trainer_type: ppo
+    max_steps: 300000
+    checkpoint_interval: 40000
+    keep_checkpoints: 12
+    summary_freq: 5000
+    time_horizon: 256
+    hyperparameters:
+      batch_size: 512
+      buffer_size: 8192
+      learning_rate: 0.00003
+      learning_rate_schedule: linear
+      beta: 0.0005
+      epsilon: 0.1
+      lambd: 0.95
+      num_epoch: 3
+    network_settings:
+      hidden_units: 128
+      num_layers: 2
+      normalize: true
+    reward_signals:
+      extrinsic:
+        gamma: 0.999
+        strength: 1.0
+engine_settings:
+  capture_frame_rate: 60
+  no_graphics: true
+  target_frame_rate: -1
+  # Original bot steering depends on render cadence: train with evaluation timing.
+  time_scale: 1

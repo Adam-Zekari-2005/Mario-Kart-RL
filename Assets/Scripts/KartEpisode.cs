@@ -23,6 +23,7 @@ public sealed class KartEpisode : MonoBehaviour
     [Min(0)] public float collisionPenalty = 2f;
     [Min(0)] public float minimumImpactSpeed = 2f;
     [Min(0)] public float collisionCooldown = 0.75f;
+    [Min(0)] public float stationaryPenaltyPerSecond;
     public int Collisions { get; private set; }
     public float GrassSeconds { get; private set; }
     public float CollisionCost { get; private set; }
@@ -34,10 +35,15 @@ public sealed class KartEpisode : MonoBehaviour
     public string LastReason { get; private set; }
     TrackProgress progress;
     OutOfBounds recovery;
-    float bestProgress, noProgressTime;
+    float bestProgress, furthestPhysicalProgress, noProgressTime;
     int rewardedLaps;
     bool ending;
     float nextCollisionTime;
+    float stationaryTime;
+    Vector3 stationaryAnchor;
+    Player kart;
+    Rigidbody body;
+    ItemManager items;
     static string previousResult = "Aucun essai termine";
     static int episodeNumber;
 
@@ -45,6 +51,10 @@ public sealed class KartEpisode : MonoBehaviour
     {
         progress = GetComponent<TrackProgress>();
         recovery = GetComponent<OutOfBounds>();
+        kart = GetComponent<Player>();
+        body = GetComponent<Rigidbody>();
+        stationaryAnchor = body.position;
+        items = GetComponent<ItemManager>();
         var assist = GetComponent<SoloPlayerAssist>();
         if (assist) assist.enabled = false;
         episodeNumber++;
@@ -57,14 +67,32 @@ public sealed class KartEpisode : MonoBehaviour
         if (recovery && (recovery.FellInWater || recovery.outOfBounds || recovery.PlayerBeingMoved))
         { EndEpisode("sortie de piste", true); return; }
         progress.Sample();
-        float advance = Mathf.Max(0, progress.ProgressMetres - bestProgress);
-        bestProgress = Mathf.Max(bestProgress, progress.ProgressMetres);
+        float physicalAdvance = Mathf.Max(0, progress.ProgressMetres - furthestPhysicalProgress);
+        furthestPhysicalProgress = Mathf.Max(furthestPhysicalProgress, progress.ProgressMetres);
+        // Missing the finish trigger must not pay extra distance for a fourth lap.
+        // Keep legacy/partial-goal environments unchanged.
+        float eligibleProgress = OriginalBotRace.Enabled && checkpointGoal == 0
+            ? Mathf.Min(progress.ProgressMetres, progress.CircuitLength * targetLaps)
+            : progress.ProgressMetres;
+        float advance = Mathf.Max(0, eligibleProgress - bestProgress);
+        bestProgress = Mathf.Max(bestProgress, eligibleProgress);
         float timeCost = timePenaltyPerSecond * Time.deltaTime;
         TimeCost += timeCost;
         bool onGrass = IsOnGrass();
         // Still consume the high-water progress on grass: returning to the road
         // must not pay for distance already covered off-road.
         AddScore((rewardProgressOnGrass || !onGrass ? advance * rewardPerMetre : 0) - timeCost);
+        // Penalize persistent physical blockage, not the mandated item stun or launch.
+        // Reward only: this never overrides the policy's steering or throttle.
+        bool freeToDrive = ElapsedSeconds > 3 && kart.grounded && !kart.HitByBanana_ &&
+            !kart.HitByShell_ && !kart.GLIDER_FLY && !kart.JUMP_PANEL && (!items || !items.isBullet);
+        // A wall can repeatedly zero velocity between motor updates. Measure actual
+        // displacement instead of trusting an instantaneous commanded velocity.
+        bool moved = (body.position - stationaryAnchor).sqrMagnitude >= 4;
+        stationaryTime = freeToDrive && !moved ? stationaryTime + Time.deltaTime : 0;
+        if (!freeToDrive || moved) stationaryAnchor = body.position;
+        if (stationaryTime > 1 && stationaryPenaltyPerSecond > 0)
+            AddScore(-stationaryPenaltyPerSecond * Time.deltaTime);
         if (onGrass)
         {
             GrassSeconds += Time.deltaTime;
@@ -72,7 +100,7 @@ public sealed class KartEpisode : MonoBehaviour
             GrassCost += grassCost;
             AddScore(-grassCost);
         }
-        noProgressTime = advance > 0.01f ? 0 : noProgressTime + Time.deltaTime;
+        noProgressTime = physicalAdvance > 0.01f ? 0 : noProgressTime + Time.deltaTime;
         ElapsedSeconds += Time.deltaTime;
         if (progress.CompletedLaps > rewardedLaps)
         {
@@ -97,6 +125,12 @@ float lapReward = (progress.CompletedLaps - rewardedLaps) * lapBonus;
         if (ending) return;
         ending = true;
         if (failed) AddScore(failurePenalty);
+        if (OriginalBotRace.Enabled && progress.CompletedLaps >= targetLaps)
+        {
+            var race=FindAnyObjectByType<RACE_MANAGER>();
+            var lap=GetComponent<LapCounter>();lap.RecordFinish();
+            AddScore(100f*(race.lapCounters.Count-lap.endPosition)/Mathf.Max(1,race.lapCounters.Count-1));
+        }
         LastReason = reason;
         previousResult = $"Essai {episodeNumber} : {reason} | score {Score:F2} | {ElapsedSeconds:F1} s | {progress.CheckpointsPassed} checkpoints | {progress.CompletedLaps} tour(s)\n" +
             $"Bonus tour : +{LapBonusAwarded:F2} | Chocs : {Collisions} (-{CollisionCost:F2}) | Gazon : {GrassSeconds:F1} s (-{GrassCost:F2}) | Temps : -{TimeCost:F2}";

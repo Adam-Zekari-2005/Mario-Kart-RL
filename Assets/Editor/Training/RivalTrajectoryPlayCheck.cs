@@ -20,6 +20,8 @@ public static class RivalTrajectoryPlayCheck
     }
     public static void Run()
     {
+        // Archived driving aids, not used by the game any more.
+        System.Environment.SetEnvironmentVariable("LEGACY_ASSISTS", "1");
         SessionState.SetBool(Key,true);SessionState.SetString(Key+"deadline",DateTime.UtcNow.AddMinutes(5).Ticks.ToString());
         Environment.SetEnvironmentVariable("KART_MODE","model");
         Environment.SetEnvironmentVariable("KART_TRACK","moo");

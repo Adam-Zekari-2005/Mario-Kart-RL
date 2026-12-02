@@ -1,0 +1,40 @@
+{
+  "mixed-rerun572-reference": {
+    "races": 20,
+    "finished": 19,
+    "wins": 0,
+    "finish_rate": 0.95,
+    "win_rate": 0.0,
+    "mean_rank_finished_only": 6.315789473684211,
+    "mean_rank_dnf_last_plus_one": 6.4,
+    "mean_finish_seconds": 94.0635,
+    "mean_collisions": 6.75,
+    "mean_grass_seconds": 4.4725150000000005,
+    "mean_stationary_seconds": 0.90001,
+    "seeds": [
+      572,
+      573,
+      574,
+      575,
+      576,
+      577,
+      578,
+      579,
+      580,
+      581,
+      582,
+      583,
+      584,
+      585,
+      586,
+      587,
+      588,
+      589,
+      590,
+      591
+    ],
+    "policy": [
+      "ppo_no_trajectory_supervisor"
+    ]
+  }
+}

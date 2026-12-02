@@ -1,9 +1,19 @@
 # Modeles
 
-- `kart-ppo.onnx` : modele actuel du duel, copie identique a Assets/Resources/Kart.onnx ; 31 observations, commandes analogiques par kart.
-- `kart-ppo-checkpoint.pt` : checkpoint Python pour poursuivre son apprentissage.
-- `model-manifest.json` : provenance, empreinte et mesures de verification.
+## Modele actif (unique)
+
+- `kart-ppo.onnx` : copie identique de `Assets/Resources/Kart.onnx`, utilise contre les six bots et en 1V1.
+- `kart-ppo-checkpoint.pt` : checkpoint pour poursuivre l'entrainement (PPO model-free, 31 observations, MLP 2 x 128).
+- `model-manifest.json` : provenance, empreintes, mesures et limites. Profil : `Assets/Resources/KartProfile.json` (route, frein appris, periode de decision) ; il doit voyager avec les poids.
+
+Mesures et limites : [rapport](../Reports/unified-ppo-20261201/README.md).
+
+## Archives (non utilisees par le jeu)
+
+- `legacy-duel-*` : ancien modele 1V1 (`expert-clean-v1`, 39814), qui courait avec des aides programmees.
+- `legacy-competition-*` : premier modele contre les bots (0/20 victoire).
+- `previous-active-long-brake-160k*` : modele actif precedent (jusqu'au 2 decembre), point de depart du modele actuel (`chocs-g8b-300k`, step 159755).
+- `previous-candidate-throttle-refine*` : candidat encore plus ancien, parent de `long-brake-160k`.
+- `before-defects-*` : sauvegarde plus ancienne du duel.
 - `solo24-kart-ppo.onnx`, `solo24-kart-ppo-checkpoint.pt`, `solo24-model-manifest.json` : ancien modele solo, conserve pour reproduire l historique a 24 observations.
 - `phase-six-v1.onnx`, `phase-full-v1.onnx`, `diagnostic-forward-only.onnx` : anciens essais, incompatibles avec le contrat actuel a 31 observations ; ne pas les assigner au rival actuel.
-
-Le modele courant vient de `expert-clean-v1`, checkpoint 39814 (31 observations), appris avec le kart expert +35 %. Le rapport courant est [10-sortie-booster.md](../Reports/10-sortie-booster.md). La derniere amelioration conserve ces poids et ajoute une aide de trajectoire programmee. L'ONNX seul ne contient pas cette aide : les scripts `RivalTrajectoryPlanner`, `RivalBonusRoute`, `RivalRaceTactics` et `MooMooRival` font partie du pilote livre. `before-defects-*` conserve le modele et le manifeste precedents pour comparer ou revenir en arriere. Les series de travail restent dans results et Training/Results, ignores par Git ; seules les mesures partageables sont archivees dans Reports.

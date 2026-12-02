@@ -291,7 +291,7 @@ public class Player : MonoBehaviour
             playersounds.effectSounds[11].Stop();
 
             //before start boost
-            if(beforeStartAccelTime > 1 && beforeStartAccelTime < 2)
+            if(beforeStartAccelTime > 1 && beforeStartAccelTime < 2 && !GetComponent<FairRaceStart>())
             {
                 Boost_time = 1;
                 playersounds.effectSounds[13].Play();
@@ -599,6 +599,7 @@ public class Player : MonoBehaviour
 
 
         }
+        if (!collision.collider) yield break; // the other object may be destroyed during a wait
         if (collision.gameObject.tag == "Banana")//regular banana
         {
             if(collision.gameObject.GetComponent<Banana>().CanHit(gameObject) && !item_manager.StarPowerUp && !item_manager.isBullet)
@@ -620,6 +621,7 @@ public class Player : MonoBehaviour
             }
         }
        
+        if (!collision.collider) yield break; // the other object may be destroyed during a wait
         if(collision.gameObject.tag == "Opponent" && Vector3.Distance(transform.position, collision.transform.position) < 5)
         {
             if(collideCooldown <= 0)
@@ -662,7 +664,7 @@ public class Player : MonoBehaviour
                     if (item_manager.isBullet)
                     {
                         collision.gameObject.GetComponent<Rigidbody>().AddForce(-collision.transform.right * 75000 * Time.deltaTime, ForceMode.Impulse);
-                        gameObject.GetComponent<OpponentItemManager>().hitByShell();
+                        collision.gameObject.GetComponent<OpponentItemManager>().hitByShell();
                     }
                     for (int i = 0; i < 30; i++)
                     {
@@ -713,6 +715,7 @@ public class Player : MonoBehaviour
             }
             
         }
+        if (!collision.collider) yield break; // the other object may be destroyed during a wait
         if (collision.gameObject.tag == "GliderPanel")
         {
             if (GLIDER_FLY)
@@ -720,6 +723,7 @@ public class Player : MonoBehaviour
                 playersounds.effectSounds[7].Play();
             }
         }
+        if (!collision.collider) yield break; // the other object may be destroyed during a wait
         if(collision.gameObject.tag == "fence")
         {
             
@@ -750,6 +754,7 @@ public class Player : MonoBehaviour
 
 
         }
+        if (!collision.collider) yield break; // the other object may be destroyed during a wait
         if((collision.gameObject.tag == "Cow" || collision.gameObject.tag == "ChainChomp") && Vector3.Distance(transform.position, collision.transform.position) < 6)
         {
             if(collideCooldown <= 0)
@@ -787,6 +792,7 @@ public class Player : MonoBehaviour
                 }
             }
         }
+        if (!collision.collider) yield break; // the other object may be destroyed during a wait
         if (collision.gameObject.tag == "Trolley" && Vector3.Distance(transform.position, collision.transform.position) < 25)
         {
             if (collideCooldown <= 0)
@@ -834,6 +840,7 @@ public class Player : MonoBehaviour
 
         }
 
+        if (!collision.collider) yield break; // the other object may be destroyed during a wait
         if(collision.gameObject.tag == "Crate")
         {
             if(currentspeed > 5 && Boost_time <= 0) { currentspeed = 5;}
@@ -841,6 +848,7 @@ public class Player : MonoBehaviour
             StartCoroutine(collision.gameObject.GetComponent<Crates>().destroy());
         }
 
+        if (!collision.collider) yield break; // the other object may be destroyed during a wait
         if(collision.gameObject.tag == "Submarine")
         {
 

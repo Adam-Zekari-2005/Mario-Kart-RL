@@ -1,0 +1,40 @@
+{
+  "mixed-validation-candidate": {
+    "races": 20,
+    "finished": 20,
+    "wins": 0,
+    "finish_rate": 1.0,
+    "win_rate": 0.0,
+    "mean_rank_finished_only": 5.95,
+    "mean_rank_dnf_last_plus_one": 5.95,
+    "mean_finish_seconds": 95.646785,
+    "mean_collisions": 9.4,
+    "mean_grass_seconds": 5.000015,
+    "mean_stationary_seconds": 1.400835,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "policy": [
+      "ppo_no_trajectory_supervisor"
+    ]
+  }
+}

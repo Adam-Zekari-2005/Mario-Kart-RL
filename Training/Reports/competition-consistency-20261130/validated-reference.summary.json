@@ -1,0 +1,40 @@
+{
+  "mixed-clean-reference": {
+    "races": 20,
+    "finished": 19,
+    "wins": 0,
+    "finish_rate": 0.95,
+    "win_rate": 0.0,
+    "mean_rank_finished_only": 6.315789473684211,
+    "mean_rank_dnf_last_plus_one": 6.4,
+    "mean_finish_seconds": 94.78208947368421,
+    "mean_collisions": 7.2,
+    "mean_grass_seconds": 4.952505,
+    "mean_stationary_seconds": 1.482515,
+    "seeds": [
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291
+    ],
+    "policy": [
+      "ppo_no_trajectory_supervisor"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Joueur contre le modele PPO
 
-Depuis le menu normal, choisir Moo Moo Meadows, ou utiliser **Mario Kart > IA > Jouer contre Luigi (modele PPO)** dans Unity. Mario reste au clavier ; Luigi charge automatiquement Assets/Resources/Kart.onnx. Python n est pas necessaire pour jouer.
+Utiliser **Mario Kart > IA > Jouer en 1V1 contre le PPO** ou **Jouer avec le PPO contre 6 bots difficiles** dans Unity. Mario reste au clavier ; Luigi charge automatiquement Assets/Resources/Kart.onnx et KartProfile.json. Python n est pas necessaire pour jouer.
 
 Le modele courant utilise le comportement Kart et 31 observations. Ses commandes sont propres a chaque Player, dosees et synchronisees avec la physique. Le reseau propose direction, acceleration et drift. En course, une aide de trajectoire peut ensuite corriger ces commandes ; elle est desactivee pendant l'apprentissage et l'evaluation Python.
 

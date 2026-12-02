@@ -1,0 +1,19 @@
+{
+  "run": "sel700-brake120",
+  "mode": "evaluate",
+  "checkpoint_sha256": "5e56b9ac73f63b84e2d8ce8470d27dc45ae3e4a727af1574645d3b45c74253d4",
+  "seed": 700,
+  "road_route": true,
+  "brake": true,
+  "num_envs": 1,
+  "decision_period": 5,
+  "evaluation_time_scale": 1.0,
+  "pure_ppo_driving": true,
+  "trajectory_supervisor": false,
+  "scripted_items": true,
+  "original_bots": 6,
+  "human_in_evaluation": false,
+  "common_start_boost_seconds": 1,
+  "common_start_boost_speed": 110,
+  "policy_speed_multiplier": 1.35
+}

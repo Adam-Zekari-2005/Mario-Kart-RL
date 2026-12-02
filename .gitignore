@@ -12,6 +12,8 @@
 
 /.tools/
 /.venv-mlagents/
+/.venv-wandb/
+/wandb/
 /results/
 /Training/Results/
 /Training/__pycache__/

@@ -1,9 +1,12 @@
 {
     "unity": "6000.6.4f1",
+    "road_route": true,
+    "brake": true,
+    "decision_period": 5,
     "observation_count": 31,
     "continuous_actions": [
-        -0.20656101405620575,
-        0.2772607207298279
+        -0.013595658354461193,
+        0.25781702995300293
     ],
     "discrete_actions": [
         1

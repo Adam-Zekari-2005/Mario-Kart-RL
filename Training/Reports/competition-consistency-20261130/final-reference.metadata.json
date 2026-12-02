@@ -1,0 +1,17 @@
+{
+  "run": "mixed-rerun572-reference",
+  "mode": "evaluate",
+  "checkpoint_sha256": "190ec8f4a4786b85e0638e8b9c63a1441b1c719400e22fb8d8b57480e4964b04",
+  "seed": 572,
+  "road_route": false,
+  "decision_period": 5,
+  "evaluation_time_scale": 1.0,
+  "pure_ppo_driving": true,
+  "trajectory_supervisor": false,
+  "scripted_items": true,
+  "original_bots": 6,
+  "human_in_evaluation": false,
+  "common_start_boost_seconds": 1,
+  "common_start_boost_speed": 110,
+  "policy_speed_multiplier": 1.35
+}

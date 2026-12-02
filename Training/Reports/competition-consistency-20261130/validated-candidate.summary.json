@@ -1,0 +1,40 @@
+{
+  "mixed-clean-candidate": {
+    "races": 20,
+    "finished": 19,
+    "wins": 2,
+    "finish_rate": 0.95,
+    "win_rate": 0.1,
+    "mean_rank_finished_only": 5.894736842105263,
+    "mean_rank_dnf_last_plus_one": 6,
+    "mean_finish_seconds": 94.37936842105263,
+    "mean_collisions": 8.4,
+    "mean_grass_seconds": 6.90252,
+    "mean_stationary_seconds": 1.2675,
+    "seeds": [
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291
+    ],
+    "policy": [
+      "ppo_no_trajectory_supervisor"
+    ]
+  }
+}

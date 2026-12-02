@@ -21,6 +21,8 @@ public static class MooMooDuelCheck
     }
     public static void Run()
     {
+        // Archived driving aids, not used by the game any more.
+        System.Environment.SetEnvironmentVariable("LEGACY_ASSISTS", "1");
         Environment.SetEnvironmentVariable("RACE_OPPONENTS", "1");
         SessionState.SetInt(Key,1);
         SessionState.SetString(Key+"deadline", DateTime.UtcNow.AddMinutes(6).Ticks.ToString());
