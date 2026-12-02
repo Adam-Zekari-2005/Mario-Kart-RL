@@ -1,0 +1,40 @@
+{
+  "mixed-consistent-reference": {
+    "races": 20,
+    "finished": 20,
+    "wins": 1,
+    "finish_rate": 1.0,
+    "win_rate": 0.05,
+    "mean_rank_finished_only": 5.95,
+    "mean_rank_dnf_last_plus_one": 5.95,
+    "mean_finish_seconds": 91.815965,
+    "mean_collisions": 7.3,
+    "mean_grass_seconds": 4.215005,
+    "mean_stationary_seconds": 0.56416,
+    "seeds": [
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+    ],
+    "policy": [
+      "ppo_no_trajectory_supervisor"
+    ]
+  }
+}

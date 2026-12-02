@@ -132,6 +132,12 @@ public static class KartTrainingSetup
         }
         finally { CpuOnlyBuild = HeadlessBuild = false; }
     }
+    public static void BuildCompetition()
+    {
+        CpuOnlyBuild = HeadlessBuild = true;
+        try { Build(new[] { "Assets/Scenes/MooMooMeadows.unity" }, "Builds/Competition/KartCompetition.exe"); }
+        finally { CpuOnlyBuild = HeadlessBuild = false; }
+    }
     static void Build(string[] scenes, string output)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(output));

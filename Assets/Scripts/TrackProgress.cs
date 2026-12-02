@@ -9,6 +9,7 @@ public sealed class TrackProgress : MonoBehaviour
     public int CheckpointsPassed { get; private set; }
     public int CompletedLaps { get; private set; }
     public float ProgressMetres { get; private set; }
+    public float CircuitLength { get; private set; }
     public float ForwardSpeed { get; private set; }
     public Vector3 TrackDirection { get; private set; }
     public bool IsReady { get; private set; }
@@ -30,7 +31,10 @@ public sealed class TrackProgress : MonoBehaviour
         }
         lengths = new float[points.childCount];
         for (int i = 0; i < lengths.Length; i++)
+        {
             lengths[i] = Vector3.Distance(Previous(i).position, points.GetChild(i).position);
+            CircuitLength += lengths[i];
+        }
         Sample();
         origin = ProgressMetres;
         IsReady = true;

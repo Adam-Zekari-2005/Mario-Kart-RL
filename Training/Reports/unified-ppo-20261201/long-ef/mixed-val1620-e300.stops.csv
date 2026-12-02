@@ -1,0 +1,120 @@
+run,trial,seconds,sector,speed,throttle,steering,grounded,hit_banana,hit_shell,bullet,race_completed,x,y,z,obstacle
+val1620-e300,0,21.5332,15,0.0000,0.9418,-1.0000,True,False,False,False,False,-16383.5200,23269.4200,-11552.3700,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,0,31.8164,5,0.0000,0.8482,-1.0000,True,False,False,False,False,-16785.0600,23258.1900,-12286.1500,none
+val1620-e300,0,48.9161,15,0.0000,0.9674,-1.0000,True,False,False,False,False,-16376.2200,23269.7400,-11557.2600,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,0,50.0827,15,0.0000,0.9805,-1.0000,True,False,False,False,False,-16429.1700,23261.4500,-11538.8900,none
+val1620-e300,0,64.6660,12,0.0000,0.8501,-1.0000,True,False,False,False,False,-16218.7500,23242.8500,-11908.7900,none
+val1620-e300,0,69.8838,15,0.0000,0.9855,-1.0000,True,False,False,False,False,-16382.1300,23269.5200,-11553.3000,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,1,24.4331,15,0.0000,0.9759,-1.0000,True,False,False,False,False,-16387.8600,23268.8200,-11549.8100,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,1,46.8328,15,0.0000,0.9792,-1.0000,True,False,False,False,False,-16385.0100,23269.2200,-11551.3900,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,1,63.8159,12,0.0000,0.7620,-1.0000,True,False,False,False,False,-16215.8100,23243.3100,-11935.1200,none
+val1620-e300,1,64.9327,12,0.7178,0.5438,-1.0000,True,False,False,False,False,-16218.1200,23242.8900,-11911.6800,none
+val1620-e300,1,70.4506,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.2700,23268.9800,-11550.1200,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,2,23.8998,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.3200,23268.9600,-11549.5900,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,2,34.6663,5,0.0000,0.9384,-1.0000,True,False,False,False,False,-16777.9100,23257.1500,-12286.8900,none
+val1620-e300,2,38.5663,9,0.1594,0.6664,1.0000,True,True,False,False,False,-16502.1000,23228.6300,-12076.8400,CowRegularStandAndWalkBlend (1)
+val1620-e300,2,51.4994,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.7400,23268.8400,-11549.7900,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,2,74.1180,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.5300,23269.0400,-11549.7200,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,3,21.7832,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.6100,23268.8200,-11549.7400,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,3,66.5998,13,0.0000,0.8052,-1.0000,True,False,False,False,False,-16221.7500,23243.0500,-11899.1700,none
+val1620-e300,3,72.1176,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.5400,23268.9300,-11549.7200,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,4,22.2665,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16384.5100,23269.0500,-11551.8200,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,4,34.3330,9,0.7271,0.9153,-1.0000,True,True,False,False,False,-16501.1900,23229.1500,-12073.9000,none
+val1620-e300,4,47.4995,15,0.0000,0.6885,-1.0000,True,False,True,False,False,-16387.2500,23269.0000,-11550.1600,none
+val1620-e300,4,64.1326,9,0.0891,0.8034,-0.3758,True,True,False,False,False,-16483.8800,23227.4800,-12075.1500,CowRegularStandAndWalkBlend (2)
+val1620-e300,4,77.5521,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.3600,23269.0000,-11550.0000,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,5,21.7665,15,0.0000,0.9707,-1.0000,True,False,False,False,False,-16384.1300,23269.1200,-11551.8500,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,5,50.3994,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.6700,23268.7600,-11549.7600,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,5,59.1826,5,0.0000,0.9417,-1.0000,True,False,False,False,False,-16773.8200,23256.6400,-12287.5000,none
+val1620-e300,5,63.3825,9,0.6262,0.5359,-1.0000,True,True,True,False,False,-16518.3400,23228.2500,-12093.5400,CowRegularStandAndWalkBlend
+val1620-e300,5,64.3826,9,0.0456,0.4479,-1.0000,True,True,True,False,False,-16518.8100,23228.3800,-12094.0200,CowRegularStandAndWalkBlend
+val1620-e300,5,78.3689,15,0.0000,0.6463,-1.0000,True,False,False,False,False,-16385.2700,23268.8200,-11551.4400,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,5,79.5192,15,0.0000,0.9383,-1.0000,True,False,False,False,False,-16423.7300,23262.6100,-11538.9500,none
+val1620-e300,6,24.2498,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.2300,23268.9600,-11550.1900,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,6,30.9497,20,0.0000,0.8185,-1.0000,True,False,False,False,False,-16918.3400,23257.8500,-11875.9800,none
+val1620-e300,6,56.0160,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16384.5800,23269.2300,-11551.8800,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,6,78.4356,15,0.0000,0.9385,-1.0000,True,False,False,False,False,-16379.5000,23269.5800,-11554.7200,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,7,25.4331,15,0.0000,0.9821,-1.0000,True,False,False,False,False,-16386.2600,23269.0600,-11550.8100,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,7,34.7163,5,0.0000,0.8854,-1.0000,True,False,False,False,False,-16727.4300,23253.7200,-12288.4500,none
+val1620-e300,7,37.7829,9,0.0962,0.7630,1.0000,True,True,False,False,False,-16502.2900,23228.7700,-12076.2300,CowRegularStandAndWalkBlend (1)
+val1620-e300,7,50.0161,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16379.6000,23269.4800,-11554.7100,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,7,65.7662,13,0.0000,0.8486,-1.0000,True,False,False,False,False,-16229.7700,23244.1700,-11881.1900,kanban_hontaiShape15_mm_kanban28__mm_kanban
+val1620-e300,7,70.3339,15,0.0000,0.9540,-1.0000,True,False,False,False,False,-16384.0500,23269.1700,-11551.8500,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,8,22.3832,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.5900,23269.0000,-11549.7400,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,8,49.0661,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.7100,23268.7800,-11549.7800,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,8,65.3328,12,0.0000,0.9159,-1.0000,False,False,False,False,False,-16214.5900,23245.1000,-11952.5200,none
+val1620-e300,8,66.3497,13,0.0000,0.8597,-1.0000,True,False,False,False,False,-16230.1600,23244.1200,-11880.2700,kanban_hontaiShape15_mm_kanban28__mm_kanban
+val1620-e300,8,70.2005,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16383.8100,23269.4500,-11551.7300,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,9,23.6831,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.7600,23268.7600,-11549.7900,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,9,51.1161,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16388.2800,23268.6700,-11549.8100,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,9,61.1992,5,0.0000,1.0000,-1.0000,True,False,False,False,False,-16773.1500,23256.5800,-12287.6700,none
+val1620-e300,9,66.7498,12,0.0000,0.7285,-1.0000,True,False,False,False,False,-16215.7100,23243.5900,-11939.8300,none
+val1620-e300,9,67.8333,12,1.6539,0.6073,-1.0000,True,False,False,False,False,-16218.1800,23242.8200,-11912.4000,none
+val1620-e300,9,69.1170,12,1.9854,0.6813,-1.0000,True,False,False,False,False,-16218.3600,23242.7900,-11912.4400,none
+val1620-e300,9,74.2347,15,0.0000,0.8842,-1.0000,True,False,False,False,False,-16383.0700,23269.4800,-11552.3100,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,10,23.7498,15,0.0000,0.9449,-1.0000,True,False,False,False,False,-16372.1400,23270.1900,-11560.4300,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,10,54.7493,15,0.0000,0.9801,-1.0000,True,False,False,False,False,-16386.2900,23269.0600,-11550.7800,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,10,77.1520,15,0.0000,0.8830,-1.0000,True,False,False,False,False,-16375.3300,23270.1200,-11557.4000,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,11,52.7494,15,0.0000,0.9554,-1.0000,True,False,False,False,False,-16386.9200,23269.0900,-11550.1300,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,11,72.6677,13,0.0000,0.9331,-1.0000,True,False,False,False,False,-16240.8400,23245.8700,-11863.6900,none
+val1620-e300,11,78.1689,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16388.4900,23268.6000,-11549.7800,none
+val1620-e300,12,23.6831,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.6800,23268.7900,-11549.7700,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,12,32.7497,5,0.0000,0.9171,-1.0000,True,False,False,False,False,-16766.9700,23255.9400,-12288.3200,none
+val1620-e300,12,49.1161,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.7300,23268.8100,-11549.7800,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,12,64.1159,9,0.1103,0.6452,1.0000,True,True,False,False,False,-16483.6600,23227.4200,-12075.6000,CowRegularStandAndWalkBlend (2)
+val1620-e300,12,77.2187,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16385.0400,23269.2100,-11551.3000,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,13,22.1998,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16384.8100,23269.2100,-11551.7400,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,13,44.9495,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16383.9200,23269.2300,-11551.8500,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,13,72.4010,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16384.2100,23269.2000,-11551.8300,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,14,23.7831,15,0.0000,0.9439,-1.0000,True,False,False,False,False,-16375.1200,23269.8600,-11557.8100,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,14,34.0163,4,0.0042,0.8818,-1.0000,True,True,False,False,False,-16813.1700,23259.3500,-12263.0500,none
+val1620-e300,14,43.5495,12,0.0000,0.7926,-1.0000,True,False,False,False,False,-16216.2000,23242.9900,-11926.2900,none
+val1620-e300,14,44.5995,12,1.7232,0.6752,-1.0000,True,False,False,False,False,-16218.2300,23242.8100,-11912.4000,none
+val1620-e300,14,45.6161,12,1.5887,0.6121,-1.0000,True,False,False,False,False,-16218.3800,23242.9600,-11912.4200,none
+val1620-e300,14,51.1161,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16384.0500,23269.1700,-11551.8500,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,14,66.1163,9,0.1126,0.5719,0.3206,True,True,False,False,False,-16483.0800,23227.3400,-12075.8600,none
+val1620-e300,14,67.1165,9,0.0526,0.5901,0.6738,True,True,True,False,False,-16483.7900,23227.2300,-12077.4800,CowRegularStandAndWalkBlend (2)
+val1620-e300,14,68.1167,9,0.0375,0.4507,-0.2768,True,False,True,False,False,-16483.9500,23227.2300,-12077.5600,CowRegularStandAndWalkBlend (2)
+val1620-e300,14,69.1170,9,0.0228,0.4408,-0.1179,True,False,False,False,False,-16484.0400,23227.2400,-12077.5900,CowRegularStandAndWalkBlend (2)
+val1620-e300,14,70.1172,9,0.8583,0.4701,-1.0000,True,False,False,False,False,-16484.0500,23227.2500,-12077.5000,CowRegularStandAndWalkBlend (2)
+val1620-e300,14,80.7694,15,0.0000,0.9966,-1.0000,True,False,False,False,False,-16384.4200,23269.1000,-11551.8300,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,15,20.3332,15,0.0000,0.9731,-1.0000,True,False,False,False,False,-16386.9600,23269.0300,-11550.2700,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,15,38.6663,5,0.0000,0.9084,-1.0000,True,False,False,False,False,-16772.1700,23256.4000,-12287.6300,none
+val1620-e300,15,55.0493,15,0.0000,0.9517,-1.0000,True,False,False,False,False,-16375.6300,23269.8000,-11557.6000,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,15,70.7673,12,0.0000,0.7069,-1.0000,True,False,False,False,False,-16216.4600,23242.9400,-11925.6700,none
+val1620-e300,15,71.7842,12,1.2048,0.7115,-1.0000,True,False,False,False,False,-16218.2100,23242.8400,-11912.0200,none
+val1620-e300,15,72.7844,12,0.9597,0.7070,-1.0000,True,False,False,False,False,-16218.2500,23242.8300,-11912.0400,none
+val1620-e300,15,73.8013,12,1.6448,0.7152,-1.0000,True,False,False,False,False,-16218.2900,23242.8200,-11912.0400,none
+val1620-e300,15,74.8015,12,0.0000,0.7118,-1.0000,True,False,False,False,False,-16218.9800,23242.8600,-11907.9100,none
+val1620-e300,15,79.8026,15,0.0000,0.9432,-1.0000,True,False,False,False,False,-16367.5500,23270.3200,-11564.3200,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,15,81.0362,15,0.0000,0.9550,-1.0000,True,False,False,False,False,-16426.6800,23262.0600,-11539.0100,none
+val1620-e300,16,22.3832,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.4100,23268.9200,-11549.6500,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,16,45.0662,15,0.0000,0.9942,-1.0000,True,False,False,False,False,-16383.8500,23269.2300,-11551.8500,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,16,59.4493,9,0.0469,0.7510,-0.8733,True,True,False,False,False,-16518.0200,23227.9700,-12090.0100,CowRegularStandAndWalkBlend
+val1620-e300,16,75.4850,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16384.0100,23269.1800,-11551.8500,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,17,22.3665,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.0400,23268.9800,-11550.3200,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,17,45.7995,14,0.0025,0.9103,-1.0000,True,True,False,False,False,-16354.6900,23255.6500,-11653.5200,none
+val1620-e300,17,49.4828,15,0.0000,0.7972,-1.0000,True,False,False,False,False,-16361.4200,23270.0000,-11571.1900,none
+val1620-e300,17,78.6857,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16392.0800,23268.3100,-11547.2500,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,18,22.3165,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.8600,23268.7900,-11549.8100,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,18,32.2664,5,0.0000,0.8227,-1.0000,True,False,False,False,False,-16786.2900,23258.3700,-12285.4900,none
+val1620-e300,18,35.7163,9,0.1050,0.8020,0.0211,True,True,False,False,False,-16501.4700,23229.2100,-12073.7000,none
+val1620-e300,18,36.7329,9,0.0572,0.5531,0.7655,True,True,True,False,False,-16502.7000,23229.3100,-12073.6900,CowRegularStandAndWalkBlend (1)
+val1620-e300,18,41.9662,12,0.0000,0.6567,-1.0000,True,False,False,False,False,-16216.7200,23242.8600,-11924.5900,none
+val1620-e300,18,50.3161,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16384.9900,23269.2100,-11551.3800,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,18,69.6504,9,0.1861,0.6770,-0.8863,True,True,False,False,False,-16483.5000,23227.1700,-12077.8700,CowRegularStandAndWalkBlend (2)
+val1620-e300,18,70.6506,9,0.0511,0.4914,-1.0000,True,True,False,False,False,-16483.9300,23227.1600,-12078.2400,CowRegularStandAndWalkBlend (2)
+val1620-e300,18,71.6508,9,1.5755,0.5909,-1.0000,True,False,False,False,False,-16483.8600,23227.1700,-12078.0900,CowRegularStandAndWalkBlend (2)
+val1620-e300,18,82.9032,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.7400,23268.9400,-11549.8200,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,19,14.4333,12,0.0000,0.6610,-1.0000,True,False,False,False,False,-16217.6200,23242.8100,-11913.4800,ff109__mm_Fence
+val1620-e300,19,15.4499,12,1.2381,0.6155,-1.0000,True,False,False,False,False,-16218.1700,23242.8500,-11911.9900,none
+val1620-e300,19,22.7998,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16387.4300,23268.9000,-11549.6600,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,19,32.9330,5,0.0000,1.0000,-1.0000,True,False,False,False,False,-16787.1200,23258.5400,-12285.7100,ff109__mm_Fence
+val1620-e300,19,36.3330,9,0.1123,0.6951,-0.0735,True,True,False,False,False,-16502.4100,23229.0400,-12074.9400,CowRegularStandAndWalkBlend (1)
+val1620-e300,19,37.3496,9,0.0063,0.4528,1.0000,True,True,False,False,False,-16502.6900,23229.0200,-12075.1500,CowRegularStandAndWalkBlend (1)
+val1620-e300,19,38.3663,9,0.0135,0.5016,0.4359,True,False,False,False,False,-16502.7300,23229.0300,-12075.1300,CowRegularStandAndWalkBlend (1)
+val1620-e300,19,42.6829,12,0.0000,0.7466,-1.0000,True,False,False,False,False,-16217.4600,23242.7800,-11917.1200,none
+val1620-e300,19,48.1994,15,0.0000,0.9858,-1.0000,True,False,False,False,False,-16384.0400,23269.1800,-11551.8400,Part_Mountain03_VolcaneRockMt_031__mm_rock
+val1620-e300,19,69.9171,9,0.1509,0.6800,-1.0000,True,True,False,False,False,-16483.6300,23227.1800,-12077.8900,CowRegularStandAndWalkBlend (2)
+val1620-e300,19,70.9173,9,0.0461,0.4672,-1.0000,True,True,False,False,False,-16483.9200,23227.1700,-12078.1400,CowRegularStandAndWalkBlend (2)
+val1620-e300,19,81.7196,15,0.0000,1.0000,-1.0000,True,False,False,False,False,-16378.7200,23269.8300,-11555.5600,Part_Mountain03_VolcaneRockMt_031__mm_rock

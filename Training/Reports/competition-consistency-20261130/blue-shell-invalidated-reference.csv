@@ -1,0 +1,21 @@
+utc,run,trial,seed,policy,reason,finished,finish_rank,field_size,seconds,mean_speed,grass_seconds,stationary_seconds,low_throttle_seconds,collisions,checkpoints
+2026-12-01T01:42:47.3901513Z,mixed-final572-reference,0,572,ppo_no_trajectory_supervisor,tour termine,1,6,7,92.9387,72.8898,4.9167,0.3667,0.0167,8,63
+2026-12-01T01:43:21.6115792Z,mixed-final572-reference,1,573,ppo_no_trajectory_supervisor,tour termine,1,7,7,93.9723,71.9056,5.4167,0.3167,0.0167,6,63
+2026-12-01T01:43:55.4922984Z,mixed-final572-reference,2,574,ppo_no_trajectory_supervisor,tour termine,1,7,7,98.4232,68.6711,4.6333,0.4333,0.0167,7,63
+2026-12-01T01:44:30.5661276Z,mixed-final572-reference,3,575,ppo_no_trajectory_supervisor,tour termine,1,7,7,101.9073,66.6197,10.3667,0.5500,0.0333,9,63
+2026-12-01T01:45:02.4924337Z,mixed-final572-reference,4,576,ppo_no_trajectory_supervisor,tour termine,1,4,7,88.1877,77.0109,5.8834,0.3333,0.0167,5,63
+2026-12-01T01:45:37.5077108Z,mixed-final572-reference,5,577,ppo_no_trajectory_supervisor,tour termine,1,7,7,94.5891,72.3599,6.6500,0.9667,0.0167,9,63
+2026-12-01T01:46:11.2197975Z,mixed-final572-reference,6,578,ppo_no_trajectory_supervisor,tour termine,1,7,7,91.9552,72.9816,4.1667,0.0833,0.0167,3,63
+2026-12-01T01:46:46.0410174Z,mixed-final572-reference,7,579,ppo_no_trajectory_supervisor,tour termine,1,6,7,93.3388,72.8987,5.4667,0.5833,0.0167,10,63
+2026-12-01T01:47:18.5697610Z,mixed-final572-reference,8,580,ppo_no_trajectory_supervisor,tour termine,1,5,7,91.5884,73.4985,3.5500,0.1500,0.0167,10,63
+2026-12-01T01:47:54.5431399Z,mixed-final572-reference,9,581,ppo_no_trajectory_supervisor,tour termine,1,7,7,98.0231,69.3030,3.4833,2.1167,0.0167,11,63
+2026-12-01T01:48:22.5492714Z,mixed-final572-reference,10,582,ppo_no_trajectory_supervisor,tour termine,1,7,7,100.4570,67.3738,5.7834,0.6500,0.0167,6,63
+2026-12-01T01:48:30.3762586Z,mixed-final572-reference,11,583,ppo_no_trajectory_supervisor,sans progression,0,0,7,28.0997,40.4294,12.7166,12.1333,0.0167,1,12
+2026-12-01T01:49:06.4656424Z,mixed-final572-reference,12,584,ppo_no_trajectory_supervisor,tour termine,1,7,7,95.1225,71.7413,1.9833,0.8500,0.0167,10,63
+2026-12-01T01:49:45.9766976Z,mixed-final572-reference,13,585,ppo_no_trajectory_supervisor,tour termine,1,7,7,96.4728,69.9368,7.5834,0.2667,0.0167,7,63
+2026-12-01T01:50:22.0654912Z,mixed-final572-reference,14,586,ppo_no_trajectory_supervisor,tour termine,1,5,7,89.3880,76.2527,4.9333,0.3667,0.0167,10,63
+2026-12-01T01:50:58.9960638Z,mixed-final572-reference,15,587,ppo_no_trajectory_supervisor,tour termine,1,5,7,91.7551,74.4909,3.2667,3.3833,0.0167,12,63
+2026-12-01T01:51:36.6860528Z,mixed-final572-reference,16,588,ppo_no_trajectory_supervisor,tour termine,1,5,7,94.7391,71.9512,2.7167,0.1667,0.0167,8,63
+2026-12-01T01:52:14.1537881Z,mixed-final572-reference,17,589,ppo_no_trajectory_supervisor,tour termine,1,7,7,93.9056,72.4562,2.9167,1.0000,0.0167,8,63
+2026-12-01T01:52:52.1983893Z,mixed-final572-reference,18,590,ppo_no_trajectory_supervisor,tour termine,1,7,7,94.9058,71.9598,1.6833,0.6500,0.0333,9,63
+2026-12-01T01:52:59.8514604Z,mixed-final572-reference,19,591,ppo_no_trajectory_supervisor,sortie piste,0,0,7,19.7499,81.6022,1.2333,0.1000,0.0167,2,12

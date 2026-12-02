@@ -1,0 +1,12 @@
+{
+    "unity": "6000.6.4f1",
+    "observation_count": 31,
+    "continuous_actions": [
+        -0.21452006697654724,
+        0.39054083824157715
+    ],
+    "discrete_actions": [
+        1
+    ],
+    "cpu_inference_passed": true
+}

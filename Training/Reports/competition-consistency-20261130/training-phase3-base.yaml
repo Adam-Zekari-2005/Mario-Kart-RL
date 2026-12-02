@@ -1,0 +1,31 @@
+behaviors:
+  Kart:
+    trainer_type: ppo
+    max_steps: 300000
+    checkpoint_interval: 10000
+    keep_checkpoints: 8
+    summary_freq: 1000
+    time_horizon: 256
+    hyperparameters:
+      batch_size: 128
+      buffer_size: 1024
+      learning_rate: 0.00005
+      learning_rate_schedule: linear
+      beta: 0.002
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+    network_settings:
+      hidden_units: 128
+      num_layers: 2
+      normalize: true
+    reward_signals:
+      extrinsic:
+        gamma: 0.999
+        strength: 1.0
+engine_settings:
+  capture_frame_rate: 60
+  no_graphics: true
+  target_frame_rate: -1
+  # Original bot steering depends on render cadence: train with evaluation timing.
+  time_scale: 1

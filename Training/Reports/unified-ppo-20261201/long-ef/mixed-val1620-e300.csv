@@ -1,0 +1,21 @@
+utc,run,trial,seed,policy,reason,finished,finish_rank,field_size,seconds,mean_speed,grass_seconds,stationary_seconds,low_throttle_seconds,collisions,checkpoints
+2026-12-02T05:21:23.0888533Z,val1620-e300,0,1620,ppo_no_trajectory_supervisor,tour termine,1,1,7,77.3854,87.8997,3.4833,0.7167,0.0167,13,63
+2026-12-02T05:22:13.5251738Z,val1620-e300,1,1621,ppo_no_trajectory_supervisor,tour termine,1,2,7,81.4529,83.6314,3.2333,0.7667,0.0167,9,63
+2026-12-02T05:23:08.7705721Z,val1620-e300,2,1622,ppo_no_trajectory_supervisor,tour termine,1,1,7,81.7697,82.9558,7.0334,0.8167,0.0333,10,63
+2026-12-02T05:23:58.8038643Z,val1620-e300,3,1623,ppo_no_trajectory_supervisor,tour termine,1,1,7,83.2200,82.5506,3.0833,0.3500,0.0167,11,63
+2026-12-02T05:24:48.2350868Z,val1620-e300,4,1624,ppo_no_trajectory_supervisor,tour termine,1,5,7,84.8703,79.3343,8.0001,0.5000,0.0167,7,63
+2026-12-02T05:25:38.7326999Z,val1620-e300,5,1625,ppo_no_trajectory_supervisor,tour termine,1,4,7,86.2206,78.5708,6.4834,2.0500,0.0333,15,63
+2026-12-02T05:26:29.4434346Z,val1620-e300,6,1626,ppo_no_trajectory_supervisor,tour termine,1,6,7,85.9872,78.7645,8.8667,0.4167,0.0167,10,63
+2026-12-02T05:27:16.4310275Z,val1620-e300,7,1627,ppo_no_trajectory_supervisor,tour termine,1,1,7,81.5696,82.8367,8.9334,0.5000,0.0167,11,63
+2026-12-02T05:28:05.0180014Z,val1620-e300,8,1628,ppo_no_trajectory_supervisor,tour termine,1,1,7,77.7355,87.4567,5.9167,0.6500,0.0167,9,63
+2026-12-02T05:28:53.9825174Z,val1620-e300,9,1629,ppo_no_trajectory_supervisor,tour termine,1,1,7,81.5196,83.6195,8.2167,0.9667,0.0167,10,63
+2026-12-02T05:29:43.2004060Z,val1620-e300,10,1630,ppo_no_trajectory_supervisor,tour termine,1,1,7,84.9870,79.2446,8.0167,0.4667,0.0333,13,63
+2026-12-02T05:30:32.5646868Z,val1620-e300,11,1631,ppo_no_trajectory_supervisor,tour termine,1,1,7,85.5538,79.3632,2.8500,0.4167,0.0333,13,63
+2026-12-02T05:31:23.0426584Z,val1620-e300,12,1632,ppo_no_trajectory_supervisor,tour termine,1,1,7,84.5369,80.2570,10.5000,0.4833,0.0167,7,63
+2026-12-02T05:32:12.4306523Z,val1620-e300,13,1633,ppo_no_trajectory_supervisor,tour termine,1,4,7,83.5700,80.4321,6.2167,0.4167,0.0167,7,63
+2026-12-02T05:33:03.9334929Z,val1620-e300,14,1634,ppo_no_trajectory_supervisor,tour termine,1,4,7,87.9043,77.3552,7.9000,4.8167,0.0333,14,63
+2026-12-02T05:33:56.9341928Z,val1620-e300,15,1635,ppo_no_trajectory_supervisor,tour termine,1,5,7,87.7876,77.6844,8.3167,2.2500,0.0167,12,63
+2026-12-02T05:34:45.1791248Z,val1620-e300,16,1636,ppo_no_trajectory_supervisor,tour termine,1,4,7,82.5865,81.3392,8.7334,0.8500,0.0167,10,63
+2026-12-02T05:35:35.5786224Z,val1620-e300,17,1637,ppo_no_trajectory_supervisor,tour termine,1,2,7,85.7705,78.5927,5.0667,0.4833,0.0167,8,63
+2026-12-02T05:36:29.7001512Z,val1620-e300,18,1638,ppo_no_trajectory_supervisor,tour termine,1,4,7,90.3715,75.4234,7.0000,4.5167,0.0333,13,63
+2026-12-02T05:37:18.2429149Z,val1620-e300,19,1639,ppo_no_trajectory_supervisor,tour termine,1,5,7,89.5880,76.7265,7.5334,5.4167,0.0167,19,63

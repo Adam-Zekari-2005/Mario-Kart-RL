@@ -1,0 +1,11 @@
+{
+  "operation": "PPO throttle-bias initialization before further training",
+  "source": "results\\mixed-road-refine-16384\\Kart\\checkpoint.pt",
+  "source_sha256": "a8f3a5a17019f00e7820177a015150a847421467f08e004d7c5f694c533fd0e5",
+  "raw_throttle_mean_shift": 1.0,
+  "maximum_initial_pedal_shift": 0.16666666666666666,
+  "steering_and_other_policy_weights_preserved": true,
+  "optimizer_reset": true,
+  "runtime_action_override": false,
+  "model_based": false
+}

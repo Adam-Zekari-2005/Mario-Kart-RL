@@ -1,0 +1,15 @@
+run,trial,seconds,sector,speed,throttle,steering,grounded,hit_banana,hit_shell,bullet,race_completed,x,y,z,obstacle
+stops-diagnostic,0,75.5050,12,0.0000,0.5046,-1.0000,True,False,False,False,False,-16215.3000,23243.9500,-11943.0200,none
+stops-diagnostic,0,76.6219,12,1.9531,0.5327,-1.0000,True,False,False,False,False,-16218.2400,23242.8100,-11912.2200,none
+stops-diagnostic,0,78.0222,13,1.0036,0.4647,-1.0000,True,False,False,False,False,-16221.8900,23243.1700,-11898.1800,ff109__mm_Fence
+stops-diagnostic,0,79.0724,13,0.2634,0.4471,-1.0000,True,False,False,False,False,-16221.8900,23243.1800,-11898.1800,ff109__mm_Fence
+stops-diagnostic,0,80.0726,13,0.4627,0.4375,-1.0000,True,False,False,False,False,-16221.9100,23243.1700,-11898.1800,ff109__mm_Fence
+stops-diagnostic,0,81.0895,13,0.0000,0.4229,-1.0000,True,False,False,False,False,-16228.8100,23243.9300,-11883.1700,none
+stops-diagnostic,1,15.2333,12,0.0000,0.6193,-1.0000,True,False,False,False,False,-16217.0600,23242.8100,-11920.1600,none
+stops-diagnostic,1,18.9832,15,0.0000,0.5398,-1.0000,True,False,False,False,False,-16425.0400,23262.2200,-11539.0800,Part_Mountain03_VolcaneRockMt_031__mm_rock
+stops-diagnostic,1,39.3162,9,1.9322,0.4522,0.4096,True,False,False,False,False,-16502.1600,23228.6800,-12076.6600,CowRegularStandAndWalkBlend (1)
+stops-diagnostic,1,79.5859,12,0.0000,0.5707,-1.0000,True,False,False,False,False,-16217.7800,23242.8100,-11913.4100,none
+stops-diagnostic,1,83.9368,16,0.0000,0.3926,-1.0000,False,False,False,False,False,-16481.4800,23252.8800,-11521.2600,none
+stops-diagnostic,2,16.0499,12,0.0000,0.5529,-1.0000,True,False,False,False,False,-16214.9900,23244.4200,-11947.6400,none
+stops-diagnostic,2,80.8528,12,0.0000,0.5673,-1.0000,True,False,False,False,False,-16214.9700,23244.4400,-11947.8800,none
+stops-diagnostic,2,82.0864,13,0.0000,0.3468,-1.0000,True,False,False,False,False,-16227.5200,23243.9400,-11884.4100,kanban_hontaiShape15_mm_kanban28__mm_kanban

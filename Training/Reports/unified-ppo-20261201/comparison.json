@@ -1,0 +1,116 @@
+{
+  "selection": {
+    "base": {
+      "races": 20,
+      "finished": 18,
+      "wins": 6,
+      "podiums": 11,
+      "mean_rank_dnf_as_8": 3.85,
+      "mean_seconds_finished": 85.978,
+      "collisions": 9.05,
+      "grass_seconds": 6.09,
+      "stationary_seconds": 1.167,
+      "failures": [
+        [
+          "709",
+          "sans progression"
+        ],
+        [
+          "714",
+          "sans progression"
+        ]
+      ]
+    },
+    "forward160": {
+      "races": 20,
+      "finished": 19,
+      "wins": 4,
+      "podiums": 8,
+      "mean_rank_dnf_as_8": 3.85,
+      "mean_seconds_finished": 86.858,
+      "collisions": 12.4,
+      "grass_seconds": 7.078,
+      "stationary_seconds": 1.36,
+      "failures": [
+        [
+          "700",
+          "sans progression"
+        ]
+      ]
+    },
+    "brake120": {
+      "races": 20,
+      "finished": 19,
+      "wins": 5,
+      "podiums": 16,
+      "mean_rank_dnf_as_8": 2.8,
+      "mean_seconds_finished": 83.352,
+      "collisions": 9.15,
+      "grass_seconds": 4.333,
+      "stationary_seconds": 1.426,
+      "failures": [
+        [
+          "700",
+          "sans progression"
+        ]
+      ]
+    },
+    "brake160": {
+      "races": 20,
+      "finished": 19,
+      "wins": 8,
+      "podiums": 12,
+      "mean_rank_dnf_as_8": 3.0,
+      "mean_seconds_finished": 83.648,
+      "collisions": 9.4,
+      "grass_seconds": 5.138,
+      "stationary_seconds": 0.787,
+      "failures": [
+        [
+          "712",
+          "sans progression"
+        ]
+      ]
+    }
+  },
+  "validation": {
+    "previous_candidate": {
+      "races": 40,
+      "finished": 38,
+      "wins": 10,
+      "podiums": 20,
+      "mean_rank_dnf_as_8": 3.55,
+      "mean_seconds_finished": 86.551,
+      "collisions": 10.275,
+      "grass_seconds": 6.17,
+      "stationary_seconds": 1.22,
+      "failures": [
+        [
+          "834",
+          "sans progression"
+        ],
+        [
+          "838",
+          "sortie piste"
+        ]
+      ]
+    },
+    "active_model": {
+      "races": 40,
+      "finished": 39,
+      "wins": 14,
+      "podiums": 27,
+      "mean_rank_dnf_as_8": 3.075,
+      "mean_seconds_finished": 84.737,
+      "collisions": 9.725,
+      "grass_seconds": 5.462,
+      "stationary_seconds": 1.208,
+      "failures": [
+        [
+          "819",
+          "sans progression"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": 5,
+  "date": "2026-12-01",
+  "algorithm": "PPO (model-free)",
+  "role": "single active model: six-bot race and 1V1",
+  "unity_asset": "Assets/Resources/Kart.onnx",
+  "profile": "Assets/Resources/KartProfile.json",
+  "profile_values": {
+    "roadRoute": true,
+    "brake": true,
+    "decisionPeriod": 5
+  },
+  "source_run": "long-brake-160k",
+  "source_step": 160085,
+  "sha256": "638f6a25a7eae9afb24f75ed793da0dc87c1370a882565de6331b2b8f0beb96c",
+  "checkpoint_sha256": "b8afe683796defe9e9cef000ac18df4d7fa25de231adbcd8150b299a8a2035e3",
+  "observations": 31,
+  "continuous_actions": 2,
+  "discrete_branches": [
+    2
+  ],
+  "hidden_layers": [
+    128,
+    128
+  ],
+  "decision_period": 5,
+  "brake": "learned: action below -0.6 maps to brake/reverse, the rest is the previous pedal mapping",
+  "trajectory_supervisor": false,
+  "scripted_throttle_correction": false,
+  "automatic_reverse_recovery": false,
+  "automatic_teleport_recovery": false,
+  "scripted_items": true,
+  "policy_motor_multiplier": 1.35,
+  "start_boost_seconds": 1,
+  "start_boost_speed": 110,
+  "training_ancestry": [
+    {
+      "run": "mixed-candidate-20261130",
+      "steps": 8319,
+      "archive": "legacy-competition-ppo-checkpoint.pt"
+    },
+    {
+      "run": "mixed-consistent-32768",
+      "steps": 32779,
+      "seed": 2000,
+      "route": "items"
+    },
+    {
+      "run": "mixed-road-refine-16384",
+      "steps": 16558,
+      "seed": 3000,
+      "route": "road"
+    },
+    {
+      "operation": "manual warm start: +1 on the throttle output bias, optimizer reset (warm_start_throttle.py)"
+    },
+    {
+      "run": "mixed-throttle-refine-16384",
+      "steps": 16409,
+      "seed": 4000,
+      "archive": "previous-candidate-throttle-refine-checkpoint.pt"
+    },
+    {
+      "run": "long-brake-160k",
+      "steps": 160085,
+      "seed": 7000,
+      "parallel_games": 4,
+      "learned_brake": true,
+      "config": "Training/config/kart_competition_long_ppo.yaml",
+      "build": "build7"
+    }
+  ],
+  "evaluation": {
+    "build": "build8",
+    "assembly_sha256": "0c212d9b6f725b69e34bcd05f00edbcf8f7352cc63d10442d8a8ae5ae8aa2816",
+    "selection_seeds": "700-719",
+    "validation_seeds": "800-839",
+    "time_scale": 1,
+    "capture_fps": 60,
+    "human_present": false,
+    "simulation_not_bitwise_deterministic": true
+  },
+  "results": {
+    "previous_candidate": {
+      "races": 40,
+      "finished": 38,
+      "wins": 10,
+      "podiums": 20,
+      "mean_rank_dnf_as_8": 3.55,
+      "mean_seconds_finished": 86.551,
+      "collisions": 10.275,
+      "grass_seconds": 6.17,
+      "stationary_seconds": 1.22,
+      "failures": [
+        [
+          "834",
+          "sans progression"
+        ],
+        [
+          "838",
+          "sortie piste"
+        ]
+      ]
+    },
+    "active_model": {
+      "races": 40,
+      "finished": 39,
+      "wins": 14,
+      "podiums": 27,
+      "mean_rank_dnf_as_8": 3.075,
+      "mean_seconds_finished": 84.737,
+      "collisions": 9.725,
+      "grass_seconds": 5.462,
+      "stationary_seconds": 1.208,
+      "failures": [
+        [
+          "819",
+          "sans progression"
+        ]
+      ]
+    }
+  },
+  "archived_models": [
+    "legacy-duel-*",
+    "legacy-competition-*",
+    "previous-candidate-throttle-refine*"
+  ],
+  "limitations": "Not unbeatable: it can still hit obstacles, stay stuck (1 failure in 40 validation races, 1 in 20 integration races) or finish last. Items are scripted and the kart keeps its +35% motor. Bots are the Unity project's, not Nintendo's.",
+  "integration": {
+    "build": "build9",
+    "assembly_sha256": "2fc1ef39a6d7bd4abc80fbdbb31b2f7c439fce2a300523321ec9688a5c0a902f",
+    "six_bots": "seeds 900-919: 5 wins, 13 podiums, 19/20 finished",
+    "duel": "seeds 950-959 and 970-979: 20/20 finished, 0 recoveries"
+  }
+}

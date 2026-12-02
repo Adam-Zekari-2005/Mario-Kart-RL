@@ -10,6 +10,10 @@ import sys
 import time
 import yaml
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+os.environ["PYTHONUTF8"] = "1"
+
 ROOT = Path(__file__).resolve().parents[1]
 EXE = ROOT / "Builds/TrainingHeadless/KartTrainingHeadless.exe"
 RESULTS = ROOT / "Training/Results"
@@ -60,7 +64,15 @@ def main():
     parser.add_argument("--base-port", type=int, help="Port de connexion local (5004 editeur, 5010 executable par defaut)")
     parser.add_argument("--capture-fps", type=int, default=60, help="Cadence simulee pour Unity/ML-Agents")
     parser.add_argument("--expert", action="store_true", help="Apprendre le vrai kart expert +35 %, sa route et son aide de pedale")
+    parser.add_argument("--competition", action="store_true", help="PPO sans superviseur de trajectoire contre six bots" )
+    parser.add_argument("--eval-time-scale", type=float, default=1.0)
+    parser.add_argument("--num-envs", type=int, default=1, help="Jeux paralleles (entrainement uniquement)")
+    parser.add_argument("--config", type=Path, help="Reglages PPO alternatifs")
     args = parser.parse_args()
+    if args.eval_time_scale <= 0:
+        parser.error("--eval-time-scale doit etre positif")
+    if args.competition and (args.track != "duel" or args.editor):
+        parser.error("--competition exige --track duel et un executable compile")
     if args.expert and args.track != "duel":
         parser.error("--expert exige --track duel")
     if args.editor and args.mode not in ("train", "evaluate"):
@@ -77,8 +89,11 @@ def main():
     if args.editor:
         (RESULTS / "editor-session.json").write_text(json.dumps(dict(run_id=args.run_id, seed=args.seed, track=args.track, mode=args.mode, profile=args.profile, goal=args.goal, episodes=args.episodes if args.mode == "evaluate" else 0)), encoding="utf-8")
     common = [f"--kart-run={args.run_id}", f"--kart-track={args.track}", f"--kart-seed={args.seed}", f"--kart-output={RESULTS}", f"--kart-profile={args.profile}", f"--kart-goal={args.goal}"]
+    if args.competition:
+        common.extend(["--race-original-bots=1", f"--mixed-output={RESULTS / ('mixed-' + args.run_id + '.csv')}"])
     if args.expert:
         common.append("--duel-expert-train=1")
+        common.append("--legacy-assists=1")  # archived experiment, not the active game
         # Measure/learn the policy at expert speed; race safety braking is
         # validated separately in the native duel, not used to hide training hits.
         if args.mode in ("train", "evaluate"):
@@ -95,6 +110,10 @@ def main():
         config = ROOT / "Training/config" / config_name
         if args.track == "duel":
             config = ROOT / "Training/config" / ("kart_expert_ppo.yaml" if args.expert else "kart_duel_ppo.yaml")
+        if args.competition:
+            config = ROOT / "Training/config/kart_competition_ppo.yaml"
+        if args.config:
+            config = args.config.resolve()
         if args.steps or args.editor:
             settings = yaml.safe_load(config.read_text(encoding="utf-8-sig"))
             for behavior in settings["behaviors"].values():
@@ -116,6 +135,9 @@ def main():
         cmd = [sys.executable, "-m", "mlagents.trainers.learn", str(config), "--run-id", args.run_id, "--seed", str(args.seed), "--results-dir", str(ROOT / "results"), "--torch-device", "cpu", "--max-lifetime-restarts", "0"]
         cmd.extend(["--base-port", str(args.base_port if args.base_port is not None else (5004 if args.editor else 5010))])
         cmd.extend(["--capture-frame-rate", str(args.capture_fps)])
+        if args.mode == "train" and not args.editor and args.num_envs > 1:
+            cmd.extend(["--num-envs", str(args.num_envs)])
+            common.append(f"--kart-base-port={args.base_port if args.base_port is not None else 5010}")
         if not args.editor:
             cmd.extend(["--env", str(exe)])
         else:
@@ -129,7 +151,7 @@ def main():
         if args.mode == "evaluate":
             if not args.source:
                 parser.error("--source doit indiquer la serie entrainee")
-            cmd.extend(["--inference", "--deterministic", "--initialize-from", args.source, "--time-scale", "1"])
+            cmd.extend(["--inference", "--deterministic", "--initialize-from", args.source, "--time-scale", str(args.eval_time_scale)])
         if args.mode != "connection" and not args.editor:
             cmd.extend(["--env-args", "-noaudio", *common, f"--kart-mode={'evaluate' if args.mode == 'evaluate' else 'train'}"])
             if args.mode == "evaluate":

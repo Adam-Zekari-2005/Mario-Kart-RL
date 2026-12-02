@@ -28,7 +28,7 @@ public sealed class KartAgent : Agent
             behavior.BehaviorType = BehaviorType.HeuristicOnly;
         else if (KartRunSettings.Mode == "model")
         {
-            var model = Resources.Load<ModelAsset>("Kart");
+            var model = KartPolicyProfile.Model;
             if (!model) throw new System.InvalidOperationException("Modele absent : importer Kart.onnx dans Assets/Resources avant de compiler.");
             behavior.Model = model;
             behavior.BehaviorType = BehaviorType.InferenceOnly;
@@ -99,6 +99,7 @@ public sealed class KartAgent : Agent
         var route = items ? items.path : null;
         var tactics = player.GetComponent<RivalRaceTactics>();
         if (tactics && tactics.enabled && tactics.NavigationPath) route = tactics.NavigationPath;
+        else if (!tactics && KartRunSettings.Mode == "model") route = KartPolicyProfile.Route(route);
         Vector3 roadDirection = KartRunSettings.Argument("duel-navigation", "1") == "0" ? progress.TrackDirection :
             PathDirection(transform.position, body.linearVelocity.magnitude, route, progress.TrackDirection);
         sensor.AddObservation(transform.InverseTransformDirection(roadDirection));
@@ -175,7 +176,7 @@ public sealed class KartAgent : Agent
     public override void OnActionReceived(ActionBuffers actions)
     {
         if (finished || !RACE_MANAGER.RACE_STARTED) return;
-        player.Controls.SetRaceActions(actions.ContinuousActions[1], ForwardThrottle(actions.ContinuousActions[0]), actions.DiscreteActions[0] == 1);
+        player.Controls.SetRaceActions(actions.ContinuousActions[1], KartRunSettings.Mode == "model" ? KartPolicyProfile.Pedal(actions.ContinuousActions[0]) : ForwardThrottle(actions.ContinuousActions[0]), actions.DiscreteActions[0] == 1);
     }
     // PPO still outputs [-1, 1]. Map it to coast/forward [0, 1], never reverse.
     // The original Player slows naturally when the accelerator is released.

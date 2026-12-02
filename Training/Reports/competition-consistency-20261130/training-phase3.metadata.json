@@ -1,0 +1,17 @@
+{
+  "run": "mixed-throttle-refine-16384",
+  "mode": "train",
+  "checkpoint_sha256": "8eadbf7716b3d8a3e9f1acc3644a83ce43ffbd57360c3c2267c7aba040325e93",
+  "seed": 4000,
+  "road_route": true,
+  "decision_period": 5,
+  "evaluation_time_scale": 1.0,
+  "pure_ppo_driving": true,
+  "trajectory_supervisor": false,
+  "scripted_items": true,
+  "original_bots": 6,
+  "human_in_evaluation": false,
+  "common_start_boost_seconds": 1,
+  "common_start_boost_speed": 110,
+  "policy_speed_multiplier": 1.35
+}

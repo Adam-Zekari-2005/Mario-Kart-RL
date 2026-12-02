@@ -118,6 +118,7 @@ public class BlueShell : MonoBehaviour
 
     void RotateTowards()
     {
+        if (!NormalizePathNode()) return;
         if (!AntiGravity)
         {
             rb.AddRelativeForce(Vector3.down * 500, ForceMode.Acceleration);
@@ -300,6 +301,7 @@ public class BlueShell : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (!NormalizePathNode()) return;
         //next waypoint
         if (other.transform == path.GetChild(current_node))
         {
@@ -314,6 +316,15 @@ public class BlueShell : MonoBehaviour
 
         }
 
+    }
+
+    // A bot can launch at the last waypoint with currentWayPoint + 1.
+    // Trigger callbacks may also run before Start, or after a path switch.
+    bool NormalizePathNode()
+    {
+        if (!path || path.childCount == 0) return false;
+        current_node = ((current_node % path.childCount) + path.childCount) % path.childCount;
+        return true;
     }
 
     private void OnCollisionEnter(Collision collision)

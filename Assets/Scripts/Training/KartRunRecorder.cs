@@ -29,7 +29,7 @@ public sealed class KartRunRecorder : MonoBehaviour
         string folder = KartRunSettings.Argument("kart-output", "Training/Results");
         string runFile = KartRunSettings.Run;
         foreach (char c in Path.GetInvalidFileNameChars()) runFile = runFile.Replace(c, '_');
-        string path = Path.Combine(folder, "episodes-" + runFile + ".csv");
+        string path = KartRunSettings.WorkerFile(Path.Combine(folder, "episodes-" + runFile + ".csv"));
         try
         {
             Directory.CreateDirectory(folder);

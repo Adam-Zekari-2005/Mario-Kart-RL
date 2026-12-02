@@ -36,10 +36,9 @@ public sealed class RivalRaceTactics : MonoBehaviour
         }
     }
     static readonly float[] FrontAngles = { -12, 0, 12 };
-
     void Start()
     {
-        if ((MooMooRival.LearningSession && !MooMooRival.ExpertTraining) || KartRunSettings.Argument("duel-tactics", "1") == "0")
+        if ((MooMooRival.LearningSession && !MooMooRival.ExpertTraining && !MooMooRival.PurePolicy) || KartRunSettings.Argument("duel-tactics", "1") == "0")
         { enabled = false; return; }
         kart = GetComponent<Player>();
         items = GetComponent<ItemManager>();
@@ -65,12 +64,19 @@ public sealed class RivalRaceTactics : MonoBehaviour
             templates.SetActive(false);
             items.banana = Instantiate(items.banana, templates.transform);
         }
-        if (!MooMooRival.LearningSession)
+        if (!MooMooRival.LearningSession || MooMooRival.PurePolicy)
         {
             IsolateInventory();
             items.AutoUseItems = true;
         }
-        RebuildRoute();
+        if (MooMooRival.PurePolicy)
+        {
+            // The profile travels with the model; CLI overrides support comparisons.
+            source=items.path; NavigationPath=KartPolicyProfile.Route(items.path);
+            Debug.Log("PPO navigation="+(KartPolicyProfile.RoadRoute?"authored road":"item path")+
+                "; decision period="+KartPolicyProfile.DecisionPeriod+"; policy-only driving");
+        }
+        else RebuildRoute();
     }
     public bool CanUseAutomaticItem(string item)
     {
@@ -109,6 +115,7 @@ public sealed class RivalRaceTactics : MonoBehaviour
     }
     void Update()
     {
+        if (MooMooRival.PurePolicy) return;
         if (items.path != source) RebuildRoute();
         if (RACE_MANAGER.RACE_STARTED && !RACE_MANAGER.RACE_COMPLETED && kart.enabled && kart.TryPerformTrick()) TricksPerformed++;
     }
@@ -320,7 +327,8 @@ public sealed class RivalRaceTactics : MonoBehaviour
     }
     void OnDestroy()
     {
-        if (NavigationPath) Destroy(NavigationPath.gameObject);
+        // A pure policy observes a path owned by the scene; only destroy our own route.
+        if (NavigationPath && !MooMooRival.PurePolicy) Destroy(NavigationPath.gameObject);
         if (privateUI) Destroy(privateUI);
     }
 }

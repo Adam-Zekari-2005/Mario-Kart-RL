@@ -1,0 +1,2 @@
+utc,run,trial,seed,policy,reason,finished,finish_rank,field_size,seconds,mean_speed,grass_seconds,stationary_seconds,low_throttle_seconds,collisions,checkpoints
+2026-11-30T21:59:11.8519232Z,ppo-unassisted-20261130-225833,0,42,ppo_no_trajectory_supervisor,finished,1,1,7,89.8080,75.7009,3.4000,0.5867,0.0367,10,63

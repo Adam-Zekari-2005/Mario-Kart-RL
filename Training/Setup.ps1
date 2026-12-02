@@ -12,7 +12,9 @@ if (!(Test-Path $pythonPath)) {
     $installation = Start-Process -FilePath $installerPath -ArgumentList $installerArgs -WindowStyle Hidden -PassThru -Wait
     if ($installation.ExitCode -notin @(0,3010)) { throw "Installation Python echouee : $($installation.ExitCode)" }
 }
-& $pythonPath -c 'import struct,sys; assert struct.calcsize("P")==8 and (3,10,1)<=sys.version_info[:3]<=(3,10,12), "Python 3.10 64 bits compatible requis"'
+$versionCheck = Join-Path $toolsFolder 'check-python.py'
+Set-Content -LiteralPath $versionCheck -Encoding UTF8 -Value 'import struct,sys; assert struct.calcsize("P")==8 and (3,10,1)<=sys.version_info[:3]<=(3,10,12), "Python 3.10 64 bits compatible requis"'
+& $pythonPath $versionCheck
 if ($LASTEXITCODE -ne 0) { throw 'Version Python incompatible.' }
 if (!(Test-Path $environmentPython)) {
     & $pythonPath -m venv (Join-Path $projectRoot '.venv-mlagents')

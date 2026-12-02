@@ -1,0 +1,4 @@
+utc,run,trial,seed,policy,reason,finished,finish_rank,field_size,seconds,mean_speed,grass_seconds,stationary_seconds,low_throttle_seconds,collisions,checkpoints
+2026-12-01T01:31:45.7295729Z,mixed-response25-screen,0,372,ppo_no_trajectory_supervisor,tour termine,1,7,7,91.3384,73.3099,9.5334,2.6667,0.0167,14,63
+2026-12-01T01:32:24.2200548Z,mixed-response25-screen,1,373,ppo_no_trajectory_supervisor,tour termine,1,6,7,83.2366,81.4427,2.8000,0.5333,0.0167,8,63
+2026-12-01T01:33:05.3691838Z,mixed-response25-screen,2,374,ppo_no_trajectory_supervisor,tour termine,1,7,7,100.3403,66.8469,6.5667,0.2667,0.0167,11,63

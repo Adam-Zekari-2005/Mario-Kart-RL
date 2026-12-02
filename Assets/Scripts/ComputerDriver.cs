@@ -1,9 +1,10 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class ComputerDriver : MonoBehaviour
 {
+    public bool HardDifficulty;
     public Player playerscript; //some parts of this script are the same constants defined in player script, so just access them directly
 
     private OpponentItemManager item_manage;
@@ -139,7 +140,7 @@ public class ComputerDriver : MonoBehaviour
         
 
         int strtBoost = Random.Range(0, 2);
-        StartBoost = strtBoost == 0 ? true : false;
+        StartBoost = !OriginalBotRace.Enabled && (HardDifficulty || strtBoost == 0);
 
         for (int i = 0; i < TireParents.Length; i++)
         {
@@ -152,12 +153,13 @@ public class ComputerDriver : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (KartGamepad.Blocked) return;
         groundNormalRotation();
 
         if (!RACE_MANAGER.RACE_COMPLETED)
         {
 
-            if(GetComponent<LapCounter>().totalCheckpointVal > (GameObject.FindGameObjectWithTag("Player").GetComponent<LapCounter>().totalCheckpointVal + 15))
+            if(!HardDifficulty && GetComponent<LapCounter>().totalCheckpointVal > (GameObject.FindGameObjectWithTag("Player").GetComponent<LapCounter>().totalCheckpointVal + 15))
             {
                 Desired_Max_Speed = 55;
             }
@@ -857,12 +859,12 @@ public class ComputerDriver : MonoBehaviour
             }
         }
 
-        if(collision.gameObject.tag == "Player")
+        if(collision.gameObject.GetComponent<Player>() != null)
         {
             if ((item_manage.StarPowerUp || item_manage.isBullet) && !collision.gameObject.GetComponent<ItemManager>().StarPowerUp )
             {
                 StartCoroutine(collision.gameObject.GetComponent<Player>().hitByShell()); //the player has the function that does all this work
-                if(!raceManager.FrontFPCam.activeSelf)
+                if(collision.gameObject.CompareTag("Player") && !raceManager.FrontFPCam.activeSelf)
                     GameObject.Find("Main Camera").GetComponent<Animator>().SetTrigger("ShellHit");
             }
         }
@@ -902,6 +904,8 @@ public class ComputerDriver : MonoBehaviour
             {
             }
         }
+        // The cow may have been destroyed during its wait.
+        if (!collision.collider) yield break;
         if (collision.gameObject.tag == "Trolley")
         {
             //angle calc
@@ -935,6 +939,8 @@ public class ComputerDriver : MonoBehaviour
             }
         }
 
+        // The other object may have been destroyed during the waits above.
+        if (!collision.collider) yield break;
         if (collision.gameObject.tag == "Crate")
         {
             if (current_speed > 5 && boost_time <= 0) {  current_speed = 5; }
