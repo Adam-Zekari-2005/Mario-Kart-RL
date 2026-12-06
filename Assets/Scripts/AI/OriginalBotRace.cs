@@ -6,13 +6,20 @@ public static class OriginalBotRace
 {
     public static bool Enabled => KartRunSettings.Argument("race-original-bots", "0") == "1";
 
+    // Share of learning races run without bots (--chrono-share, 0 by default): the PPO races the clock alone.
+    public static float ChronoShare => float.TryParse(KartRunSettings.Argument("chrono-share", "0"),
+        System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+        out float share) ? Mathf.Clamp01(share) : 0;
+
     public static void Spawn(Player human, RaceRoster roster)
     {
+        bool chrono = MooMooRival.LearningSession && KartRunSettings.Mode == "train" && Random.value < ChronoShare;
+        int bots = chrono ? 0 : 6;
         var grid = GameObject.Find("gate_WhiteLine18__mm_StartGrad").transform;
         var paths = GameObject.Find("AI PATHS").transform;
         var race = Object.FindAnyObjectByType<RACE_MANAGER>();
         race.MAXLAPS = 3;
-        for (int i = 1; i < 7; i++)
+        for (int i = 1; i <= bots; i++)
         {
             var position = grid.TransformPoint(roster.gridSlots[i]) - human.transform.forward * 1.9f;
             position.y = human.transform.position.y;
@@ -80,6 +87,7 @@ public static class OriginalBotRace
             Object.Destroy(items); Object.Destroy(sounds); Object.Destroy(kart);
         }
         foreach(var racer in race.lapCounters) racer.gameObject.AddComponent<FairRaceStart>();
+        if (MooMooRival.LearningSession) Unity.MLAgents.Academy.Instance.StatsRecorder.Add("Duel/Chrono", chrono ? 1 : 0);
         var learned=Object.FindAnyObjectByType<MooMooRival>();
         learned.gameObject.AddComponent<MixedRaceMetrics>();
         if(StuckPractice.Events>0)learned.gameObject.AddComponent<StuckPractice>();

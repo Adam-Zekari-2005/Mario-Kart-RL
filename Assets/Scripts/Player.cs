@@ -606,7 +606,12 @@ public class Player : MonoBehaviour
             {
                 if (!HitByBanana_ && !HitByShell_)
                 {
-                    if (collision.gameObject.GetComponent<Banana>().whoThrewBanana == gameObject.name) OwnBananaHits++;
+                    if (collision.gameObject.GetComponent<Banana>().whoThrewBanana == gameObject.name)
+                    {
+                        OwnBananaHits++;
+                        var hitBanana = collision.gameObject.GetComponent<Banana>();
+                        Debug.Log($"OWN BANANA HIT {gameObject.name} id={hitBanana.GetHashCode()} age={hitBanana.lifetime:F1}s pos={transform.position.x:F0},{transform.position.z:F0}");
+                    }
                     StartCoroutine(hitByBanana());
                 }
                 Destroy(collision.gameObject);

@@ -14,6 +14,10 @@ public sealed class RivalRaceTactics : MonoBehaviour
     public int CruiseRequests { get; private set; }
     public int TricksPerformed { get; private set; }
     public float SpeedMultiplier { get; private set; } = 1;
+    // PPO motor multiplier (--duel-speed, 1.35 by default); the human gets the same one in played races.
+    public static float ConfiguredSpeedMultiplier => float.TryParse(KartRunSettings.Argument("duel-speed", "1.35"),
+        System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+        out float multiplier) ? Mathf.Clamp(multiplier, 1, 1.5f) : 1.35f;
     public Vector3[] BonusTargets { get; private set; } = new Vector3[0];
     Player kart;
     ItemManager items;
@@ -21,7 +25,10 @@ public sealed class RivalRaceTactics : MonoBehaviour
     Transform source;
     GameObject privateUI;
     float brakingHorizon;
-    float nextRamp, nextBoost;
+    float nextRamp, nextBoost, nextGlide;
+    public int GlidePasses { get; private set; }
+    static float GlideBonus => float.TryParse(KartRunSettings.Argument("glide-bonus", "0"), System.Globalization.NumberStyles.Float,
+        System.Globalization.CultureInfo.InvariantCulture, out float bonus) ? Mathf.Clamp(bonus, 0, 200) : 0;
     bool waitingForBoost;
     public bool CanPerformTrick
     {
@@ -48,9 +55,7 @@ public sealed class RivalRaceTactics : MonoBehaviour
             out float horizon) ? Mathf.Clamp(horizon,0,1.2f) : .6f;
         // Expert difficulty is an explicit rival-only speed advantage. It does
         // not alter the human's physics or claim that PPO learned a new skill.
-        SpeedMultiplier = float.TryParse(KartRunSettings.Argument("duel-speed", "1.35"),
-            System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
-            out float multiplier) ? Mathf.Clamp(multiplier, 1, 1.5f) : 1.35f;
+        SpeedMultiplier = ConfiguredSpeedMultiplier;
         kart.desiredMaxSpeed *= SpeedMultiplier;
         kart.boost_speed *= SpeedMultiplier;
         kart.max_speed = kart.desiredMaxSpeed;
@@ -101,8 +106,8 @@ public sealed class RivalRaceTactics : MonoBehaviour
         Vector3 guide = KartAgent.PathDirection(transform.position,kart.REALCURRENTSPEED,NavigationPath,progress.TrackDirection);
         if (Mathf.Abs(kart.DriftSide) > .1f || Vector3.Dot(transform.forward,guide) < .97f ||
             KartAgent.RoadAhead(kart,25,0)!=1 || KartAgent.RoadAhead(kart,25,-3)!=1 || KartAgent.RoadAhead(kart,25,3)!=1) return false;
-        int laps = Object.FindAnyObjectByType<RACE_MANAGER>().MAXLAPS;
-        if (progress.CompletedLaps >= laps - 1) return true; // no return past this hazard
+        // No blind last-lap drop: measured on build22, Luigi ran over most of those bananas within 3 s.
+        // A trailing banana still guards against shells; drop it only on a close pursuer.
         foreach (var competitor in Object.FindAnyObjectByType<RACE_MANAGER>().lapCounters)
         {
             if (!competitor || competitor.gameObject == gameObject) continue;
@@ -322,6 +327,14 @@ public sealed class RivalRaceTactics : MonoBehaviour
     {
         if (!RACE_MANAGER.RACE_STARTED) return;
         if (other.CompareTag("TrickCollider") && Time.time>nextRamp) { RampPasses++; nextRamp=Time.time+3; }
+        if (other.CompareTag("GliderPanelFly") && other.name != "GlidingTriggers" && Time.time>nextGlide)
+        {
+            GlidePasses++; nextGlide=Time.time+5;
+            Debug.Log($"PPO GLIDE {GlidePasses} lap={GetComponent<TrackProgress>().CompletedLaps + 1}");
+            // Learning only (--glide-bonus, 0 by default): reward reaching the blue glider launch.
+            var episode = GetComponent<KartEpisode>();
+            if (MooMooRival.LearningSession && episode && episode.enabled && GlideBonus > 0) episode.AddScore(GlideBonus);
+        }
         if (other.CompareTag("GliderPanel") && Mathf.Max(other.bounds.size.x,other.bounds.size.z)<60 && Time.time>nextBoost)
         { BoostPasses++; nextBoost=Time.time+3; }
     }

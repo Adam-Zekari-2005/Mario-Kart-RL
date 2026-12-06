@@ -24,6 +24,7 @@ public sealed class KartEpisode : MonoBehaviour
     [Min(0)] public float minimumImpactSpeed = 2f;
     [Min(0)] public float collisionCooldown = 0.75f;
     [Min(0)] public float stationaryPenaltyPerSecond;
+    [Min(0)] public float finishRankBonus = 100f;
     public int Collisions { get; private set; }
     public float GrassSeconds { get; private set; }
     public float CollisionCost { get; private set; }
@@ -129,7 +130,7 @@ float lapReward = (progress.CompletedLaps - rewardedLaps) * lapBonus;
         {
             var race=FindAnyObjectByType<RACE_MANAGER>();
             var lap=GetComponent<LapCounter>();lap.RecordFinish();
-            AddScore(100f*(race.lapCounters.Count-lap.endPosition)/Mathf.Max(1,race.lapCounters.Count-1));
+            AddScore(finishRankBonus*(race.lapCounters.Count-lap.endPosition)/Mathf.Max(1,race.lapCounters.Count-1));
         }
         LastReason = reason;
         previousResult = $"Essai {episodeNumber} : {reason} | score {Score:F2} | {ElapsedSeconds:F1} s | {progress.CheckpointsPassed} checkpoints | {progress.CompletedLaps} tour(s)\n" +
@@ -191,7 +192,7 @@ float lapReward = (progress.CompletedLaps - rewardedLaps) * lapBonus;
         }
     }
 
-    void AddScore(float delta)
+    public void AddScore(float delta)
     {
         Score += delta;
         RewardChanged?.Invoke(delta);
