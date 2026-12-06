@@ -1,5 +1,9 @@
 # Mario Kart RL
 
+Projet de la matière **Intelligence Artificielle**, ENSISA 2A IR.
+
+**Équipe :** ZEKARI Adam, EL HAFOUDI Yassine, KAANICHE Houssain Ghassen.
+
 Projet Unity 6000.6.4f1 : un joueur humain affronte Luigi sur Moo Moo Meadows, en 1V1 ou avec six bots. Luigi est conduit par **un seul modele PPO model-free** (`Assets/Resources/Kart.onnx` + `KartProfile.json`), le meme dans les deux modes, sans aide de trajectoire.
 
 Pour observer sans conduire : arreter le mode Play, puis **Mario Kart > IA > Regarder Luigi (mode spectateur)**. La camera suit Luigi ; Mario est masque et ne participe pas. Le panneau affiche tour, temps, vitesse et objet. **P** met en pause/reprend ; **R** relance la course.
