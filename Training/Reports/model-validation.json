@@ -5,8 +5,8 @@
     "decision_period": 5,
     "observation_count": 31,
     "continuous_actions": [
-        -0.013595658354461193,
-        0.25781702995300293
+        0.263891339302063,
+        1.0
     ],
     "discrete_actions": [
         1

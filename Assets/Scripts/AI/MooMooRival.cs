@@ -20,6 +20,7 @@ public sealed class MooMooRival : Agent
     Quaternion safeRotation;
     float offTrackTime;
     float finishCoastTime;
+    bool finishRecorded, victoryLap;
     Vector3 finishVelocity;
     DontGoThroughThings sweep;
     KartEpisode learningEpisode;
@@ -70,8 +71,9 @@ public sealed class MooMooRival : Agent
         var roster = Resources.Load<RaceRoster>("RaceRoster");
         if (!roster || roster.drivers.Length != 7 || roster.gridSlots.Length != 7)
         { Debug.LogError("RaceRoster must contain seven distinct rivals and grid positions."); return; }
-        int count = 7;
-        if (int.TryParse(KartRunSettings.Argument("race-opponents", "7"), out int requested))
+        // Game menu on Moo Moo Meadows = 1V1 against the PPO; --race-opponents=7 for a full PPO grid.
+        int count = 1;
+        if (int.TryParse(KartRunSettings.Argument("race-opponents", "1"), out int requested))
             count = Mathf.Clamp(requested, 1, 7);
         // Preserve the colleague's single-agent training/evaluation environment.
         if (LearningSession || KartRunSettings.Argument("duel-test", "0") == "1") count = 1;
@@ -83,7 +85,24 @@ public sealed class MooMooRival : Agent
         else if (PurePolicy && !LearningSession)
             foreach (var racer in Object.FindAnyObjectByType<RACE_MANAGER>().lapCounters)
                 if (!racer.GetComponent<FairRaceStart>()) racer.gameObject.AddComponent<FairRaceStart>();
+        // Played races (1V1 and with the six bots, not learning or measurements): the human gets the PPO motor.
+        // Applied after OriginalBotRace.Spawn, because the bots are clones of the human kart and keep the normal motor.
+        // Equal motors by default (x1.35 like the PPO); --human-motor=1.15 gives the PPO a motor advantage.
+        if (!LearningSession && !MixedRaceEvaluation.Enabled && KartRunSettings.Argument("duel-test", "0") != "1")
+        {
+            float motor = float.TryParse(KartRunSettings.Argument("human-motor", "1.35"), System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out float humanMotor) ? Mathf.Clamp(humanMotor, 1, 1.5f) : 1.35f;
+            human.desiredMaxSpeed *= motor;
+            human.boost_speed *= motor;
+            human.max_speed = human.desiredMaxSpeed;
+            Debug.Log($"HUMAN MOTOR: multiplier={motor:F2} (PPO {RivalRaceTactics.ConfiguredSpeedMultiplier:F2}), bots={OriginalBotRace.Enabled}, normal={human.desiredMaxSpeed:F1}, boost={human.boost_speed:F1}");
+        }
     }
+
+    static float RewardOption(string name, float fallback, float maximum) =>
+        float.TryParse(KartRunSettings.Argument(name, fallback.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+            System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+            out float value) ? Mathf.Clamp(value, 0, maximum) : fallback;
 
     static void SpawnRival(Player human, ModelAsset model, DuelDriverAppearance appearance, Vector3 gridPosition)
     {
@@ -110,13 +129,18 @@ public sealed class MooMooRival : Agent
             episode.maximumSeconds = OriginalBotRace.Enabled ? 300 : 180;
             if (OriginalBotRace.Enabled)
             {
-                episode.timePenaltyPerSecond = .5f;
+                // Opt-in learning experiments: --time-penalty (0.5/s) and --stationary-penalty (2/s by default).
+                episode.timePenaltyPerSecond = RewardOption("time-penalty", .5f, 5);
                 // Opt-in learning experiment (--collision-penalty); 4 by default.
                 episode.collisionPenalty = float.TryParse(KartRunSettings.Argument("collision-penalty", "4"),
                     System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
                     out float penalty) ? Mathf.Clamp(penalty, 0, 30) : 4f;
+                // Opt-in learning experiment (--rank-bonus): finish bonus for 1st place, 100 by default.
+                episode.finishRankBonus = float.TryParse(KartRunSettings.Argument("rank-bonus", "100"),
+                    System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+                    out float bonus) ? Mathf.Clamp(bonus, 0, 1000) : 100f;
                 episode.grassPenaltyPerSecond = 1f;
-                episode.stationaryPenaltyPerSecond = 2f;
+                episode.stationaryPenaltyPerSecond = RewardOption("stationary-penalty", 2f, 30);
                 episode.failurePenalty = -20;
                 episode.stuckSeconds = 12;
             }
@@ -179,6 +203,8 @@ public sealed class MooMooRival : Agent
         kart.Controls.SetRaceActions(0, 0, false);
         Academy.Instance.StatsRecorder.Add("Duel/Laps", progress.CompletedLaps);
         Academy.Instance.StatsRecorder.Add("Duel/Checkpoints", progress.CheckpointsPassed);
+        var tactics = GetComponent<RivalRaceTactics>();
+        if (tactics) Academy.Instance.StatsRecorder.Add("Duel/Glides", tactics.GlidePasses);
         enabled = false;
     }
     protected override void OnDisable()
@@ -207,6 +233,40 @@ public sealed class MooMooRival : Agent
         {
             Debug.LogError("Duel learning requires the Python trainer.");
             Application.Quit(2);
+            return;
+        }
+        // Played races: no freeze after the line. Luigi keeps driving with the PPO (items off) while the
+        // human races; once the human finishes, the game's own victory-lap autopilot drives him like the human.
+        bool played = !MixedRaceEvaluation.Enabled && KartRunSettings.Argument("duel-test", "0") != "1";
+        if (!LearningSession && played && kart.RaceEndPath && (progress.CompletedLaps >= raceLaps || RACE_MANAGER.RACE_COMPLETED))
+        {
+            if (progress.CompletedLaps >= raceLaps && !finishRecorded)
+            {
+                laps.RecordFinish(); finishRecorded = true;
+                GetComponent<ItemManager>().AutoUseItems = false;
+                Debug.Log("PPO FINISHED: keeps driving after the line");
+            }
+            if (RACE_MANAGER.RACE_COMPLETED && !victoryLap)
+            {
+                victoryLap = true;
+                GetComponent<ItemManager>().AutoUseItems = false;
+                kart.Controls.SetRaceActions(0, 0, false);
+                kart.stopDrift();
+                int nearest = 0; float best = float.MaxValue;
+                for (int i = 0; i < kart.RaceEndPath.childCount; i++)
+                {
+                    float d = (kart.RaceEndPath.GetChild(i).position - body.position).sqrMagnitude;
+                    if (d < best) { best = d; nearest = i; }
+                }
+                kart.currentWayPoint = (nearest + 1) % kart.RaceEndPath.childCount;
+                Debug.Log($"PPO VICTORY LAP: game autopilot from node {kart.currentWayPoint}");
+            }
+            // Before the human finishes, the PPO keeps choosing its actions after its own line.
+            if (!RACE_MANAGER.RACE_COMPLETED)
+            {
+                if (step++ % decisionPeriod == 0) RequestDecision();
+                else RequestAction();
+            }
             return;
         }
         if (!LearningSession && (progress.CompletedLaps >= raceLaps || RACE_MANAGER.RACE_COMPLETED))

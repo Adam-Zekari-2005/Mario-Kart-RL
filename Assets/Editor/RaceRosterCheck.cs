@@ -21,6 +21,7 @@ public static class RaceRosterCheck
     public static void Run()
     {
         SessionState.SetBool(Key, true);
+        Environment.SetEnvironmentVariable("RACE_OPPONENTS", "7"); // full grid; the game menu defaults to 1V1
         SessionState.SetString(Key + "deadline", DateTime.UtcNow.AddMinutes(12).Ticks.ToString());
         EditorSceneManager.OpenScene("Assets/Scenes/MooMooMeadows.unity");
         EditorApplication.isPlaying = true;

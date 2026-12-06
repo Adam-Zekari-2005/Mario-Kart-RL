@@ -10,7 +10,7 @@ Pour regarder le modele sans piloter Mario : **Mario Kart > IA > Regarder Luigi 
 
 ## Resultats et fichiers a remettre
 
-Le modele courant vient de `chocs-g8b-300k` (step 159755, penalite de choc 8, depuis `long-brake-160k`) : PPO seul, frein/recul appris, sans aide de trajectoire. Voir [le rapport](Reports/unified-ppo-20261201/README.md). Les sections ci-dessous sur `-Expert`, `RivalTrajectoryPlanner` et les replacements decrivent les experiences archivees (`--legacy-assists=1`) ; pour entrainer le modele actif, suivre [COMPETITION.md](COMPETITION.md).
+Le modele courant vient de `chocs-j10-300k` (step 300163, penalite de choc 10, depuis `chocs-g8b-300k` step 159755) : PPO seul, frein/recul appris, sans aide de trajectoire. Voir [le rapport](Reports/unified-ppo-20261201/README.md). Les sections ci-dessous sur `-Expert`, `RivalTrajectoryPlanner` et les replacements decrivent les experiences archivees (`--legacy-assists=1`) ; pour entrainer le modele actif, suivre [COMPETITION.md](COMPETITION.md).
 
 - `Reports/03-duel-evaluations.md` : mesures du vrai duel sur trois tours, cadences et donnees individuelles.
 - `Reports/02-evaluations.md` : historique de l ancien modele a 24 observations, teste principalement seul sur un tour. Ces chiffres ne valident pas le modele actuel du duel.

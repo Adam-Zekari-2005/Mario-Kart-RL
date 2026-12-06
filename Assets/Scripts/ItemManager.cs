@@ -761,6 +761,8 @@ public class ItemManager : MonoBehaviour
             yield return new WaitForSeconds(0.25f);
             clone = Instantiate(banana, backshellPos.position, BananaSpawnPos.rotation);
             clone.GetComponent<Banana>().SetOwner(gameObject);
+            if (player_script.Controls.Autonomous)
+                Debug.Log($"BANANA DROP {gameObject.name} id={clone.GetComponent<Banana>().GetHashCode()} lap={(GetComponent<TrackProgress>() ? GetComponent<TrackProgress>().CompletedLaps + 1 : 0)} item={current_Item} pos={transform.position.x:F0},{transform.position.z:F0}");
             for (int i = 0; i < 75; i++)
             {
                 if (!StarPowerUp)

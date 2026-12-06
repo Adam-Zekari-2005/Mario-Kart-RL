@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "date": "2026-12-02",
+  "date": "2026-12-06",
   "algorithm": "PPO (model-free)",
   "role": "single active model: six-bot race and 1V1",
   "unity_asset": "Assets/Resources/Kart.onnx",
@@ -10,10 +10,10 @@
     "brake": true,
     "decisionPeriod": 5
   },
-  "source_run": "chocs-g8b-300k",
-  "source_step": 159755,
-  "sha256": "d5e0ed0d9ec1d8493c6fa24780b49d1aa86d9d900b76a39baa9d7e64c3c8b117",
-  "checkpoint_sha256": "52a9c66621fd42a5a43b352a638b82916956e97922fcdb8a009813b419b33ece",
+  "source_run": "glide-b-5m (+ glide-b-5m-r2)",
+  "source_step": 3499679,
+  "sha256": "14a8e856733e78e872562214562cee69fffb02c0ee0e7872a14cce4fcb8f3854",
+  "checkpoint_sha256": "a02b728de2ea89f8177562da299d444d918966e8a63d6a5d7546e529e902ad71",
   "observations": 31,
   "continuous_actions": 2,
   "discrete_branches": [
@@ -78,43 +78,175 @@
       "collision_penalty": 8,
       "config": "Training/config/kart_competition_long_ppo.yaml",
       "build": "build13"
+    },
+    {
+      "run": "chocs-j10-300k",
+      "steps": 300163,
+      "checkpoint": "Kart-300163.pt",
+      "seed": 17100,
+      "parallel_games": 4,
+      "collision_penalty": 10,
+      "config": "Training/config/kart_competition_long_ppo.yaml",
+      "build": "build14"
+    },
+    {
+      "run": "vite-p-300k",
+      "steps": 300162,
+      "checkpoint": "Kart-300162.pt",
+      "seed": 22100,
+      "parallel_games": 4,
+      "collision_penalty": 10,
+      "stationary_penalty": 8,
+      "time_penalty": 1.0,
+      "rank_bonus": 100,
+      "config": "Training/config/kart_competition_long_ppo.yaml",
+      "build": "build16"
+    },
+    {
+      "run": "chrono-a-1500k",
+      "steps": 999789,
+      "checkpoint": "Kart-999789.pt",
+      "seed": 31100,
+      "chrono_share": 0.5,
+      "parallel_games": 4,
+      "collision_penalty": 10,
+      "stationary_penalty": 8,
+      "time_penalty": 2.0,
+      "rank_bonus": 100,
+      "config": "Training/config/kart_chrono_long_ppo.yaml",
+      "build": "build18"
+    },
+    {
+      "run": "glide-b-5m",
+      "steps": 2249874,
+      "seed": 35100,
+      "glide_bonus": 60,
+      "chrono_share": 0.5,
+      "parallel_games": 4,
+      "collision_penalty": 10,
+      "stationary_penalty": 8,
+      "time_penalty": 2.0,
+      "rank_bonus": 100,
+      "config": "Training/config/kart_chrono_5m_ppo.yaml",
+      "build": "build20",
+      "note": "stopped by a Windows restart at 2.25M, resumed from checkpoint.pt as glide-b-5m-r2"
+    },
+    {
+      "run": "glide-b-5m-r2",
+      "steps": 1249805,
+      "checkpoint": "Kart-1249805.pt",
+      "seed": 35200,
+      "glide_bonus": 60,
+      "chrono_share": 0.5,
+      "parallel_games": 4,
+      "collision_penalty": 10,
+      "stationary_penalty": 8,
+      "time_penalty": 2.0,
+      "rank_bonus": 100,
+      "config": "Training/config/kart_chrono_5m_ppo.yaml"
     }
   ],
   "evaluation": {
-    "selection_1700_1719": {
+    "selection_3300_3319": {
       "previous_active": {
         "races": 20,
         "finished": 20,
-        "wins": 7,
-        "podiums": 14,
-        "mean_rank_dnf_as_8": 3.1,
+        "wins": 14,
+        "podiums": 17,
+        "mean_rank_dnf_as_8": 2.0,
+        "collisions": 11.95
+      },
+      "active": {
+        "races": 20,
+        "finished": 20,
+        "wins": 20,
+        "podiums": 20,
+        "mean_rank_dnf_as_8": 1.0,
+        "collisions": 5.0
+      }
+    },
+    "validation_3400_3439": {
+      "previous_active": {
+        "races": 40,
+        "finished": 36,
+        "wins": 27,
+        "podiums": 32,
+        "mean_rank_dnf_as_8": 2.4,
+        "collisions": 11.1
+      },
+      "active": {
+        "races": 40,
+        "finished": 39,
+        "wins": 37,
+        "podiums": 39,
+        "mean_rank_dnf_as_8": 1.225,
+        "collisions": 5.28
+      }
+    },
+    "build21_bots_3500_3519": {
+      "previous_active": {
+        "races": 20,
+        "finished": 16,
+        "wins": 13,
+        "podiums": 15,
+        "mean_rank_dnf_as_8": 2.8,
         "collisions": 10.45
       },
       "active": {
         "races": 20,
-        "finished": 20,
-        "wins": 9,
-        "podiums": 16,
-        "mean_rank_dnf_as_8": 2.4,
-        "collisions": 11.6
+        "finished": 19,
+        "wins": 18,
+        "podiums": 19,
+        "mean_rank_dnf_as_8": 1.4,
+        "collisions": 6.0
       }
     },
-    "validation_1800_1839": {
-      "previous_active": {
-        "races": 40,
-        "finished": 39,
-        "wins": 11,
-        "podiums": 22,
-        "mean_rank_dnf_as_8": 3.4,
-        "collisions": 10.47
+    "build21_duel_3550_3579": {
+      "previous_active": [
+        {
+          "trials": 10,
+          "finished": 10,
+          "recoveries": 0,
+          "mean_seconds": 75.1,
+          "collisions": 6.1,
+          "mean_speed": 90.7
+        },
+        {
+          "trials": 10,
+          "finished": 10,
+          "recoveries": 0,
+          "mean_seconds": 75.9,
+          "collisions": 6.7,
+          "mean_speed": 89.7
+        }
+      ],
+      "active": [
+        {
+          "trials": 10,
+          "finished": 10,
+          "recoveries": 0,
+          "mean_seconds": 74.6,
+          "collisions": 3.8,
+          "mean_speed": 91.4
+        },
+        {
+          "trials": 10,
+          "finished": 10,
+          "recoveries": 0,
+          "mean_seconds": 72.2,
+          "collisions": 4.2,
+          "mean_speed": 94.6
+        }
+      ]
+    },
+    "glides": {
+      "validation_3400_3439_120_laps": {
+        "previous_active": 21,
+        "active": 114
       },
-      "active": {
-        "races": 40,
-        "finished": 39,
-        "wins": 17,
-        "podiums": 27,
-        "mean_rank_dnf_as_8": 2.7,
-        "collisions": 10.8
+      "build21_duel_60_laps": {
+        "previous_active": 8,
+        "active": 60
       }
     }
   },
@@ -165,6 +297,22 @@
     {
       "name": "previous-active-long-brake-160k",
       "sha256": "638f6a25a7eae9afb24f75ed793da0dc87c1370a882565de6331b2b8f0beb96c"
+    },
+    {
+      "name": "previous-active-chocs-g8b-160k",
+      "sha256": "d5e0ed0d9ec1d8493c6fa24780b49d1aa86d9d900b76a39baa9d7e64c3c8b117"
+    },
+    {
+      "name": "previous-active-chocs-j10-300k",
+      "sha256": "d11d51888fd419b3e6bad18bdcb7d8a5babbbe61522ff4b00137f8623eccff8d"
+    },
+    {
+      "name": "previous-active-vite-p-300k",
+      "sha256": "be4f457cbe887e97f776a3b46d38b98955ad1b45f7246933d18b5aff974a7307"
+    },
+    {
+      "name": "previous-active-chrono-a-1000k",
+      "sha256": "686ed318033699d752887a248e040c152847fe477167511a59cca3e75d1adeb9"
     }
   ],
   "limitations": "Not unbeatable: it can still hit obstacles, stay stuck (1 failure in 40 validation races, 1 in 20 integration races) or finish last. Items are scripted and the kart keeps its +35% motor. Bots are the Unity project's, not Nintendo's.",

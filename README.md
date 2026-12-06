@@ -4,9 +4,9 @@ Projet Unity 6000.6.4f1 : un joueur humain affronte Luigi sur Moo Moo Meadows, e
 
 Pour observer sans conduire : arreter le mode Play, puis **Mario Kart > IA > Regarder Luigi (mode spectateur)**. La camera suit Luigi ; Mario est masque et ne participe pas. Le panneau affiche tour, temps, vitesse et objet. **P** met en pause/reprend ; **R** relance la course.
 
-Pour jouer : **Mario Kart > IA > Jouer en 1V1 contre le PPO** ou **Mario Kart > IA > Jouer avec le PPO contre 6 bots difficiles**. Moo Moo Meadows depuis le menu normal lance la course a huit, ou les sept adversaires utilisent ce meme modele. Aucun Python n est necessaire pour jouer. Les menus de diagnostic a direction fixe ne testent pas le modele.
+Pour jouer : **Mario Kart > IA > Jouer en 1V1 contre le PPO** ou **Mario Kart > IA > Jouer avec le PPO contre 6 bots difficiles**. Moo Moo Meadows depuis le menu normal du jeu lance aussi le 1V1 contre Luigi (PPO). Aucun Python n est necessaire pour jouer. Les menus de diagnostic a direction fixe ne testent pas le modele.
 
-La course comprend Mario, Luigi, Toad, Maskass, Waluigi, Lemmy, Bebe Mario et Peach. Chaque adversaire a sa case de depart, son icone et son rang. Le modele et les reglages d entrainement restent inchanges ; les sessions d apprentissage et les benchmarks de duel conservent un seul rival. Pour un test isole, utiliser `--race-opponents=1` (jusqu a 7 pour une course).
+Une grille de sept copies du PPO (Luigi, Toad, Maskass, Waluigi, Lemmy, Bebe Mario, Peach) reste possible avec `--race-opponents=7` ; par defaut, un seul rival PPO.
 
 - [Guide du modele, installation et entrainement](Training/README.md)
 - [Resultats du vrai duel sur trois tours](Training/Reports/03-duel-evaluations.md)

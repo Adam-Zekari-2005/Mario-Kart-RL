@@ -26,7 +26,17 @@ MARKER = RESULTS / "wandb-uploaded.txt"
 TRAININGS = {
     "mixed-throttle-refine-16384": ("lignee", "Affinage de la pedale, parent de long-brake-160k"),
     "long-brake-160k": ("lignee", "Frein appris, parent de chocs-g8b-300k"),
-    "chocs-g8b-300k": ("actif", "Penalite de choc 8 ; le modele installe est son point 159755"),
+    "chocs-g8b-300k": ("lignee", "Penalite de choc 8 ; point 159755, parent de chocs-j10-300k"),
+    "chocs-j10-300k": ("lignee", "Penalite de choc 10 ; point 300163, parent de vite-p-300k"),
+    "vite-p-300k": ("lignee", "Arret 8/s, temps 1/s ; point 300162, parent de chrono-a-1500k"),
+    "chrono-a-1500k": ("actif", "Moitie des courses contre le chrono, temps 2/s ; le modele installe est son point 999789"),
+    "chrono-b-1500k": ("non-retenu", "Trois quarts des courses contre le chrono, graine 32100"),
+    "vite-q-300k": ("non-retenu", "Comme vite-p, bonus de classement 250, graine 23100"),
+    "chocs-i8-300k": ("non-retenu", "Penalite de choc 8, graine 16100"),
+    "chocs-k10-300k": ("non-retenu", "Depuis J 300k, penalite 10, graine 18100"),
+    "chocs-l12-300k": ("non-retenu", "Depuis J 300k, penalite 12, graine 19100"),
+    "rang-m250-300k": ("non-retenu", "Bonus de classement 250, graine 20100"),
+    "rang-n500-300k": ("non-retenu", "Bonus de classement 500 : meilleur contre les bots, bloque en 1V1"),
     "long-e-300k": ("non-retenu", "Meme recette, +300k, graine 12000"),
     "long-f-300k": ("non-retenu", "Meme recette, +300k, graine 13000"),
     "chocs-h12b-300k": ("non-retenu", "Penalite de choc 12"),
@@ -105,7 +115,8 @@ def upload_training(project, name, status, note):
 # commencent a START_STEPS : les resultats d'avant n'ont pas ete enregistres.
 START_STEPS = 189334
 LINEAGE = ["mixed-candidate-20261130", "mixed-consistent-32768", "mixed-road-refine-16384",
-           "mixed-throttle-refine-16384", "long-brake-160k", "chocs-g8b-300k"]
+           "mixed-throttle-refine-16384", "long-brake-160k", "chocs-g8b-300k",
+           "chocs-j10-300k", "vite-p-300k", "chrono-a-1500k"]
 CURVES = {
     "Environment/Cumulative Reward": "recompense_par_course",
     "Environment/Episode Length": "duree_course_decisions",
