@@ -77,7 +77,7 @@ def main():
     os.environ["STATIONARY_PENALTY"] = str(args.stationary_penalty)
     if not args.checkpoint.is_file():
         parser.error("Checkpoint .pt absent")
-    executable = ROOT / "Builds/Competition/KartCompetition.exe"
+    executable = Path(os.environ.get("COMPETITION_EXE", ROOT / "Builds/Competition/KartCompetition.exe"))
     if not executable.is_file():
         parser.error("Compiler d'abord avec MixedRaceTools.BuildCompetition dans Unity.")
     digest = hashlib.sha256(args.checkpoint.read_bytes()).hexdigest()

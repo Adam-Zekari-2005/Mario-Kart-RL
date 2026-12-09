@@ -135,7 +135,11 @@ public static class KartTrainingSetup
     public static void BuildCompetition()
     {
         CpuOnlyBuild = HeadlessBuild = true;
-        try { Build(new[] { "Assets/Scenes/MooMooMeadows.unity" }, "Builds/Competition/KartCompetition.exe"); }
+        // Optional: -competitionOutput <path.exe> builds a test copy without touching Builds/Competition.
+        var args = System.Environment.GetCommandLineArgs();
+        int at = System.Array.IndexOf(args, "-competitionOutput");
+        string output = at >= 0 && at + 1 < args.Length ? args[at + 1] : "Builds/Competition/KartCompetition.exe";
+        try { Build(new[] { "Assets/Scenes/MooMooMeadows.unity" }, output); }
         finally { CpuOnlyBuild = HeadlessBuild = false; }
     }
     static void Build(string[] scenes, string output)

@@ -11,10 +11,10 @@ Format : MP4 1080p, 60 i/s, musique libre de droits en fond, textes courts à l'
 | 2 | 0:10-0:30 | Luigi qui roule seul, vue caméra derrière lui | « Aucune trajectoire programmée : Luigi apprend par essais et erreurs (PPO) » |
 | 3 | 0:30-0:55 | Schéma simple : ce qu'il voit / ce qu'il fait / ce qui le récompense (je le fabrique en image) | « Il voit : 9 rayons de distance, sa vitesse, la direction de la route » « Il décide : pédale, volant, dérapage » « Récompense : avancer vite, sans choc, sans s'arrêter » |
 | 4 | 0:55-1:15 | Courbes d'apprentissage wandb qui montent (animation) | « Des millions de courses d'entraînement » « Courbes enregistrées à partir de 189 000 pas » |
-| 5 | 1:15-1:40 | Avant / après côte à côte : ancien modèle et modèle final sur le même tour | « Avant : 79,8 s » / « Après : 74,1 s » (chiffres mis à jour avec le modèle final) |
-| 6 | 1:40-1:55 | Ralenti sur la pente bleue : Luigi décolle et plane (si le nouveau modèle le fait) | « Il a découvert le raccourci en vol » |
-| 7 | 1:55-2:20 | 1V1 : Adam contre Luigi, meilleurs moments (dépassements, arrivée serrée) | « Moteurs égaux : humain contre IA » |
-| 8 | 2:20-2:30 | Ligne d'arrivée puis écran final | « Projet Mario Kart PPO – ENSISA » |
+| 5 | 1:15-1:30 | Chiffres clés sur fond sombre | « 69,6 s pour 3 tours » « 20/20 courses terminées » « Aucune correction de trajectoire » |
+| 6 | 1:30-1:45 | Ralenti sur la pente bleue : Luigi décolle et plane | « Il a appris à prendre le raccourci en vol » |
+| 7 | 1:45-2:20 | 1V1 : Adam contre Luigi, meilleurs moments (dépassements, arrivée serrée) | « Moteurs égaux : humain contre IA » |
+| 8 | 2:20-2:30 | Ligne d'arrivée puis écran final | « Projet Mario Kart PPO – ENSISA 2A IR » |
 
 ## À enregistrer (Adam)
 
@@ -26,7 +26,7 @@ Enregistrer avec **Win + Alt + R** (Xbox Game Bar). Dans les paramètres de capt
 
 ## Préparé par Claude
 
-- Clips « avant » (ancien modèle) et « après » (modèle final) sur la même graine, enregistrés depuis les builds sauvegardés.
+- Clips de Luigi seul (mode spectateur) enregistrés depuis le jeu.
 - Captures des courbes wandb et schéma « ce que voit Luigi ».
 - Installation de ffmpeg (avec ton accord), montage, textes, ralentis, musique, export final.
 - Une première version à relire, puis corrections.
@@ -38,4 +38,4 @@ Enregistrer avec **Win + Alt + R** (Xbox Game Bar). Dans les paramètres de capt
 - Lundi-mardi : montage et version finale.
 - Mercredi 9 décembre : soutenance.
 
-Règles : ne montrer que notre PPO (pas les 6 bots), ne pas promettre une IA invincible, dire « pas enregistré avant » pour le début des courbes.
+Règles : pente bleue gardée, pas d'avant/après (choix d'Adam, 6 décembre). Ne montrer que notre PPO (pas les 6 bots), ne pas promettre une IA invincible, dire « pas enregistré avant » pour le début des courbes.

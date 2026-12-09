@@ -5,11 +5,11 @@
     "decision_period": 5,
     "observation_count": 31,
     "continuous_actions": [
-        0.263891339302063,
-        1.0
+        1.0,
+        -0.23984003067016602
     ],
     "discrete_actions": [
-        1
+        0
     ],
     "cpu_inference_passed": true
 }
