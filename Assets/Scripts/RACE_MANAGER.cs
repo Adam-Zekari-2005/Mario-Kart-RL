@@ -411,7 +411,7 @@ public class RACE_MANAGER : MonoBehaviour
         {
             if(set1[i].name.IndexOf("Cow") >= 0)
             {
-                set1[i].transform.GetChild(1).gameObject.SetActive(false);
+                set1[i].transform.GetChild(1).gameObject.SetActive(true); // cows stay visible: they still move and block when hidden
             }
             else
             {
@@ -437,7 +437,7 @@ public class RACE_MANAGER : MonoBehaviour
         {
             if (set2[i].name.IndexOf("Cow") >= 0)
             {
-                set2[i].transform.GetChild(1).gameObject.SetActive(false);
+                set2[i].transform.GetChild(1).gameObject.SetActive(true); // cows stay visible: they still move and block when hidden
             }
             else
             {

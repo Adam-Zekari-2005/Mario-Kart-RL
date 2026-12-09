@@ -141,6 +141,7 @@ public sealed class MooMooRival : Agent
                     out float bonus) ? Mathf.Clamp(bonus, 0, 1000) : 100f;
                 episode.grassPenaltyPerSecond = 1f;
                 episode.stationaryPenaltyPerSecond = RewardOption("stationary-penalty", 2f, 30);
+                episode.cowPenalty = RewardOption("cow-penalty", 0f, 100);
                 episode.failurePenalty = -20;
                 episode.stuckSeconds = 12;
             }

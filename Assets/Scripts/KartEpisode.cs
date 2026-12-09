@@ -21,6 +21,8 @@ public sealed class KartEpisode : MonoBehaviour
     [Min(0)] public float timePenaltyPerSecond = 0.2f;
     [Min(0)] public float grassPenaltyPerSecond = 1f;
     [Min(0)] public float collisionPenalty = 2f;
+    // Learning only (--cow-penalty, 0 by default): extra cost when the obstacle is a cow.
+    [Min(0)] public float cowPenalty = 0f;
     [Min(0)] public float minimumImpactSpeed = 2f;
     [Min(0)] public float collisionCooldown = 0.75f;
     [Min(0)] public float stationaryPenaltyPerSecond;
@@ -185,8 +187,9 @@ float lapReward = (progress.CompletedLaps - rewardedLaps) * lapBonus;
             float impact = Mathf.Abs(Vector3.Dot(collision.relativeVelocity, contact.normal));
             if (impact < minimumImpactSpeed) continue;
             Collisions++;
-            CollisionCost += collisionPenalty;
-            AddScore(-collisionPenalty);
+            float cost = collisionPenalty + (collision.collider.CompareTag("Cow") ? cowPenalty : 0f);
+            CollisionCost += cost;
+            AddScore(-cost);
             nextCollisionTime = Time.time + collisionCooldown;
             break;
         }

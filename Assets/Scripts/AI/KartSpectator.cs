@@ -16,6 +16,10 @@ public sealed class KartSpectator : MonoBehaviour
     Quaternion heading;
     float elapsed;
     bool paused, ready;
+    // Video capture only: H hides the panel, C cycles the camera angles. Luigi's driving is unchanged.
+    bool hidePanel;
+    int cameraMode, shownMode=-1;
+    static readonly string[] CameraNames = { "Poursuite", "Ras du sol", "Face", "Côté", "Drone", "Orbite" };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Register()
@@ -67,6 +71,8 @@ public sealed class KartSpectator : MonoBehaviour
         if(!ready)return;
         if(KartKeyboard.GetKeyDown(KeyCode.P))SetPaused(!paused);
         if(KartKeyboard.GetKeyDown(KeyCode.R)){Restart();return;}
+        if(KartKeyboard.GetKeyDown(KeyCode.H))hidePanel=!hidePanel;
+        if(KartKeyboard.GetKeyDown(KeyCode.C))cameraMode=(cameraMode+1)%CameraNames.Length;
         if(RACE_MANAGER.RACE_STARTED && progress.CompletedLaps<race.MAXLAPS)elapsed+=Time.deltaTime;
     }
     void LateUpdate()
@@ -87,13 +93,40 @@ public sealed class KartSpectator : MonoBehaviour
         if(forward.sqrMagnitude>.01f)
             heading=Quaternion.Slerp(heading,Quaternion.LookRotation(forward,Vector3.up),1-Mathf.Exp(-8*Time.unscaledDeltaTime));
         Vector3 focus=Target.transform.position+Vector3.up*1.5f;
-        Vector3 desired=Target.transform.position+heading*new Vector3(0,3.5f,-9);
+        if(cameraMode==0)
+        {
+            View.fieldOfView=65;shownMode=0;
+            Vector3 desired=Target.transform.position+heading*new Vector3(0,3.5f,-9);
+            View.transform.position=Unblocked(focus,desired);
+            View.transform.LookAt(focus+heading*Vector3.forward*2,Vector3.up);
+            return;
+        }
+        Vector3 offset; Vector3 look; float fov=65;
+        switch(cameraMode)
+        {
+            case 1: offset=new Vector3(0,.9f,-4.5f);look=focus+heading*Vector3.forward*6-Vector3.up*.6f;fov=80;break;
+            case 2: offset=new Vector3(0,1.8f,9);look=focus;fov=60;break;
+            case 3: offset=new Vector3(7,1.2f,1);look=focus;fov=60;break;
+            case 4: offset=new Vector3(0,16,-18);look=focus+heading*Vector3.forward*4;fov=55;break;
+            default:
+                float angle=Time.time*.45f;
+                offset=new Vector3(Mathf.Sin(angle)*8,2.5f,Mathf.Cos(angle)*8);look=focus;fov=60;break;
+        }
+        View.fieldOfView=Mathf.Lerp(View.fieldOfView,fov,1-Mathf.Exp(-6*Time.unscaledDeltaTime));
+        Vector3 target=Unblocked(focus,Target.transform.position+heading*offset);
+        // cut straight to a new angle: sliding between angles crossed through Luigi
+        bool cut=shownMode!=cameraMode;shownMode=cameraMode;
+        if(cut)View.fieldOfView=fov;
+        View.transform.position=cut?target:Vector3.Lerp(View.transform.position,target,1-Mathf.Exp(-10*Time.unscaledDeltaTime));
+        View.transform.LookAt(look,Vector3.up);
+    }
+    Vector3 Unblocked(Vector3 focus,Vector3 desired)
+    {
         Vector3 ray=desired-focus;
         float distance=ray.magnitude;
         foreach(var hit in Physics.RaycastAll(focus,ray.normalized,distance,~0,QueryTriggerInteraction.Ignore))
             if(!hit.transform.IsChildOf(Target.transform))distance=Mathf.Min(distance,Mathf.Max(2,hit.distance-.3f));
-        View.transform.position=focus+ray.normalized*distance;
-        View.transform.LookAt(focus+heading*Vector3.forward*2,Vector3.up);
+        return focus+ray.normalized*distance;
     }
     public void SetPaused(bool value) { paused=value;Time.timeScale=paused?0:1; }
     public void Restart()
@@ -104,10 +137,10 @@ public sealed class KartSpectator : MonoBehaviour
     void OnDestroy() { if(paused)Time.timeScale=1; }
     void OnGUI()
     {
-        if(!ready || !Target)return;
+        if(!ready || !Target || hidePanel)return;
         float width=Mathf.Min(540,Screen.width-24);
         GUILayout.BeginArea(new Rect(12,12,width,180),GUI.skin.box);
-        GUILayout.Label("MODE SPECTATEUR — LUIGI (IA)");
+        GUILayout.Label("MODE SPECTATEUR — LUIGI (IA)   |   Caméra : "+CameraNames[cameraMode]+" (C)   |   Masquer : H");
         if(!RACE_MANAGER.RACE_STARTED)GUILayout.Label("Départ dans quelques instants…");
         else if(progress.CompletedLaps>=race.MAXLAPS)GUILayout.Label("Luigi a terminé ses "+race.MAXLAPS+" tours.");
         else GUILayout.Label($"Tour {Mathf.Min(progress.CompletedLaps+1,race.MAXLAPS)}/{race.MAXLAPS}   |   Temps : {elapsed:F1} s");
