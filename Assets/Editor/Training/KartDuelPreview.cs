@@ -23,6 +23,10 @@ public static class KartDuelPreview
     [MenuItem("Mario Kart/IA/Jouer avec le PPO contre 6 bots difficiles")]
     public static void PlayHardBots() { Start(false, true); }
 
+    // Video: one race, Luigi alone against the six bots, final standings shown at the end.
+    [MenuItem("Mario Kart/IA/Regarder Luigi contre 6 bots (1 course)")]
+    public static void SpectateBots() { Start(true, true); }
+
     static void Start(bool spectator, bool originalBots = false)
     {
         if (EditorApplication.isPlaying || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

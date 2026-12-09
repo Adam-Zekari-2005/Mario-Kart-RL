@@ -86,7 +86,7 @@ public sealed class MooMooRival : Agent
             foreach (var racer in Object.FindAnyObjectByType<RACE_MANAGER>().lapCounters)
                 if (!racer.GetComponent<FairRaceStart>()) racer.gameObject.AddComponent<FairRaceStart>();
         // Played races (1V1 and with the six bots, not learning or measurements): the human gets the PPO motor.
-        // Applied after OriginalBotRace.Spawn, because the bots are clones of the human kart and keep the normal motor.
+        // Applied after OriginalBotRace.Spawn, because the bots are clones of the human kart (their motor comes from --bots-motor).
         // Equal motors by default (x1.35 like the PPO); --human-motor=1.15 gives the PPO a motor advantage.
         if (!LearningSession && !MixedRaceEvaluation.Enabled && KartRunSettings.Argument("duel-test", "0") != "1")
         {

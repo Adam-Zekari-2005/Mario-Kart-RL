@@ -11,6 +11,11 @@ public static class OriginalBotRace
         System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
         out float share) ? Mathf.Clamp01(share) : 0;
 
+    // Bots motor multiplier (--bots-motor, env BOTS_MOTOR): 1.15 by default (close races with the PPO, 9 December); 1 = old normal motor; 1.35 = same number as the PPO.
+    public static float BotsMotor => float.TryParse(KartRunSettings.Argument("bots-motor", "1.15"),
+        System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+        out float motor) ? Mathf.Clamp(motor, 1, 1.5f) : 1.15f;
+
     public static void Spawn(Player human, RaceRoster roster)
     {
         bool chrono = MooMooRival.LearningSession && KartRunSettings.Mode == "train" && Random.value < ChronoShare;
@@ -45,8 +50,10 @@ public static class OriginalBotRace
             driver.playerscript = human;
             driver.path = paths.GetChild((i - 1) % paths.childCount);
             driver.mask = kart.mask;
-            driver.max_speed = driver.Desired_Max_Speed = 90;
-            driver.Boost_Speed = 110;
+            // x1.15 by default (see BotsMotor).
+            driver.MotorScale = BotsMotor;
+            driver.max_speed = driver.Desired_Max_Speed = 90 * BotsMotor;
+            driver.Boost_Speed = 110 * BotsMotor;
             driver.turnSpeedDivider = 10;
             driver.RayCastPos = kart.raycastPos;
             driver.DriftPS = kart.DriftPS;
