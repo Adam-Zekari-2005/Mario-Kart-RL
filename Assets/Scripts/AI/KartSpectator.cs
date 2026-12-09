@@ -17,7 +17,7 @@ public sealed class KartSpectator : MonoBehaviour
     float elapsed;
     bool paused, ready;
     // Video capture only: H hides the panel, C cycles the camera angles. Luigi's driving is unchanged.
-    bool hidePanel;
+    bool hidePanel, showMap=true;
     int cameraMode, shownMode=-1;
     static readonly string[] CameraNames = { "Poursuite", "Ras du sol", "Face", "Côté", "Drone", "Orbite" };
 
@@ -72,6 +72,7 @@ public sealed class KartSpectator : MonoBehaviour
         if(KartKeyboard.GetKeyDown(KeyCode.P))SetPaused(!paused);
         if(KartKeyboard.GetKeyDown(KeyCode.R)){Restart();return;}
         if(KartKeyboard.GetKeyDown(KeyCode.H))hidePanel=!hidePanel;
+        if(KartKeyboard.GetKeyDown(KeyCode.M))showMap=!showMap;
         if(KartKeyboard.GetKeyDown(KeyCode.C))cameraMode=(cameraMode+1)%CameraNames.Length;
         if(RACE_MANAGER.RACE_STARTED && progress.CompletedLaps<race.MAXLAPS)elapsed+=Time.deltaTime;
     }
@@ -83,7 +84,7 @@ public sealed class KartSpectator : MonoBehaviour
         if(RACE_MANAGER.RACE_STARTED)
         {
             race.CoinCounter.SetActive(false);race.LapCounter.SetActive(false);race.PositionCounter.SetActive(false);
-            race.MiniMap.SetActive(false);
+            race.MiniMap.SetActive(showMap); // M: map with every racer (video)
             Human.GetComponent<ItemManager>().ItemUI.SetActive(false);
             Target.GetComponent<PlayerSounds>().SceneEntryFinished=true;
             if(race.finishUI)race.finishUI.SetActive(false);
@@ -135,15 +136,61 @@ public sealed class KartSpectator : MonoBehaviour
         SceneManager.LoadScene("MooMooMeadows");
     }
     void OnDestroy() { if(paused)Time.timeScale=1; }
+    // Racers in race order, without the hidden human kart.
+    System.Collections.Generic.List<LapCounter> Standings()
+    {
+        var list=new System.Collections.Generic.List<LapCounter>();
+        foreach(var racer in race.lapCounters)
+            if(racer && racer.gameObject!=Human.gameObject)list.Add(racer);
+        list.Sort((a,b)=>a.Position.CompareTo(b.Position));
+        return list;
+    }
+    string PlaceText()
+    {
+        if(race.lapCounters.Count<3)return "";
+        var standings=Standings();
+        int place=standings.IndexOf(Target.GetComponent<LapCounter>())+1;
+        return place>0?$"   |   Place : {place}/{standings.Count}":"";
+    }
+    GUIStyle titleStyle,rowStyle,luigiStyle;
+    float finalTime=-1;
+    void DrawFinalStandings()
+    {
+        if(finalTime<0)finalTime=elapsed;
+        if(titleStyle==null)
+        {
+            titleStyle=new GUIStyle(GUI.skin.label){fontSize=34,fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleCenter,normal={textColor=Color.white}};
+            rowStyle=new GUIStyle(GUI.skin.label){fontSize=26,normal={textColor=Color.white}};
+            luigiStyle=new GUIStyle(rowStyle){fontStyle=FontStyle.Bold,normal={textColor=new Color(.35f,1f,.45f)}};
+        }
+        var standings=Standings();
+        float width=560,height=110+standings.Count*42;
+        var area=new Rect((Screen.width-width)/2,(Screen.height-height)/2,width,height);
+        GUI.color=new Color(0,0,0,.8f);GUI.DrawTexture(area,Texture2D.whiteTexture);GUI.color=Color.white;
+        GUILayout.BeginArea(new Rect(area.x+30,area.y+16,width-60,height-24));
+        GUILayout.Label("Classement final",titleStyle);
+        GUILayout.Space(10);
+        var luigi=Target.GetComponent<LapCounter>();
+        for(int i=0;i<standings.Count;i++)
+        {
+            bool isLuigi=standings[i]==luigi;
+            string name=isLuigi?$"Luigi (IA PPO)   {finalTime:F1} s":standings[i].gameObject.name;
+            GUILayout.Label($"{i+1}.  {name}",isLuigi?luigiStyle:rowStyle);
+        }
+        GUILayout.EndArea();
+    }
     void OnGUI()
     {
-        if(!ready || !Target || hidePanel)return;
+        if(!ready || !Target)return;
+        // Race against the bots (one race, or the 20-race measurement which waits 8 s): show the standings at the end.
+        if(OriginalBotRace.Enabled && progress.CompletedLaps>=race.MAXLAPS)DrawFinalStandings();
+        if(hidePanel)return;
         float width=Mathf.Min(540,Screen.width-24);
         GUILayout.BeginArea(new Rect(12,12,width,180),GUI.skin.box);
-        GUILayout.Label("MODE SPECTATEUR — LUIGI (IA)   |   Caméra : "+CameraNames[cameraMode]+" (C)   |   Masquer : H");
+        GUILayout.Label("MODE SPECTATEUR — LUIGI (IA)   |   Caméra : "+CameraNames[cameraMode]+" (C)   |   Carte : M   |   Masquer : H");
         if(!RACE_MANAGER.RACE_STARTED)GUILayout.Label("Départ dans quelques instants…");
         else if(progress.CompletedLaps>=race.MAXLAPS)GUILayout.Label("Luigi a terminé ses "+race.MAXLAPS+" tours.");
-        else GUILayout.Label($"Tour {Mathf.Min(progress.CompletedLaps+1,race.MAXLAPS)}/{race.MAXLAPS}   |   Temps : {elapsed:F1} s");
+        else GUILayout.Label($"Tour {Mathf.Min(progress.CompletedLaps+1,race.MAXLAPS)}/{race.MAXLAPS}   |   Temps : {elapsed:F1} s"+PlaceText());
         GUILayout.Label($"Vitesse : {Mathf.Max(0,Target.GetComponent<Player>().REALCURRENTSPEED):F0} unités/s   |   Objet : {ItemName(inventory.current_Item)}");
         var planner=Target.GetComponent<RivalTrajectoryPlanner>();
         if(planner)GUILayout.Label("Anticipation : "+planner.Decision);

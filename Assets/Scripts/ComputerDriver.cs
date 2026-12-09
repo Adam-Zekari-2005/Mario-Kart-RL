@@ -27,6 +27,7 @@ public class ComputerDriver : MonoBehaviour
     [HideInInspector]
     public float REALSPEED;
     public float Desired_Max_Speed;
+    [HideInInspector] public float MotorScale = 1f; // bots with the PPO motor (OriginalBotRace)
     bool grounded = false;
 
     public Transform RayCastPos;
@@ -161,11 +162,11 @@ public class ComputerDriver : MonoBehaviour
 
             if(!HardDifficulty && GetComponent<LapCounter>().totalCheckpointVal > (GameObject.FindGameObjectWithTag("Player").GetComponent<LapCounter>().totalCheckpointVal + 15))
             {
-                Desired_Max_Speed = 55;
+                Desired_Max_Speed = 55 * MotorScale;
             }
             else
             {
-                Desired_Max_Speed = 90;
+                Desired_Max_Speed = 90 * MotorScale;
             }
         }
 
@@ -771,7 +772,7 @@ public class ComputerDriver : MonoBehaviour
         {
             if (boost_time < 1)
             {
-                Desired_Max_Speed = 50;
+                Desired_Max_Speed = 50 * MotorScale;
                 current_speed = Desired_Max_Speed;
                 slowDown = true;
             }
@@ -815,7 +816,7 @@ public class ComputerDriver : MonoBehaviour
     {
         if (other.gameObject.tag == "SlowDownComputer")
         {
-            Desired_Max_Speed = 70;
+            Desired_Max_Speed = 70 * MotorScale;
             slowDown = false;
         }
 

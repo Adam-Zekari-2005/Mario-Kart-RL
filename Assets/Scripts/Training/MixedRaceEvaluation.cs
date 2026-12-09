@@ -61,6 +61,8 @@ public sealed class MixedRaceEvaluation : MonoBehaviour
     IEnumerator Next()
     {
         yield return null;
+        // Watched in the editor or a window: leave the final standings on screen before the next race.
+        if(!Application.isBatchMode)yield return new WaitForSecondsRealtime(8);
         Trial++;
         int count=int.TryParse(KartRunSettings.Argument("mixed-trials","20"),out var n)?Mathf.Max(1,n):20;
         if(Trial>=count)
